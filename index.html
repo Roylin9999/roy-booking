@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roy｜15 分鐘線上簡介預約</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#0e1a2b;color:#f5efe2;min-height:100vh;padding:32px 18px 48px}
+.wrap{max-width:560px;margin:0 auto}
+.eyebrow{display:inline-block;border:1px solid #c9a35c;color:#c9a35c;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.12em}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:34px;font-weight:900;line-height:1.35;margin:18px 0 10px}
+h1 .gold{color:#c9a35c}
+.sub{color:#cfc7b4;font-size:16px;font-weight:700;line-height:1.7;margin-bottom:28px}
+h2{font-size:17px;font-weight:900;margin:26px 0 12px;color:#c9a35c;letter-spacing:.06em}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{background:#16263d;border:2px solid #2a3f5c;border-radius:14px;padding:14px 12px;text-align:center;cursor:pointer;font-weight:900;font-size:16px;color:#f5efe2}
+.slot small{display:block;font-size:13px;color:#9fb0c6;margin-top:4px;font-weight:700}
+.slot.sel{border-color:#c9a35c;background:#1d3352}
+.slot.booked{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.slot.booked small{color:#c9a35c;text-decoration:none}
+label{display:block;font-size:14px;font-weight:900;margin:16px 0 6px;color:#e8dfca}
+input,textarea{width:100%;background:#16263d;border:2px solid #2a3f5c;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;color:#f5efe2;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:#c9a35c}
+button{width:100%;margin-top:28px;background:#c9a35c;color:#0e1a2b;border:none;border-radius:999px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.5}
+.note{margin-top:16px;font-size:13px;color:#9fb0c6;font-weight:700;text-align:center;line-height:1.7}
+#done{display:none;text-align:center;padding:48px 0}
+#done .big{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;margin-bottom:14px}
+.err{color:#ff9d8a;font-weight:900;margin-top:14px;text-align:center;display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="form">
+<span class="eyebrow">企業數位轉型顧問 ROY</span>
+<h1>15 分鐘線上簡介<br><span class="gold">選一個方便的時間</span></h1>
+<p class="sub">線上介紹網站與線上商店方案，15 分鐘講清楚。不用準備什麼，沒興趣也沒關係。</p>
+<h2>選擇時段</h2>
+<div class="slots" id="slots"></div>
+<label>店家名稱 *</label>
+<input id="shop" placeholder="例：○○咖啡">
+<label>聯絡人 *</label>
+<input id="name" placeholder="您的稱呼">
+<label>電話或 LINE ID *</label>
+<input id="contact" placeholder="方便聯絡的方式">
+<label>想先了解的問題（選填）</label>
+<textarea id="q" rows="3" placeholder="例：想知道費用、想做線上預約"></textarea>
+<button id="send">送出預約</button>
+<p class="err" id="err"></p>
+<p class="note">送出後 Roy 會再與您確認時間<br>IG @roylin_dk</p>
+</div>
+<div class="wrap" id="done">
+<div class="big">已收到 🙏</div>
+<p class="sub" id="doneText"></p>
+<p class="note">Roy 會再與您確認，謝謝您。</p>
+</div>
+<script>
+var SLOTS=[
+ {label:"12/21 週一 20:45",booked:false},
+ {label:"12/22 週二 21:00",booked:true},
+ {label:"12/23 週三 19:30",booked:false},
+ {label:"12/24 週四 20:00",booked:true},
+ {label:"12/25 週五 20:00",booked:false}
+];
+var sel=null,box=document.getElementById("slots");
+SLOTS.forEach(function(s,i){
+ var d=document.createElement("div");
+ d.className="slot"+(s.booked?" booked":"");
+ d.innerHTML=s.label+"<small>"+(s.booked?"已預約":"15 分鐘・線上")+"</small>";
+ if(!s.booked)d.onclick=function(){sel=i;document.querySelectorAll(".slot").forEach(function(e){e.classList.remove("sel")});d.classList.add("sel")};
+ box.appendChild(d);
+});
+document.getElementById("send").onclick=function(){
+ var err=document.getElementById("err");err.style.display="none";
+ var shop=document.getElementById("shop").value.trim(),
+     name=document.getElementById("name").value.trim(),
+     contact=document.getElementById("contact").value.trim(),
+     q=document.getElementById("q").value.trim();
+ if(sel===null||!shop||!name||!contact){err.textContent="請選時段，並填店家名稱、聯絡人、電話或 LINE ID";err.style.display="block";return}
+ var btn=this;btn.disabled=true;btn.textContent="送出中…";
+ fetch("https://formsubmit.co/ajax/roylin-dk@muse.ai",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({
+   _subject:"【預約】Roy 15分鐘簡介 "+SLOTS[sel].label+" "+shop,
+   "預約時段":SLOTS[sel].label,
+   "店家名稱":shop,"聯絡人":name,"電話或LINE":contact,"想了解的問題":q||"（無）"
+  })
+ }).then(function(r){return r.json()}).then(function(j){
+  if(j.success==="true"||j.success===true){
+   document.getElementById("form").style.display="none";
+   document.getElementById("doneText").textContent=shop+"，"+SLOTS[sel].label+"，我們線上見。";
+   document.getElementById("done").style.display="block";
+  }else{throw new Error("fail")}
+ }).catch(function(){
+  btn.disabled=false;btn.textContent="送出預約";
+  err.textContent="送出失敗，請再試一次，或 IG 私訊 @roylin_dk";err.style.display="block";
+ });
+};
+</script>
+</body>
+</html>
