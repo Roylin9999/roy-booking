@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聽音樂工作室 Ting Music Studio｜概念示範網站</title>
+<meta name="description" content="聽音樂工作室網站設計概念示範，非官方網站。3 歲幼兒啟蒙至成人，鋼琴、小提琴、大提琴、長笛個別教學，英國皇家檢定、音樂班升學、琴房與音樂會空間租借。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf6ec;--paper:#fffdf6;--ink:#1c1a17;--ink2:#2b2721;--gold:#b98a2f;--gold-l:#d9b45c;--gold-pale:#f0e2bd;--wine:#6e2b33;--muted:#7a6f5c;--line:#e4d9bf;--shadow:0 22px 50px rgba(28,26,23,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.85;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--gold-pale);text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.18em;font-size:14px;border-bottom:2px solid var(--gold)}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.03em;font-size:12.5px;opacity:.85}
+nav{position:sticky;top:55px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px clamp(18px,5vw,56px);background:rgba(250,246,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.logo small{display:block;font-family:"Playfair Display",serif;font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+nav .links{display:flex;gap:26px;align-items:center;font-weight:700;font-size:15px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--gold)}
+.nav-cta{background:var(--ink);color:var(--gold-pale)!important;padding:9px 20px;white-space:nowrap;border:1px solid var(--gold)}
+@media(max-width:840px){nav .links a:not(.nav-cta){display:none}nav{top:69px}}
+.hero{position:relative;background:var(--ink);color:var(--ivory);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(217,180,92,.13) 34px 35px);pointer-events:none}
+.hero:after{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(217,180,92,.22) 0%,transparent 65%);top:-340px;right:-200px;pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(58px,8vw,108px) clamp(20px,6vw,72px) 84px;display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+.eyebrow{letter-spacing:.44em;font-weight:900;color:var(--gold-l);font-size:13px}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(48px,7.6vw,86px);line-height:1.14;margin:18px 0 4px;font-weight:900;letter-spacing:.04em}
+h1 .ting{color:var(--gold-l)}
+.hero .en{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(19px,2.6vw,26px);color:var(--gold-pale);letter-spacing:.14em}
+.rule{display:flex;align-items:center;gap:14px;margin:26px 0}.rule:before,.rule:after{content:"";height:1px;background:var(--gold);flex:0 0 54px}
+.rule span{color:var(--gold-l);font-size:15px;letter-spacing:.3em}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.3vw,36px);line-height:1.55;font-weight:700}
+.hero h2 mark{background:none;color:var(--gold-l);padding:0}
+.lede{color:#cfc4ab;max-width:550px;margin:20px 0 34px;font-size:18px}
+.btn{display:inline-block;background:var(--gold);color:#1c1a17;text-decoration:none;font-weight:900;padding:15px 36px;border:1px solid var(--gold-l);cursor:pointer;font-size:17px;font-family:inherit;box-shadow:0 14px 30px rgba(185,138,47,.35);transition:.2s}
+.btn:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid rgba(250,246,236,.55);box-shadow:none;margin-left:12px}
+.hero-meta{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hero-meta div b{font-family:"Playfair Display",serif;font-size:29px;display:block;color:var(--gold-l);line-height:1.2}
+.hero-meta span{color:#b3a888;font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 38px rgba(0,0,0,.45))}
+.badge{position:absolute;background:var(--paper);color:var(--ink);border:1px solid var(--gold);box-shadow:var(--shadow);padding:12px 18px;font-weight:900;font-size:15px;line-height:1.45}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-6px;bottom:58px}.b2{right:-2px;top:38px}
+@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding-top:48px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.keys{height:52px;background:repeating-linear-gradient(90deg,#fffdf6 0 46px,#d8cdb2 46px 48px);position:relative;border-bottom:3px solid var(--ink)}
+.keys:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,var(--ink) 30px 60px,transparent 60px 96px);height:32px;opacity:.96}
+section{max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,96px) clamp(20px,6vw,72px)}
+.sec-head{max-width:710px;margin-bottom:42px}
+.sec-head .eyebrow{color:var(--gold)}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(30px,4.4vw,46px);line-height:1.4;margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+.inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:20px}
+.inst-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold-pale);padding:34px 28px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:.25s;position:relative;width:100%}
+.inst-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-top-color:var(--gold)}
+.inst-card.on{border-color:var(--gold);border-top-color:var(--gold);background:#fff8e6;box-shadow:var(--shadow)}
+.inst-card.on:after{content:"已選取 ✓";position:absolute;top:16px;right:18px;background:var(--gold);color:#fff;font-size:12.5px;font-weight:900;padding:3px 12px;letter-spacing:.08em}
+.inst-card .ic{font-size:42px;line-height:1.2}
+.inst-card h3{font-family:"Noto Serif TC",serif;font-size:24px;margin:14px 0 4px}
+.inst-card .en2{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);letter-spacing:.12em;font-size:14px}
+.inst-card p{color:var(--muted);font-size:15.5px;margin-top:10px}
+.inst-card .price{margin-top:16px;font-weight:900;color:var(--wine)}
+.selected-note{margin-top:22px;background:var(--ink);color:var(--gold-pale);padding:16px 24px;font-weight:700;display:none}
+.selected-note b{color:var(--gold-l)}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:0;border:1px solid var(--line);background:var(--paper)}
+.stage{padding:38px 32px;border-right:1px solid var(--line);position:relative}
+.stage:last-child{border-right:none}
+@media(max-width:920px){.stage{border-right:none;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:none}}
+.stage .no{font-family:"Playfair Display",serif;font-size:46px;color:var(--gold-pale);line-height:1;font-weight:900}
+.stage h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:14px 0 8px}
+.stage p{color:var(--muted);font-size:16px}
+.stage ul{list-style:none;margin-top:16px;font-weight:700;font-size:15px}
+.stage li{padding:5px 0;border-top:1px dashed var(--line)}.stage li:before{content:"♪ ";color:var(--gold)}
+.band{background:var(--ink2);color:var(--ivory);padding:clamp(38px,5vw,60px);position:relative;overflow:hidden}
+.band:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 30px,rgba(217,180,92,.1) 30px 31px);pointer-events:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;position:relative}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.band h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.45;margin:12px 0 14px}
+.band p{color:#cfc4ab}
+.checks{list-style:none;margin:24px 0;font-weight:700}
+.checks li{padding:9px 0;border-bottom:1px dashed rgba(217,180,92,.35)}.checks li:before{content:"✓ ";color:var(--gold-l);font-weight:900}
+.rental{display:grid;gap:16px}
+.rent-card{background:rgba(250,246,236,.06);border:1px solid rgba(217,180,92,.45);padding:26px 28px}
+.rent-card h3{font-family:"Noto Serif TC",serif;font-size:21px;color:var(--gold-l)}
+.rent-card p{font-size:15.5px;margin-top:6px}
+.rent-card .price{margin-top:12px;font-weight:900;color:var(--gold-pale)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:20px;counter-reset:s}
+.step{background:var(--paper);padding:30px;border:1px solid var(--line);border-bottom:4px solid var(--gold-pale)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Playfair Display",serif;font-size:40px;font-weight:900;color:var(--gold);display:block;line-height:1}
+.step h3{margin:14px 0 6px;font-family:"Noto Serif TC",serif}.step p{color:var(--muted);font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:18px}
+.tile{min-height:240px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;line-height:1.5;border:1px solid var(--line)}
+.tile small{font-family:"Noto Sans TC";font-weight:500;font-size:14px;opacity:.8}
+.tile .big{font-size:52px;margin-bottom:auto}
+.t1{background:linear-gradient(165deg,#f3e7c8,#dec27e)}.t2{background:linear-gradient(165deg,#efe9dc,#cfc0a0)}
+.t3{background:linear-gradient(165deg,#f0dcd8,#c99a92)}.t4{background:linear-gradient(165deg,#e3e6da,#aeb79b)}
+.faq details{background:var(--paper);border:1px solid var(--line);padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-family:"Noto Serif TC",serif;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:920px){.book-wrap{grid-template-columns:1fr}}
+form{background:var(--paper);padding:clamp(26px,4vw,42px);box-shadow:var(--shadow);border:1px solid var(--line);border-top:5px solid var(--gold)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid #ddd0ac;font-size:16px;background:#fffef9;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 22px;border:2px solid var(--gold-pale);background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;color:var(--ink2)}
+.slot.on{background:var(--ink);color:var(--gold-pale);border-color:var(--ink)}
+#err{display:none;color:#b3261e;font-weight:900;margin-top:16px}
+#result{display:none;background:#f6ecd2;border:2px solid var(--gold);padding:20px;margin-top:22px;font-weight:700;line-height:1.75}
+#summary{display:none;margin-top:16px}
+#summary textarea{min-height:118px;font-size:15px;line-height:1.7;background:#fff}
+.copy-btn{margin-top:10px;background:#fff;border:2px solid var(--gold);color:var(--ink2);padding:9px 22px;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px}
+.copy-btn:hover{background:var(--gold);color:#fff}
+.info{background:var(--ink);color:#e9dfc6;padding:clamp(28px,4vw,44px);border:1px solid var(--gold)}
+.info h3{font-family:"Noto Serif TC",serif;font-size:26px;margin-bottom:16px;color:var(--gold-l)}
+.info div{padding:11px 0;border-bottom:1px solid rgba(217,180,92,.25);overflow-wrap:anywhere}
+.info b{color:var(--gold-l);margin-right:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:38px 20px 54px;border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，課程、師資與價格以工作室正式公告為準</small></div>
+<nav><div class="logo">聽音樂工作室<small>TING MUSIC STUDIO</small></div>
+<div class="links"><a href="#instruments">樂器課程</a><a href="#path">學習歷程</a><a href="#rental">空間租借</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">預約體驗</a></div></nav>
+
+<header class="hero"><div class="hero-in">
+<div>
+<div class="eyebrow">新竹市・音樂教學工作室</div>
+<h1><span class="ting">聽</span>音樂<br>工作室</h1>
+<div class="en">Ting Music Studio</div>
+<div class="rule"><span>♪ ♪ ♪</span></div>
+<h2>透過樂器，<br>讓孩子與自己<mark>感受音樂的美好</mark>。</h2>
+<p class="lede">3 歲幼兒啟蒙到成人，鋼琴、小提琴、大提琴、長笛個別教學；英國皇家檢定、音樂班升學，到琴房與音樂會空間租借——課程與預約，在一個地方看完。</p>
+<a class="btn" href="#book">預約體驗課程</a><a class="btn ghost" href="#instruments">先選樂器</a>
+<div class="hero-meta"><div><b>3歲+</b><span>幼兒啟蒙開始</span></div><div><b>4</b><span>種樂器個別教學</span></div><div><b>1對1</b><span>依進度安排課程</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 540" role="img" aria-label="鋼琴與音符插圖">
+<defs>
+<linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a342b"/><stop offset="1" stop-color="#171410"/></linearGradient>
+<linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cd85"/><stop offset="1" stop-color="#b98a2f"/></linearGradient>
+</defs>
+<g stroke="rgba(217,180,92,.5)" stroke-width="2">
+<path d="M40 120 H520"/><path d="M40 148 H520"/><path d="M40 176 H520"/><path d="M40 204 H520"/><path d="M40 232 H520"/>
+</g>
+<g fill="#d9b45c" font-family="serif">
+<text x="96" y="196" font-size="64">♪</text>
+<text x="428" y="168" font-size="52">♫</text>
+<text x="352" y="238" font-size="40">♪</text>
+<text x="150" y="140" font-size="36">♩</text>
+</g>
+<path d="M92 300 Q92 262 150 258 L356 246 Q486 240 486 318 Q486 372 404 380 L150 392 Q92 394 92 348 Z" fill="url(#lid)" stroke="#b98a2f" stroke-width="2.5"/>
+<path d="M150 258 L286 150 Q300 140 306 154 L356 246 Z" fill="#241f19" stroke="#b98a2f" stroke-width="2.5"/>
+<path d="M306 154 L338 268" stroke="#d9b45c" stroke-width="5" stroke-linecap="round"/>
+<rect x="108" y="352" width="300" height="34" fill="#fffdf6"/>
+<g fill="#1c1a17">
+<rect x="126" y="352" width="15" height="21"/><rect x="156" y="352" width="15" height="21"/>
+<rect x="201" y="352" width="15" height="21"/><rect x="231" y="352" width="15" height="21"/><rect x="261" y="352" width="15" height="21"/>
+<rect x="306" y="352" width="15" height="21"/><rect x="336" y="352" width="15" height="21"/>
+<rect x="381" y="352" width="15" height="21"/>
+</g>
+<g stroke="#d8cdb2" stroke-width="2"><path d="M138 352 V386"/><path d="M168 352 V386"/><path d="M198 352 V386"/><path d="M228 352 V386"/><path d="M258 352 V386"/><path d="M288 352 V386"/><path d="M318 352 V386"/><path d="M348 352 V386"/><path d="M378 352 V386"/></g>
+<path d="M140 392 L128 486 M452 382 L466 486 M286 390 L286 472" stroke="#171410" stroke-width="13" stroke-linecap="round"/>
+<path d="M262 472 H312" stroke="url(#goldg)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="280" cy="508" rx="190" ry="14" fill="rgba(0,0,0,.35)"/>
+<circle cx="470" cy="96" r="4" fill="#d9b45c"/><circle cx="70" cy="270" r="4" fill="#d9b45c"/><circle cx="500" cy="300" r="3.5" fill="#f0e2bd"/>
+</svg>
+<div class="badge b1">個別教學<small>鋼琴・小提琴・大提琴・長笛</small></div>
+<div class="badge b2">空間租借<small>琴房・音樂會空間</small></div>
+</div>
+</div></header>
+<div class="keys" aria-hidden="true"></div>
+
+<section id="instruments">
+<div class="sec-head"><div class="eyebrow">INSTRUMENTS</div><h2>四種樂器，<br>點一張卡就選好體驗</h2><p>點選樂器卡片，下方預約表單會自動帶入對應的體驗項目；也可以在表單裡再改選幼兒啟蒙或空間租借。</p></div>
+<div class="inst">
+<button type="button" class="inst-card" data-service="鋼琴體驗"><span class="ic">🎹</span><h3>鋼琴</h3><div class="en2">Piano</div><p>從幼兒啟蒙到檢定升學，個別教學依進度安排，是最多孩子開始音樂的入口。</p><div class="price">課程價格洽詢</div></button>
+<button type="button" class="inst-card" data-service="小提琴體驗"><span class="ic">🎻</span><h3>小提琴</h3><div class="en2">Violin</div><p>姿勢、音準與弓法一步步打底，個別指導讓每個細節都被看見。</p><div class="price">課程價格洽詢</div></button>
+<button type="button" class="inst-card" data-service="大提琴體驗"><span class="ic">🎼</span><h3>大提琴</h3><div class="en2">Cello</div><p>低沉溫暖的音色，適合喜歡沉穩聲響的孩子與成人學習者。</p><div class="price">課程價格洽詢</div></button>
+<button type="button" class="inst-card" data-service="長笛體驗"><span class="ic">🪈</span><h3>長笛</h3><div class="en2">Flute</div><p>清亮的音色與呼吸練習一起進行，個別教學慢慢建立穩定氣息。</p><div class="price">課程價格洽詢</div></button>
+</div>
+<div class="selected-note" id="selectedNote"></div>
+</section>
+
+<section id="path">
+<div class="sec-head"><div class="eyebrow">LEARNING PATH</div><h2>從第一次碰琴，<br>到站上舞台</h2><p>正式網站會把每個階段的課程方式、師資介紹與成果紀錄整理在這裡，家長不用再從貼文裡拼湊資訊。</p></div>
+<div class="path">
+<div class="stage"><div class="no">01</div><h3>幼兒啟蒙・3 歲起</h3><p>先喜歡音樂，再談技巧。用遊戲與聆聽建立節奏感，慢慢愛上樂器。</p><ul><li>3 歲幼兒音樂啟蒙</li><li>樂器探索與體驗</li><li>家長諮詢先聊聊</li></ul></div>
+<div class="stage"><div class="no">02</div><h3>個別教學・穩定進步</h3><p>鋼琴、小提琴、大提琴、長笛一對一上課，依每位學生的進度調整教材與目標。</p><ul><li>一對一個別指導</li><li>兒童至成人皆可</li><li>練習進度定期溝通</li></ul></div>
+<div class="stage"><div class="no">03</div><h3>檢定・升學・舞台</h3><p>準備英國皇家檢定或音樂班升學的學生，有明確的目標與陪練節奏。</p><ul><li>英國皇家檢定指導</li><li>音樂班升學準備</li><li>音樂會空間可租借</li></ul></div>
+</div></section>
+
+<section id="rental"><div class="band split">
+<div><div class="eyebrow">SPACE RENTAL</div><h2>需要一間琴房，<br>或一個小舞台？</h2>
+<p>琴房與音樂會空間皆可租借洽詢。正式版會放上空間照片、設備與可租借時段，先看懂再預約，減少來回詢問。</p>
+<ul class="checks"><li>琴房租借時段線上先問</li><li>音樂會空間需求一次說清</li><li>設備與使用方式事先確認</li><li>預約後由工作室回覆確認</li></ul>
+<a class="btn" href="#book">詢問租借時段</a></div>
+<div class="rental">
+<div class="rent-card"><h3>🎹 琴房租借</h3><p>練琴、備考、錄音前的練習空間，時段與設備需求先在表單註明。</p><div class="price">租借價格洽詢</div></div>
+<div class="rent-card"><h3>🎼 音樂會空間</h3><p>小型發表、師生音樂會或成果展演，日期與人數先確認再規劃。</p><div class="price">租借價格洽詢</div></div>
+<div class="rent-card"><h3>✨ 師資介紹</h3><p>正式版將完整呈現教師背景與教學專長，讓家長選課前先認識老師。</p><div class="price">師資詳情洽詢</div></div>
+</div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>預約體驗，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選樂器或項目</h3><p>點上方樂器卡，或在表單選啟蒙諮詢與空間租借。</p></div>
+<div class="step"><h3>留下日期時段</h3><p>填希望的日期、時段與學習者年齡。</p></div>
+<div class="step"><h3>工作室確認回覆</h3><p>確認體驗安排與細節，價格以正式回覆為準。</p></div>
+<div class="step"><h3>到場感受音樂</h3><p>先體驗一次，再決定要不要開始正式課程。</p></div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">GALLERY</div><h2>教室與舞台，<br>先看過再預約</h2><p>正式版會換上工作室實景與活動紀錄照片，讓家長與學生先感受空間氛圍。</p></div>
+<div class="tiles">
+<div class="tile t1"><span class="big">🎹</span>鋼琴教室<small>正式版放教室實景照片</small></div>
+<div class="tile t2"><span class="big">🎻</span>弦樂課程<small>正式版放上課紀錄照片</small></div>
+<div class="tile t3"><span class="big">🏅</span>檢定與比賽<small>正式版放成果紀錄</small></div>
+<div class="tile t4"><span class="big">🎼</span>音樂會空間<small>正式版放空間全景照片</small></div>
+</div></section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>預約前，先看這裡</h2></div>
+<details><summary>幾歲可以開始學？</summary><p>幼兒啟蒙從 3 歲起，兒童到成人都有個別教學。報名時留下學習者年齡，工作室會建議適合的開始方式。</p></details>
+<details><summary>課程價格怎麼計算？</summary><p>依樂器、課程類型與階段不同，價格請透過預約體驗或電話確認，本示範頁不標示未經工作室確認的金額。</p></details>
+<details><summary>可以準備檢定或音樂班升學嗎？</summary><p>工作室提供英國皇家檢定與音樂班升學指導，報名時在備註寫下目標，方便老師先了解程度。</p></details>
+<details><summary>琴房和音樂會空間怎麼租借？</summary><p>在表單選擇「琴房租借」或「音樂會空間租借」，留下日期、時段與用途，工作室確認後回覆。</p></details>
+<details><summary>這是聽音樂工作室官方網站嗎？</summary><p>不是。這是網站設計概念示範，正式合作後會換上工作室照片、師資介紹與價格，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>預約體驗／租借</h2><p>留下需求，工作室確認後回覆。此為示範流程，不會真的送出資料；送出後會產生一段可複製的摘要，方便貼到 LINE 或私訊。</p></div>
+<div class="info"><h3>工作室資訊</h3>
+<div><b>店名</b>聽音樂工作室 Ting Music Studio</div>
+<div><b>地址</b>新竹市龍山東路272號</div>
+<div><b>電話</b>0911-977097</div>
+<div><b>社群</b>Instagram @ting.musicstudio</div>
+<div><b>價格</b>課程與租借價格洽詢</div></div></div>
+<form id="bookForm" novalidate>
+<label for="service">選擇項目</label>
+<select id="service"><option value="">請選擇項目</option><option>鋼琴體驗</option><option>小提琴體驗</option><option>大提琴體驗</option><option>長笛體驗</option><option>幼兒啟蒙諮詢</option><option>檢定／升學諮詢</option><option>琴房租借</option><option>音樂會空間租借</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot" data-slot="上午">上午</button><button type="button" class="slot" data-slot="下午">下午</button><button type="button" class="slot" data-slot="晚上">晚上</button></div>
+<label for="age">學習者年齡（租借可填用途）</label><input id="age" placeholder="例如：6 歲／成人／練琴租借">
+<label for="cname">您的稱呼</label><input id="cname" placeholder="例如：王媽媽">
+<label for="contact">聯絡方式（電話或 LINE ID）</label><input id="contact" placeholder="方便工作室與您確認">
+<label for="note">想補充的需求</label><textarea id="note" rows="3" placeholder="學習經驗、檢定目標、租借人數等"></textarea>
+<div id="err"></div><div id="result"></div>
+<div id="summary"><label for="summaryText">可複製摘要（貼到 LINE 或私訊即可）</label>
+<textarea id="summaryText" readonly></textarea>
+<button type="button" class="copy-btn" id="copyBtn">複製摘要</button></div>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出預約（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">聽音樂工作室<small>TING MUSIC STUDIO</small></div>
+<p>概念示範・非官方網站｜設計雛形示意，課程、師資與價格以工作室正式公告為準</p></footer>
+<script>
+var slot="";
+document.querySelectorAll(".inst-card").forEach(function(card){
+ card.addEventListener("click",function(){
+  document.querySelectorAll(".inst-card").forEach(function(x){x.classList.remove("on")});
+  card.classList.add("on");
+  var service=card.getAttribute("data-service");
+  document.getElementById("service").value=service;
+  var note=document.getElementById("selectedNote");
+  note.innerHTML="♪ 已選取 <b>"+service+"</b>，已自動帶入下方預約表單，往下填日期與聯絡方式即可。";
+  note.style.display="block";
+ });
+});
+document.getElementById("service").addEventListener("change",function(){
+ var v=this.value;
+ document.querySelectorAll(".inst-card").forEach(function(card){
+  card.classList.toggle("on",card.getAttribute("data-service")===v);
+ });
+});
+document.querySelectorAll(".slot").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");slot=b.getAttribute("data-slot");
+ });
+});
+document.getElementById("bookForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var service=document.getElementById("service").value,
+ date=document.getElementById("date").value,
+ age=document.getElementById("age").value.trim(),
+ cname=document.getElementById("cname").value.trim(),
+ contact=document.getElementById("contact").value.trim(),
+ note=document.getElementById("note").value.trim(),
+ err=document.getElementById("err"),res=document.getElementById("result"),
+ sum=document.getElementById("summary"),sumText=document.getElementById("summaryText");
+ var miss=[];
+ if(!service)miss.push("選擇項目");if(!date)miss.push("希望日期");if(!slot)miss.push("希望時段");
+ if(!age)miss.push("學習者年齡／用途");if(!cname)miss.push("您的稱呼");if(!contact)miss.push("聯絡方式");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";sum.style.display="none";return;}
+ err.style.display="none";
+ res.innerHTML="🎼 已收到示範預約！<br>"+cname+" 您好，您預約的是「"+service+"」<br>日期："+date+"（"+slot+"）・"+age+"<br>正式版送出後，工作室會透過 "+contact+" 與您確認。"+(note?"<br>您的需求："+note:"");
+ res.style.display="block";
+ sumText.value="您好，我想預約聽音樂工作室：\n項目："+service+"\n日期："+date+"（"+slot+"）\n學習者年齡／用途："+age+"\n稱呼："+cname+"\n聯絡方式："+contact+(note?"\n備註："+note:"");
+ sum.style.display="block";
+ try{res.scrollIntoView({behavior:"smooth",block:"center"});}catch(_){}
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var t=document.getElementById("summaryText"),btn=this;
+ t.select();
+ function done(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent="複製摘要";},2000);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand("copy");}catch(_){}done();});}
+ else{try{document.execCommand("copy");}catch(_){}done();}
+});
+</script></body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桌遊聯盟－新竹竹北部落｜概念示範・非官方網站</title>
+<meta name="description" content="桌遊聯盟－新竹竹北部落網站設計概念示範，非官方網站。遊戲清單、收費方式、訂位與包場詢問一次看完。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17143a;--night2:#241d5e;--violet:#6c5ce7;--amber:#ffb340;--coral:#ff6b6b;--mint:#3fd0c9;--paper:#fffaf0;--ink:#211c4d;--muted:#6f6a94;--line:#e7e1ff;--shadow:0 22px 50px rgba(23,20,58,.22)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--coral);color:#fff;text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.02em;font-size:12.5px;opacity:.92}
+nav{position:sticky;top:52px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px clamp(18px,5vw,56px);background:rgba(23,20,58,.96);color:#fff;border-bottom:4px solid var(--amber)}
+.logo{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:23px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.logo em{color:var(--amber);font-style:normal}.logo span{display:block;font-size:12px;letter-spacing:.34em;color:#bdb6ff;font-family:"Noto Sans TC";font-weight:700}
+nav .links{display:flex;gap:24px;font-weight:700;font-size:15px;align-items:center}
+nav a{color:#fff;text-decoration:none}nav a:hover{color:var(--amber)}
+.nav-cta{background:var(--amber);color:var(--night)!important;padding:9px 20px;border-radius:999px;font-weight:900}
+@media(max-width:820px){nav .links a:not(.nav-cta){display:none}nav{top:66px}.logo{font-size:19px}}
+.hero{background:radial-gradient(640px 380px at 88% 8%,rgba(108,92,231,.55),transparent 65%),radial-gradient(520px 340px at 6% 92%,rgba(63,208,201,.28),transparent 65%),linear-gradient(155deg,var(--night),var(--night2));color:#fff;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;padding:clamp(54px,8vw,104px) clamp(20px,6vw,72px) 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.eyebrow{letter-spacing:.4em;font-weight:900;color:var(--mint);font-size:13px}
+h1{font-size:clamp(44px,7vw,80px);line-height:1.14;font-weight:900;margin:18px 0 14px;letter-spacing:.01em}
+h1 .hl{color:var(--amber);position:relative;white-space:nowrap}
+h1 .hl:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(255,107,107,.55);border-radius:99px;z-index:-1}
+.lede{color:#d8d3ff;max-width:560px;font-size:18px;margin-bottom:32px}
+.btn{display:inline-block;background:var(--amber);color:var(--night);text-decoration:none;font-weight:900;padding:15px 34px;border-radius:16px;border:none;cursor:pointer;font-size:17px;box-shadow:0 14px 30px rgba(255,179,64,.35);transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:#ffc266}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none;margin-left:12px}
+.hero-meta{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap}
+.hero-meta div b{font-family:"Baloo 2",sans-serif;font-size:27px;display:block;color:var(--amber);line-height:1.2}
+.hero-meta span{color:#bdb6ff;font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 36px rgba(0,0,0,.35))}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:16px;box-shadow:var(--shadow);padding:11px 17px;font-weight:900;font-size:15px;line-height:1.45}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-6px;bottom:44px;transform:rotate(-3deg)}.b2{right:-2px;top:30px;transform:rotate(3deg)}
+@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding-top:46px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.marquee{background:var(--amber);color:var(--night);overflow:hidden;padding:12px 0;font-weight:900;letter-spacing:.2em;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,96px) clamp(20px,6vw,72px)}
+.sec-head{max-width:700px;margin-bottom:42px}.sec-head .eyebrow{color:var(--violet)}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.35;margin:12px 0 10px;font-weight:900}
+.sec-head p{color:var(--muted)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:13px 26px;border-radius:999px;border:3px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.18s}
+.tab:hover{border-color:var(--violet)}
+.tab.on{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 12px 26px rgba(23,20,58,.28)}
+.panel{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;background:var(--night);color:#fff;border-radius:34px;padding:clamp(30px,5vw,54px);align-items:center;box-shadow:var(--shadow)}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+.panel h3{font-size:clamp(26px,3.6vw,38px);line-height:1.35;margin-bottom:12px}
+.panel p{color:#d8d3ff}.panel .price{color:var(--amber);font-weight:900;margin-top:18px;font-size:18px}
+.panel ul{list-style:none;font-weight:700}
+.panel li{padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.panel li:before{content:"🎲 ";margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:32px 28px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--violet)}
+.card .ic{font-size:42px}.card h3{font-size:22px;margin:12px 0 8px;font-weight:900}
+.card p{color:var(--muted);font-size:16px}
+.card ul{list-style:none;margin-top:14px;font-weight:700;font-size:15px}
+.card li{padding:5px 0;border-top:1px dashed var(--line)}.card li:before{content:"◆ ";color:var(--coral)}
+.card .price{margin-top:16px;font-weight:900;color:var(--violet)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.hours{background:linear-gradient(150deg,#efeaff,#e2fbf8);border-radius:36px;padding:clamp(32px,5vw,54px)}
+.hours h2{font-size:clamp(28px,4vw,42px);line-height:1.4;margin:12px 0 14px;font-weight:900}
+.hours p{color:#57517f}
+.checks{list-style:none;margin:22px 0;font-weight:700}
+.checks li{padding:10px 0;border-bottom:1px dashed #cfc6f5}.checks li:before{content:"✓ ";color:var(--violet);font-weight:900}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{border-radius:26px;min-height:210px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:900;font-size:21px;line-height:1.5;color:var(--night)}
+.tile small{font-weight:500;font-size:14px;opacity:.75}
+.tile .big{font-size:54px;margin-bottom:auto}
+.t1{background:linear-gradient(160deg,#ffd98a,#ffb340)}.t2{background:linear-gradient(160deg,#c9c2ff,#8f83f2);color:#fff}
+.t3{background:linear-gradient(160deg,#b8f1ec,#3fd0c9)}.t4{background:linear-gradient(160deg,#ffc4c4,#ff6b6b);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:24px;padding:30px;border:2px solid var(--line)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Baloo 2",sans-serif;font-size:42px;font-weight:800;color:var(--amber);display:block;line-height:1}
+.step h3{margin:12px 0 6px;font-weight:900}.step p{color:var(--muted);font-size:16px}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:900px){.book-wrap{grid-template-columns:1fr}}
+form{background:#fff;border-radius:30px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow);border:2px solid var(--line)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid #ddd6ff;border-radius:14px;font-size:16px;background:#fffdf6;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--violet)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 20px;border:2px solid #cfc6f5;border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;color:var(--ink)}
+.slot.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+#err{display:none;color:#c62828;font-weight:900;margin-top:14px}
+#result{display:none;background:#e8fbf6;border:2px solid var(--mint);border-radius:18px;padding:20px;margin-top:22px}
+#result p{font-weight:700;margin-bottom:12px}
+#summary{width:100%;min-height:120px;background:#fff}
+.copy-btn{margin-top:12px;background:var(--night);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px}
+.info{background:var(--night);color:#e6e2ff;border-radius:30px;padding:clamp(28px,4vw,44px)}
+.info h3{font-size:26px;margin-bottom:16px;color:#fff}
+.info div{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16);overflow-wrap:anywhere}
+.info b{color:var(--amber);margin-right:14px}
+.info a{color:var(--mint)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:38px 20px 54px;border-top:2px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，遊戲清單、收費與檔期以店家正式公告為準</small></div>
+<nav><div class="logo">桌遊<em>聯盟</em><span>新竹竹北部落</span></div>
+<div class="links"><a href="#play">玩法選擇</a><a href="#games">遊戲分類</a><a href="#hours">營業與收費</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">訂位詢問</a></div></nav>
+
+<header class="hero"><div class="hero-in">
+<div>
+<div class="eyebrow">竹北・桌遊・聚會空間</div>
+<h1>今晚，<br>開一局<span class="hl">新的冒險</span>。</h1>
+<p class="lede">遊戲清單、收費方式、訂位與包場詢問，一次看完、線上先問。不用再從粉專貼文裡慢慢找資訊。</p>
+<a class="btn" href="#book">線上訂位詢問</a><a class="btn ghost" href="#games">看遊戲分類</a>
+<div class="hero-meta">
+<div><b>週三–週五</b><span>12:00–21:00</span></div>
+<div><b>週六–週日</b><span>10:00–21:00</span></div>
+<div><b>竹北</b><span>縣政三街 57 號 2 樓</span></div>
+</div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 520" role="img" aria-label="桌遊骰子與棋盤插圖">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c5ce7"/><stop offset="1" stop-color="#3b2f8f"/></linearGradient>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs>
+<path d="M60 470 Q60 90 280 70 Q500 90 500 470 Z" fill="url(#bg1)" opacity=".55"/>
+<path d="M90 470 h380 l-34-96 H124 Z" fill="#fffaf0"/>
+<g><rect x="150" y="398" width="52" height="52" rx="10" fill="#ff6b6b"/><rect x="214" y="398" width="52" height="52" rx="10" fill="#ffb340"/><rect x="278" y="398" width="52" height="52" rx="10" fill="#3fd0c9"/><rect x="342" y="398" width="52" height="52" rx="10" fill="#6c5ce7"/></g>
+<g transform="rotate(-12 205 265)"><rect x="128" y="188" width="154" height="154" rx="30" fill="#ffffff"/><circle cx="168" cy="228" r="17" fill="#ff6b6b"/><circle cx="242" cy="228" r="17" fill="#211c4d"/><circle cx="205" cy="265" r="17" fill="#ffb340"/><circle cx="168" cy="302" r="17" fill="#211c4d"/><circle cx="242" cy="302" r="17" fill="#3fd0c9"/></g>
+<g transform="rotate(14 395 300)"><rect x="330" y="235" width="130" height="130" rx="26" fill="url(#bg2)"/><circle cx="368" cy="273" r="15" fill="#17143a"/><circle cx="422" cy="327" r="15" fill="#17143a"/></g>
+<g transform="rotate(-6 360 155)"><rect x="302" y="96" width="116" height="158" rx="16" fill="#fff"/><rect x="318" y="114" width="84" height="66" rx="10" fill="#c9c2ff"/><path d="M330 222 h60 M330 238 h42" stroke="#6f6a94" stroke-width="7" stroke-linecap="round"/><text x="360" y="160" text-anchor="middle" font-size="42">♟</text></g>
+<g fill="#ffb340"><path d="M105 140 l7 18 18 7 -18 7 -7 18 -7-18 -18-7 18-7z"/><circle cx="470" cy="150" r="7"/><circle cx="90" cy="330" r="6"/></g>
+<g fill="#3fd0c9"><circle cx="452" cy="420" r="7"/><path d="M478 250 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z"/></g>
+<path d="M118 486 q162-30 324 0" stroke="#ffb340" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="badge b1">訂位・包場<small>日期人數線上先問</small></div>
+<div class="badge b2">遊戲清單<small>正式版依店內收藏</small></div>
+</div>
+</div></header>
+
+<div class="marquee"><div>一般訂位 ◆ 包場詢問 ◆ 遊戲清單 ◆ 收費方式 ◆ 竹北部落 ◆ 週三至週日營業 ◆&nbsp;一般訂位 ◆ 包場詢問 ◆ 遊戲清單 ◆ 收費方式 ◆ 竹北部落 ◆ 週三至週日營業 ◆&nbsp;</div></div>
+
+<section id="play">
+<div class="sec-head"><div class="eyebrow">CHOOSE YOUR GAME NIGHT</div><h2>先選今晚的玩法，<br>表單自動幫您帶好</h2><p>點選下方分頁，右側說明與下方預約表單的「詢問項目」會同步切換，不用重複選。</p></div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-key="book">🎲 一般訂位</button>
+<button type="button" class="tab" data-key="party">🎉 包場詢問</button>
+<button type="button" class="tab" data-key="games">🃏 遊戲清單詢問</button>
+<button type="button" class="tab" data-key="price">💰 收費方式詢問</button>
+</div>
+<div class="panel">
+<div><h3 id="panelTitle">一般訂位</h3><p id="panelDesc">約朋友來開一局，先留下日期、時段與人數，店家確認後回覆，不用來回私訊問有沒有位子。</p><div class="price" id="panelPrice">收費方式洽詢</div></div>
+<ul id="panelList"><li>希望日期與時段</li><li>預計到場人數</li><li>想玩的遊戲類型</li><li>店家確認後回覆</li></ul>
+</div>
+</section>
+
+<section id="games">
+<div class="sec-head"><div class="eyebrow">GAME LIBRARY</div><h2>遊戲先分類好，<br>到店直接開局</h2><p>正式版會換上店內實際收藏清單與照片，客人出發前就能先挑好想玩的類型。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">🎉</div><h3>派對歡樂</h3><p>規則好上手、氣氛熱鬧，適合朋友聚會快速開局。</p><ul><li>多人同樂</li><li>新手友善</li><li>聚會首選</li></ul><div class="price">收費洽詢</div></article>
+<article class="card"><div class="ic">🧠</div><h3>策略思考</h3><p>喜歡規劃與布局的玩家，慢慢把一局玩深。</p><ul><li>深度對局</li><li>腦力激盪</li><li>進階玩家</li></ul><div class="price">收費洽詢</div></article>
+<article class="card"><div class="ic">👨‍👩‍👧</div><h3>家庭同樂</h3><p>全家一起玩的輕鬆選擇，假日行程先安排好。</p><ul><li>親子時光</li><li>輕鬆上手</li><li>假日出遊</li></ul><div class="price">收費洽詢</div></article>
+<article class="card"><div class="ic">⚔️</div><h3>雙人對決</h3><p>兩個人也能玩得精彩，約會行程多一個選擇。</p><ul><li>雙人專屬</li><li>快速對局</li><li>約會推薦</li></ul><div class="price">收費洽詢</div></article>
+</div>
+</section>
+
+<section id="hours"><div class="hours split">
+<div><div class="eyebrow">HOURS &amp; PRICING</div><h2>營業時間與收費，<br>出發前先看懂</h2>
+<p>正式網站會把收費方式整理成清楚的表格：平日與假日、計時或包時段，一眼看完再決定。</p>
+<ul class="checks">
+<li>週三至週五 12:00–21:00</li>
+<li>週六、週日 10:00–21:00</li>
+<li>收費方式正式版列表說明</li>
+<li>包場需求線上先填、店家回覆</li>
+</ul>
+<a class="btn" href="#book">詢問收費與檔期</a></div>
+<div class="tiles">
+<div class="tile t1"><span class="big">🎲</span>遊戲牆<small>正式版放店內實景照片</small></div>
+<div class="tile t2"><span class="big">🪑</span>聚會座位<small>正式版放空間全景</small></div>
+<div class="tile t3"><span class="big">🃏</span>熱門遊戲<small>正式版放收藏清單</small></div>
+<div class="tile t4"><span class="big">🎉</span>包場活動<small>正式版放活動紀錄</small></div>
+</div></div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>從詢問到開局，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選詢問項目</h3><p>一般訂位、包場、遊戲清單或收費方式，先選最接近的一種。</p></div>
+<div class="step"><h3>留下日期人數</h3><p>填希望的日期、時段與人數，需求一次說清楚。</p></div>
+<div class="step"><h3>店家確認回覆</h3><p>確認檔期與收費細節，內容以正式回覆為準。</p></div>
+<div class="step"><h3>到店開局</h3><p>帶著朋友到竹北部落，把時間留給遊戲與笑聲。</p></div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>出發前，先看這裡</h2></div>
+<details><summary>收費方式怎麼計算？</summary><p>正式收費方式請透過詢問表單或電話向店家確認，本概念示範頁不標示未經店家確認的金額。</p></details>
+<details><summary>營業時間是？</summary><p>週三至週五 12:00–21:00，週六、週日 10:00–21:00；實際營業情形以店家公告為準。</p></details>
+<details><summary>可以包場辦聚會嗎？</summary><p>可以在表單選擇「包場詢問」，留下日期與人數，店家確認檔期後回覆安排方式。</p></details>
+<details><summary>這是桌遊聯盟官方網站嗎？</summary><p>不是。這是網站設計概念示範，正式合作後會換上店家照片、遊戲清單與收費資訊，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>訂位／包場詢問</h2><p>留下需求，店家確認後回覆。此為示範流程，不會真的送出或儲存資料。</p></div>
+<div class="info"><h3>店家資訊</h3>
+<div><b>店名</b>桌遊聯盟－新竹竹北部落</div>
+<div><b>地址</b>新竹縣竹北市縣政三街57號2樓</div>
+<div><b>電話</b>03-5583286</div>
+<div><b>時間</b>週三至週五 12:00–21:00／週六日 10:00–21:00</div>
+<div><b>社群</b><a href="https://www.facebook.com/%E6%A1%8C%E9%81%8A%E8%81%AF%E7%9B%9F-%E6%96%B0%E7%AB%B9%E7%AB%B9%E5%8C%97%E9%83%A8%E8%90%BD-108869644307177" target="_blank" rel="noopener">Facebook 粉絲專頁</a></div>
+<div><b>價格</b>收費方式洽詢</div></div></div>
+<form id="f" novalidate>
+<label for="type">詢問項目</label>
+<select id="type"><option value="">請選擇</option><option>一般訂位</option><option>包場詢問</option><option>遊戲清單詢問</option><option>收費方式詢問</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot">下午</button><button type="button" class="slot">傍晚</button><button type="button" class="slot">晚上</button></div>
+<label for="people">預計人數</label><input type="number" id="people" min="1" placeholder="例如 6">
+<label for="name">聯絡姓名</label><input id="name" placeholder="怎麼稱呼您">
+<label for="phone">聯絡電話</label><input id="phone" inputmode="tel" placeholder="09xx-xxx-xxx">
+<label for="note">想補充的需求</label><textarea id="note" rows="3" placeholder="想玩的遊戲類型、聚會性質等"></textarea>
+<div id="err"></div>
+<div id="result"><p id="resultText"></p><textarea id="summary" readonly aria-label="可複製的詢問摘要"></textarea><button type="button" class="copy-btn" id="copyBtn">複製詢問摘要</button></div>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出詢問（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">桌遊<em>聯盟</em>・新竹竹北部落</div>
+<p>概念示範・非官方網站｜設計雛形示意，遊戲清單、收費與檔期以店家正式公告為準</p></footer>
+<script>
+var DATA={
+ book:{label:"一般訂位",title:"一般訂位",desc:"約朋友來開一局，先留下日期、時段與人數，店家確認後回覆，不用來回私訊問有沒有位子。",price:"收費方式洽詢",list:["希望日期與時段","預計到場人數","想玩的遊戲類型","店家確認後回覆"]},
+ party:{label:"包場詢問",title:"包場詢問",desc:"生日、社團或朋友聚會想包場，先把日期與人數留下來，店家確認檔期後再談安排方式。",price:"包場費用洽詢",list:["聚會日期與時段","預計參加人數","聚會性質說明","店家確認檔期回覆"]},
+ games:{label:"遊戲清單詢問",title:"遊戲清單詢問",desc:"想先知道店內有哪些遊戲可以玩，留下想找的類型，正式版會直接把收藏清單分類呈現。",price:"收費方式洽詢",list:["派對／策略／家庭／雙人","依人數挑遊戲","依新手程度推薦","正式版附完整清單"]},
+ price:{label:"收費方式詢問",title:"收費方式詢問",desc:"平日與假日的收費方式一次問清楚。正式網站會列表說明，客人看完再決定，不用私訊來回。",price:"價格洽詢，以店家回覆為準",list:["平日收費方式","假日收費方式","包場費用說明","店家確認後回覆"]}
+};
+var slot="";
+function setTab(key){
+ document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.key===key);});
+ var d=DATA[key];
+ document.getElementById("panelTitle").textContent=d.title;
+ document.getElementById("panelDesc").textContent=d.desc;
+ document.getElementById("panelPrice").textContent=d.price;
+ document.getElementById("panelList").innerHTML=d.list.map(function(x){return "<li>"+x+"</li>";}).join("");
+ document.getElementById("type").value=d.label;
+}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.key);});});
+document.getElementById("type").addEventListener("change",function(){
+ var v=this.value;
+ Object.keys(DATA).forEach(function(k){if(DATA[k].label===v)setTab(k);});
+});
+document.querySelectorAll(".slot").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("on");});
+ b.classList.add("on");slot=b.textContent.trim();
+});});
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var type=document.getElementById("type").value,date=document.getElementById("date").value,
+ people=document.getElementById("people").value,name=document.getElementById("name").value.trim(),
+ phone=document.getElementById("phone").value.trim(),note=document.getElementById("note").value.trim(),
+ err=document.getElementById("err"),res=document.getElementById("result");
+ var miss=[];
+ if(!type)miss.push("詢問項目");if(!date)miss.push("希望日期");if(!slot)miss.push("希望時段");
+ if(!people||Number(people)<1)miss.push("預計人數");if(!name)miss.push("聯絡姓名");
+ if(!/^09\d{8}$/.test(phone.replace(/[-\s]/g,"")))miss.push("聯絡電話（09 開頭 10 碼）");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";return;}
+ err.style.display="none";
+ var summary="【桌遊聯盟－新竹竹北部落 詢問】\n項目："+type+"\n日期："+date+"（"+slot+"）\n人數："+people+" 人\n姓名："+name+"\n電話："+phone+(note?"\n需求："+note:"");
+ document.getElementById("resultText").textContent="🎲 已收到示範詢問！"+name+" 您好，您詢問的是「"+type+"」，正式版送出後店家會與您確認檔期與收費。";
+ document.getElementById("summary").value=summary;
+ res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var s=document.getElementById("summary");s.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s.value);}
+ else{document.execCommand("copy");}
+ this.textContent="已複製 ✓";
+});
+setTab("book");
+</script></body></html>

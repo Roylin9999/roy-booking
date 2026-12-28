@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura nail｜美甲預約 示範網站</title>
+<meta name="description" content="Laura nail 網站設計示範，概念示範・非官方網站。新豐鄉近明新科大，預約制美甲，作品風格、預約規則與線上預約諮詢。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fdf9f4;--pearl:#f7ecf1;--lilac:#cdb4db;--lilac-d:#8e6fa8;--rose:#d9a0b6;--rose-d:#b06a87;--gold:#c9a24b;--ink:#453545;--muted:#8d7a88;--line:#efdde6;--shadow:0 20px 48px rgba(176,106,135,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.85;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#453545,#6b4a63);color:#fbeef4;text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.03em;font-size:12.5px;opacity:.88}
+nav{position:sticky;top:53px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px clamp(18px,5vw,56px);background:rgba(253,249,244,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:31px;font-weight:600;letter-spacing:.04em;line-height:1}.logo em{color:var(--rose-d);font-style:italic}.logo small{display:block;font-family:"Noto Sans TC";font-size:11px;letter-spacing:.5em;color:var(--muted);font-weight:700;margin-top:3px}
+nav .links{display:flex;gap:26px;align-items:center;font-weight:700;font-size:15px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--rose-d)}
+.nav-cta{background:linear-gradient(120deg,var(--rose),var(--lilac));color:#fff!important;padding:10px 22px;border-radius:999px;box-shadow:0 10px 22px rgba(176,106,135,.3)}
+@media(max-width:820px){nav .links a:not(.nav-cta){display:none}nav{top:67px}}
+.hero{position:relative;max-width:1240px;margin:0 auto;padding:clamp(54px,8vw,104px) clamp(20px,6vw,72px) 76px;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(560px 380px at 8% 6%,#f6e3ee,transparent 65%),radial-gradient(500px 340px at 94% 16%,#e9ddf5,transparent 65%),radial-gradient(420px 300px at 55% 105%,#fdeedd,transparent 65%)}
+.eyebrow{letter-spacing:.44em;font-weight:900;color:var(--lilac-d);font-size:13px}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,8.5vw,96px);line-height:.98;font-weight:600;margin:18px 0 8px}
+h1 .it{font-style:italic;background:linear-gradient(100deg,var(--rose-d),var(--lilac-d) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(25px,3.6vw,38px);line-height:1.5;font-weight:900}
+.hero h2 mark{background:linear-gradient(transparent 60%,#f3d9e6 60%);color:inherit;padding:0 4px}
+.lede{color:var(--muted);max-width:540px;margin:22px 0 32px;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--rose-d),var(--lilac-d));color:#fff;text-decoration:none;font-weight:900;padding:15px 34px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-family:inherit;box-shadow:0 14px 28px rgba(176,106,135,.34);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(176,106,135,.4)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;margin-left:12px}
+.hero-meta{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap}.hero-meta div b{font-family:"Cormorant Garamond",serif;font-size:30px;display:block;color:var(--rose-d);line-height:1.15}.hero-meta span{color:var(--muted);font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 36px rgba(142,111,168,.22))}
+.badge{position:absolute;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 18px;font-weight:900;font-size:15px}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-6px;bottom:64px;transform:rotate(-3deg)}.b2{right:-2px;top:30px;transform:rotate(3deg)}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:42px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.marquee{background:linear-gradient(90deg,var(--rose-d),var(--lilac-d));color:#fff;overflow:hidden;padding:13px 0;font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.22em;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(62px,8vw,98px) clamp(20px,6vw,72px)}
+.sec-head{max-width:700px;margin-bottom:42px}.sec-head .eyebrow{color:var(--rose-d)}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(30px,4.4vw,46px);line-height:1.4;margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:11px 24px;border:2px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:900;font-size:15.5px;font-family:inherit;color:var(--ink);transition:.2s}
+.tab:hover{border-color:var(--rose)}.tab.on{background:linear-gradient(120deg,var(--rose-d),var(--lilac-d));color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(176,106,135,.3)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:32px;padding:clamp(28px,4.5vw,48px);box-shadow:0 10px 30px rgba(69,53,69,.06)}
+.panel.on{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(max-width:860px){.panel.on{grid-template-columns:1fr}}
+.panel h3{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.panel p{color:var(--muted)}.panel ul{list-style:none;margin-top:18px;font-weight:700}
+.panel li{padding:8px 0;border-top:1px dashed var(--line)}.panel li:before{content:"✦ ";color:var(--gold)}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.swatch{border-radius:150px 150px 24px 24px;min-height:190px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;line-height:1.5;color:#5b4256}
+.swatch small{font-family:"Noto Sans TC";font-weight:500;font-size:13.5px;opacity:.85}
+.sw1{background:linear-gradient(160deg,#f9e8f1,#e3c8e8 55%,#cdb4db)}.sw2{background:linear-gradient(160deg,#fdf3e7,#f3d9c8 60%,#e8b7a5)}
+.sw3{background:linear-gradient(160deg,#eef0fa,#c9d2ee 60%,#a9b8e0)}.sw4{background:linear-gradient(160deg,#fbeef0,#f2c6d4 60%,#df9db6)}
+.swatch .big{font-size:44px;margin-bottom:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 30px;box-shadow:0 8px 26px rgba(69,53,69,.05);transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--rose),var(--lilac),var(--gold))}
+.card .ic{font-size:40px}.card h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:16px}.card .big-num{font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:600;color:var(--rose-d);line-height:1}
+.price{margin-top:18px;font-weight:900;color:var(--rose-d)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.rules{background:linear-gradient(145deg,#f9edf3,#ece1f6);border-radius:36px;padding:clamp(34px,5vw,56px)}
+.rules h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.45;margin:12px 0 14px}
+.rules p{color:#6d5a68}.checks{list-style:none;margin:24px 0;font-weight:700}
+.checks li{padding:10px 0;border-bottom:1px dashed #ddc3d4}.checks li:before{content:"✓ ";color:var(--lilac-d);font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600;color:var(--lilac);display:block;line-height:1}
+.step h3{margin:12px 0 6px;font-family:"Noto Serif TC",serif}.step p{color:var(--muted);font-size:16px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-family:"Noto Serif TC",serif;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:920px){.book-wrap{grid-template-columns:1fr}}
+form{background:#fff;border-radius:30px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow);border:1px solid var(--line)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid #ecdce6;border-radius:14px;font-size:16px;background:#fffdfb;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 20px;border:2px solid #ecd2e0;border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;color:var(--ink)}
+.slot.on{background:linear-gradient(120deg,var(--rose-d),var(--lilac-d));color:#fff;border-color:transparent}
+#result{display:none;background:#f3eefb;border:2px solid var(--lilac);border-radius:18px;padding:20px;margin-top:22px;font-weight:700;white-space:pre-line;word-break:break-word}
+#err{display:none;color:#b3261e;font-weight:900;margin-top:14px}
+.copy-btn{display:none;margin-top:14px;background:#fff;color:var(--rose-d);border:2px solid var(--rose);padding:11px 26px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit;font-size:15.5px}
+.info{background:linear-gradient(155deg,#453545,#5d4258);color:#fbeef4;border-radius:30px;padding:clamp(28px,4vw,44px)}
+.info h3{font-family:"Noto Serif TC",serif;font-size:26px;margin-bottom:16px}
+.info div{padding:11px 0;border-bottom:1px solid rgba(251,238,244,.18)}.info b{color:#f0c9da;margin-right:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:38px 20px 54px;border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，作品、時段與價格以店家正式公告為準</small></div>
+<nav><div class="logo">Laura <em>nail</em><small>NAIL STUDIO</small></div>
+<div class="links"><a href="#styles">作品風格</a><a href="#rules">預約規則</a><a href="#flow">預約流程</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">線上預約</a></div></nav>
+
+<header class="hero">
+<div>
+<div class="eyebrow">新豐鄉・近明新科大・預約制美甲</div>
+<h1>Laura <span class="it">nail</span></h1>
+<h2>指尖的光澤，<br>是每天都看得見的<mark>好心情</mark>。</h2>
+<p class="lede">偏光鏡面的溫柔光澤、氣質感滿滿的日常款，先在網站把風格看好、時段選好，不用再等每月開放私訊搶時間。</p>
+<a class="btn" href="#book">線上預約諮詢</a><a class="btn ghost" href="#styles">先看作品風格</a>
+<div class="hero-meta"><div><b>5 號</b><span>每月舊客預約開放</span></div><div><b>10 號</b><span>每月新客預約開放</span></div><div><b>1 對 1</b><span>預約制・禁止攜伴</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 520" role="img" aria-label="指甲油瓶插圖">
+<defs><linearGradient id="arch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3ee"/><stop offset="1" stop-color="#e3d3f2"/></linearGradient>
+<linearGradient id="polish1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c6d4"/><stop offset=".55" stop-color="#d9a0b6"/><stop offset="1" stop-color="#b06a87"/></linearGradient>
+<linearGradient id="polish2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6dcf7"/><stop offset=".55" stop-color="#cdb4db"/><stop offset="1" stop-color="#8e6fa8"/></linearGradient>
+<linearGradient id="polish3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset=".55" stop-color="#ecd3a0"/><stop offset="1" stop-color="#c9a24b"/></linearGradient></defs>
+<path d="M70 500 V250 Q70 55 280 55 Q490 55 490 250 V500 Z" fill="url(#arch)"/>
+<path d="M112 500 V262 Q112 100 280 100 Q448 100 448 262 V500 Z" fill="#fdf9f4"/>
+<circle cx="392" cy="168" r="34" fill="#f3d9e6"/><circle cx="168" cy="140" r="22" fill="#e9ddf5"/>
+<g><rect x="150" y="252" width="34" height="66" rx="8" fill="#453545"/><rect x="126" y="318" width="82" height="118" rx="20" fill="url(#polish1)"/><rect x="140" y="334" width="16" height="84" rx="8" fill="#fff" opacity=".45"/></g>
+<g><rect x="263" y="212" width="34" height="70" rx="8" fill="#453545"/><rect x="236" y="282" width="88" height="154" rx="22" fill="url(#polish2)"/><rect x="251" y="300" width="17" height="112" rx="8" fill="#fff" opacity=".5"/></g>
+<g><rect x="376" y="252" width="34" height="66" rx="8" fill="#453545"/><rect x="352" y="318" width="82" height="118" rx="20" fill="url(#polish3)"/><rect x="366" y="334" width="16" height="84" rx="8" fill="#fff" opacity=".45"/></g>
+<path d="M118 462 q162-30 324 0" stroke="#d9a0b6" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g fill="#c9a24b"><path d="M196 176 l4 12 12 4 -12 4 -4 12 -4-12 -12-4 12-4z"/><path d="M356 116 l3 10 10 3 -10 3 -3 10 -3-10 -10-3 10-3z"/><path d="M428 268 l3 10 10 3 -10 3 -3 10 -3-10 -10-3 10-3z"/></g>
+<g fill="#b06a87"><circle cx="140" cy="230" r="5"/><circle cx="440" cy="380" r="5"/></g>
+<g fill="#8e6fa8"><circle cx="226" cy="150" r="4"/><circle cx="122" cy="386" r="4"/></g>
+</svg>
+<div class="badge b1">偏光鏡面<small>溫柔光澤・氣質感</small></div>
+<div class="badge b2">預約制<small>每月 5／10 號開放</small></div>
+</div></header>
+
+<div class="marquee"><div>偏光鏡面 ✦ 氣質日常 ✦ 設計款討論 ✦ 預約制 ✦ 每月 5 號舊客 ✦ 每月 10 號新客 ✦&nbsp;偏光鏡面 ✦ 氣質日常 ✦ 設計款討論 ✦ 預約制 ✦ 每月 5 號舊客 ✦ 每月 10 號新客 ✦&nbsp;</div></div>
+
+<section id="styles">
+<div class="sec-head"><div class="eyebrow">NAIL STYLES</div><h2>先選喜歡的風格，<br>預約時直接帶著走</h2><p>點選風格分頁，下面的預約表單會自動帶入。正式版會換上 Laura nail 的真實作品照片，依風格分類整理好找。</p></div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-style="偏光鏡面">✨ 偏光鏡面</button>
+<button type="button" class="tab" data-style="氣質日常">🌸 氣質日常</button>
+<button type="button" class="tab" data-style="設計款討論">🎨 設計款討論</button>
+<button type="button" class="tab" data-style="還沒想法，想先討論">💬 還沒想法</button>
+</div>
+<div class="panel on" data-panel="偏光鏡面">
+<div><h3>偏光鏡面・溫柔的光澤感</h3><p>光線一轉，顏色跟著輕輕變。低調卻有存在感，是近期作品裡很受歡迎的氣質款。</p>
+<ul><li>正式版放偏光鏡面作品集</li><li>色系可先線上挑選討論</li><li>價格依款式洽詢</li></ul>
+<div class="price">款式價格洽詢</div></div>
+<div class="swatches"><div class="swatch sw1"><span class="big">✨</span>珍珠粉紫<small>正式版放作品照片</small></div><div class="swatch sw3"><span class="big">🫧</span>霧藍偏光<small>正式版放作品照片</small></div></div>
+</div>
+<div class="panel" data-panel="氣質日常">
+<div><h3>氣質日常・耐看好搭配</h3><p>上班、上課、日常穿搭都好配的溫柔色系，伸手就是乾淨精緻的感覺。</p>
+<ul><li>正式版依色系分類作品</li><li>素色與簡約設計分開看</li><li>價格依款式洽詢</li></ul>
+<div class="price">款式價格洽詢</div></div>
+<div class="swatches"><div class="swatch sw2"><span class="big">🌸</span>奶茶裸粉<small>正式版放作品照片</small></div><div class="swatch sw4"><span class="big">🎀</span>玫瑰日常<small>正式版放作品照片</small></div></div>
+</div>
+<div class="panel" data-panel="設計款討論">
+<div><h3>設計款・帶著想法來聊</h3><p>有想做的圖案、節慶主題或參考照片，先在預約表單寫下來，到店直接討論怎麼做。</p>
+<ul><li>參考圖先附在諮詢需求</li><li>複雜度與時間事先確認</li><li>價格依設計洽詢</li></ul>
+<div class="price">設計價格洽詢</div></div>
+<div class="swatches"><div class="swatch sw4"><span class="big">🎨</span>手繪設計<small>正式版放作品照片</small></div><div class="swatch sw1"><span class="big">💎</span>飾品搭配<small>正式版放作品照片</small></div></div>
+</div>
+<div class="panel" data-panel="還沒想法，想先討論">
+<div><h3>還沒想法・先聊聊也可以</h3><p>不知道適合什麼顏色或款式沒關係，留下平常的穿搭風格與場合，預約確認時一起討論。</p>
+<ul><li>依日常風格一起挑選</li><li>先看作品集再決定</li><li>價格確認後再施作</li></ul>
+<div class="price">諮詢後報價洽詢</div></div>
+<div class="swatches"><div class="swatch sw3"><span class="big">💬</span>風格諮詢<small>正式版放作品照片</small></div><div class="swatch sw2"><span class="big">🤍</span>第一次美甲<small>正式版放作品照片</small></div></div>
+</div>
+</section>
+
+<section id="rules"><div class="rules split">
+<div><div class="eyebrow">BOOKING RULES</div><h2>預約規則先看懂，<br>開放日不手忙腳亂</h2>
+<p>Laura nail 是預約制，每月固定日期開放預約。正式網站會把規則與可預約時段放在同一頁，不用再翻精選限動找時段表。</p>
+<ul class="checks"><li>每月 5 號開放舊客預約</li><li>每月 10 號開放新客預約</li><li>預約制・禁止攜伴</li><li>詳細地址預約後提供</li></ul>
+<a class="btn" href="#book">填預約諮詢</a></div>
+<div class="cards" style="grid-template-columns:1fr 1fr">
+<article class="card"><div class="big-num">5</div><h3>舊客先約</h3><p>每月 5 號，舊客優先選時段。</p></article>
+<article class="card"><div class="big-num">10</div><h3>新客開放</h3><p>每月 10 號，新客開放預約。</p></article>
+<article class="card"><div class="ic">📍</div><h3>新豐・近明新科大</h3><p>詳細地址於預約確認後提供。</p></article>
+<article class="card"><div class="ic">💅</div><h3>一人專屬時段</h3><p>禁止攜伴，把時間留給自己。</p></article>
+</div></div></section>
+
+<section id="flow">
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>從選風格到完成，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選喜歡的風格</h3><p>先在作品風格分頁挑方向，表單會自動帶入。</p></div>
+<div class="step"><h3>留下希望時段</h3><p>填希望日期與時段，舊客／新客身分一起註明。</p></div>
+<div class="step"><h3>店家確認回覆</h3><p>確認時段、款式與價格，詳細地址一併提供。</p></div>
+<div class="step"><h3>準時到店享受</h3><p>禁止攜伴，一人專屬的放鬆美甲時光。</p></div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">PRICE GUIDE</div><h2>價目整理好，<br>預約前先有概念</h2><p>正式版會依店家價目表上架分類與金額；本示範頁不標示未經店家確認的價格，一律洽詢。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">✨</div><h3>鏡面／偏光款</h3><p>偏光鏡面等光澤款式，依色系與設計確認。</p><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🌸</div><h3>日常氣質款</h3><p>素色與簡約設計，依款式複雜度確認。</p><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🎨</div><h3>設計款</h3><p>手繪與飾品搭配，先討論再報價。</p><div class="price">價格洽詢</div></article>
+</div></section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>預約前，先看這裡</h2></div>
+<details><summary>新客和舊客預約日期不同嗎？</summary><p>是的。每月 5 號先開放舊客預約，10 號再開放新客預約，實際可預約時段以店家公告為準。</p></details>
+<details><summary>可以帶朋友或家人陪同嗎？</summary><p>Laura nail 為預約制並禁止攜伴，一人專屬時段，敬請配合。</p></details>
+<details><summary>店在哪裡？</summary><p>位於新豐鄉、近明新科大，詳細地址於預約確認後提供。</p></details>
+<details><summary>價格怎麼計算？</summary><p>依款式與設計複雜度不同，價格請透過預約諮詢確認，本示範頁不標示未經店家確認的金額。</p></details>
+<details><summary>這是 Laura nail 官方網站嗎？</summary><p>不是。這是概念示範・非官方網站，正式合作後會換上店家作品、價目與時段，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>線上預約諮詢</h2><p>留下需求，店家確認時段後回覆。此為示範流程，不會真的送出資料；送出後可複製摘要貼到 IG 小盒子。</p></div>
+<div class="info"><h3>店家資訊</h3>
+<div><b>店名</b>Laura nail</div>
+<div><b>類型</b>預約制美甲</div>
+<div><b>地區</b>新豐鄉・近明新科大（詳細地址預約後提供）</div>
+<div><b>社群</b>Instagram @laura_.0429</div>
+<div><b>預約</b>每月 5 號舊客・10 號新客開放</div>
+<div><b>價格</b>款式價格洽詢</div></div></div>
+<form id="f" novalidate>
+<label for="style">想做的風格</label>
+<select id="style"><option value="">請選擇</option><option>偏光鏡面</option><option>氣質日常</option><option>設計款討論</option><option>還沒想法，想先討論</option></select>
+<label for="guest">預約身分</label>
+<select id="guest"><option value="">請選擇</option><option>舊客</option><option>新客</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot">上午</button><button type="button" class="slot">下午</button><button type="button" class="slot">晚上</button></div>
+<label for="name">聯絡姓名</label><input id="name" placeholder="怎麼稱呼您">
+<label for="contact">聯絡方式（IG 帳號或電話）</label><input id="contact" placeholder="@帳號 或 09xx-xxx-xxx">
+<label for="note">想補充的需求</label><textarea id="note" rows="3" placeholder="喜歡的顏色、參考款式、場合等"></textarea>
+<div id="err"></div><div id="result"></div>
+<button type="button" class="copy-btn" id="copyBtn">複製預約摘要</button>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出預約諮詢（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">Laura <em>nail</em></div>
+<p>概念示範・非官方網站｜設計雛形示意，作品、時段與價格以店家正式公告為準</p></footer>
+<script>
+let slot="",summary="";
+const styleSel=document.getElementById("style");
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.dataset.panel===t.dataset.style));
+ styleSel.value=t.dataset.style;
+}));
+styleSel.addEventListener("change",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.style===styleSel.value));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.dataset.panel===styleSel.value));
+});
+document.querySelectorAll(".slot").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.textContent.trim();
+}));
+document.getElementById("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const err=document.getElementById("err"),res=document.getElementById("result"),copyBtn=document.getElementById("copyBtn");
+ const miss=[];
+ if(!v("style"))miss.push("想做的風格");if(!v("guest"))miss.push("預約身分");if(!v("date"))miss.push("希望日期");
+ if(!slot)miss.push("希望時段");if(!v("name"))miss.push("聯絡姓名");if(!v("contact"))miss.push("聯絡方式");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";copyBtn.style.display="none";return;}
+ err.style.display="none";
+ summary="【Laura nail 預約諮詢】\n風格："+v("style")+"\n身分："+v("guest")+"\n希望日期："+v("date")+"（"+slot+"）\n姓名："+v("name")+"\n聯絡方式："+v("contact")+(v("note")?"\n需求："+v("note"):"");
+ res.textContent="💅 已收到示範預約！\n"+summary+"\n正式版送出後，店家會確認時段與價格，詳細地址一併提供。";
+ res.style.display="block";copyBtn.style.display="inline-block";copyBtn.textContent="複製預約摘要";
+ res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const btn=document.getElementById("copyBtn");
+ try{await navigator.clipboard.writeText(summary);btn.textContent="已複製 ✓ 可貼到 IG 小盒子";}
+ catch(_){btn.textContent="複製失敗，請手動選取上方摘要";}
+});
+</script></body></html>

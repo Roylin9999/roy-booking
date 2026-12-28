@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乘風單車店｜概念示範・非官方網站</title>
+<meta name="description" content="乘風單車店網站設計概念示範，非官方網站。KHS 功學社單車專賣、配件零件、維修改裝保養線上預約。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,800;1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--asphalt:#16181d;--asphalt2:#22262e;--lime:#b8e62e;--lime-d:#8fbc1a;--orange:#ff7a1a;--sky:#37b6ff;--paper:#f4f6f0;--ink:#1d2129;--muted:#626a76;--line:#dde3d2;--shadow:0 22px 50px rgba(22,24,29,.24)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--orange);color:#fff;text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.02em;font-size:12.5px;opacity:.94}
+nav{position:sticky;top:52px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px clamp(18px,5vw,56px);background:rgba(22,24,29,.97);color:#fff;border-bottom:4px solid var(--lime)}
+.logo{font-size:24px;font-weight:900;letter-spacing:.1em;white-space:nowrap;font-style:italic}
+.logo em{color:var(--lime);font-style:italic}.logo span{display:block;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.42em;color:#9aa3ae;font-style:normal;font-weight:800}
+nav .links{display:flex;gap:24px;font-weight:700;font-size:15px;align-items:center}
+nav a{color:#fff;text-decoration:none}nav a:hover{color:var(--lime)}
+.nav-cta{background:var(--lime);color:var(--asphalt)!important;padding:9px 20px;font-weight:900;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+@media(max-width:840px){nav .links a:not(.nav-cta){display:none}nav{top:66px}.logo{font-size:20px}}
+.hero{background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(184,230,46,.05) 90px 92px),radial-gradient(640px 380px at 90% 4%,rgba(55,182,255,.22),transparent 65%),linear-gradient(155deg,var(--asphalt),var(--asphalt2));color:#fff;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;padding:clamp(54px,8vw,104px) clamp(20px,6vw,72px) 76px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.eyebrow{letter-spacing:.4em;font-weight:900;color:var(--lime);font-size:13px}
+h1{font-size:clamp(46px,7.2vw,84px);line-height:1.14;font-weight:900;font-style:italic;margin:18px 0 14px}
+h1 .hl{color:var(--lime)}
+h1 .slash{color:var(--orange)}
+.lede{color:#c6ccd6;max-width:560px;font-size:18px;margin-bottom:32px}
+.btn{display:inline-block;background:var(--lime);color:var(--asphalt);text-decoration:none;font-weight:900;padding:15px 36px;border:none;cursor:pointer;font-size:17px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.2s;font-family:inherit}
+.btn:hover{background:#cdf45e;transform:translateX(3px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);margin-left:12px}
+.hero-meta{display:flex;gap:32px;margin-top:44px;flex-wrap:wrap}
+.hero-meta div b{font-family:Archivo,"Noto Sans TC",sans-serif;font-size:26px;display:block;color:var(--lime);line-height:1.25;font-style:italic}
+.hero-meta span{color:#9aa3ae;font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 36px rgba(0,0,0,.45))}
+.badge{position:absolute;background:#fff;color:var(--ink);box-shadow:var(--shadow);padding:11px 17px;font-weight:900;font-size:15px;line-height:1.45;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-4px;bottom:40px;transform:rotate(-2deg)}.b2{right:0;top:28px;transform:rotate(2deg)}
+@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding-top:46px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.marquee{background:var(--lime);color:var(--asphalt);overflow:hidden;padding:12px 0;font-weight:900;letter-spacing:.22em;white-space:nowrap;font-style:italic}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,96px) clamp(20px,6vw,72px)}
+.sec-head{max-width:720px;margin-bottom:42px}.sec-head .eyebrow{color:var(--lime-d)}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.35;margin:12px 0 10px;font-weight:900;font-style:italic}
+.sec-head p{color:var(--muted)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:13px 28px;border:3px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:.18s}
+.tab:hover{border-color:var(--lime-d)}
+.tab.on{background:var(--asphalt);color:var(--lime);border-color:var(--asphalt)}
+.panel{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;background:var(--asphalt);color:#fff;border-radius:8px;padding:clamp(30px,5vw,54px);align-items:center;box-shadow:var(--shadow);border-left:10px solid var(--lime)}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+.panel h3{font-size:clamp(26px,3.6vw,38px);line-height:1.35;margin-bottom:12px;font-style:italic}
+.panel p{color:#c6ccd6}.panel .price{color:var(--lime);font-weight:900;margin-top:18px;font-size:18px}
+.panel ul{list-style:none;font-weight:700}
+.panel li{padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.panel li:before{content:"▸ ";color:var(--orange);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px}
+.card{background:#fff;border:2px solid var(--line);border-top:8px solid var(--asphalt);border-radius:8px;padding:32px 28px;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-top-color:var(--lime-d)}
+.card .ic{font-size:42px}.card h3{font-size:22px;margin:12px 0 8px;font-weight:900}
+.card p{color:var(--muted);font-size:16px}
+.card ul{list-style:none;margin-top:14px;font-weight:700;font-size:15px}
+.card li{padding:5px 0;border-top:1px dashed var(--line)}.card li:before{content:"▸ ";color:var(--orange);font-weight:900}
+.card .price{margin-top:16px;font-weight:900;color:var(--lime-d)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.service{background:linear-gradient(150deg,#eef5da,#e2f1fb);border-radius:8px;border-left:10px solid var(--orange);padding:clamp(32px,5vw,54px)}
+.service h2{font-size:clamp(28px,4vw,42px);line-height:1.4;margin:12px 0 14px;font-weight:900;font-style:italic}
+.service p{color:#4c5546}
+.checks{list-style:none;margin:22px 0;font-weight:700}
+.checks li{padding:10px 0;border-bottom:1px dashed #c3cfae}.checks li:before{content:"✓ ";color:var(--lime-d);font-weight:900}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{border-radius:8px;min-height:210px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:900;font-size:21px;line-height:1.5;color:var(--asphalt)}
+.tile small{font-weight:500;font-size:14px;opacity:.75}
+.tile .big{font-size:54px;margin-bottom:auto}
+.t1{background:linear-gradient(160deg,#d8f79a,#b8e62e)}.t2{background:linear-gradient(160deg,#3a404c,#16181d);color:#fff}
+.t3{background:linear-gradient(160deg,#ffc79a,#ff7a1a);color:#fff}.t4{background:linear-gradient(160deg,#bde6ff,#37b6ff)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:8px;padding:30px;border:2px solid var(--line)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:Archivo,sans-serif;font-size:42px;font-weight:800;font-style:italic;color:var(--orange);display:block;line-height:1}
+.step h3{margin:12px 0 6px;font-weight:900}.step p{color:var(--muted);font-size:16px}
+.faq details{background:#fff;border:2px solid var(--line);border-radius:8px;padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:900px){.book-wrap{grid-template-columns:1fr}}
+form{background:#fff;border-radius:8px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow);border:2px solid var(--line);border-top:10px solid var(--lime)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid #d5dcc4;border-radius:6px;font-size:16px;background:#fbfdf6;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--lime-d)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 22px;border:2px solid #c9d6a8;background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;color:var(--ink);clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.slot.on{background:var(--asphalt);color:var(--lime);border-color:var(--asphalt)}
+#err{display:none;color:#c62828;font-weight:900;margin-top:14px}
+#result{display:none;background:#f0f9dc;border:2px solid var(--lime-d);border-radius:8px;padding:20px;margin-top:22px}
+#result p{font-weight:700;margin-bottom:12px}
+#summary{width:100%;min-height:120px;background:#fff}
+.copy-btn{margin-top:12px;background:var(--asphalt);color:var(--lime);border:none;padding:12px 26px;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.info{background:var(--asphalt);color:#dfe4ec;border-radius:8px;border-left:10px solid var(--orange);padding:clamp(28px,4vw,44px)}
+.info h3{font-size:26px;margin-bottom:16px;color:#fff;font-style:italic}
+.info div{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16);overflow-wrap:anywhere}
+.info b{color:var(--lime);margin-right:14px}
+.info a{color:var(--sky)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:38px 20px 54px;border-top:2px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，車款、配件與維修價格以店家正式公告為準</small></div>
+<nav><div class="logo">乘風<em>單車店</em><span>CHENG FENG BIKE</span></div>
+<div class="links"><a href="#service">服務選擇</a><a href="#bikes">車款配件</a><a href="#repair">維修保養</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">預約諮詢</a></div></nav>
+
+<header class="hero"><div class="hero-in">
+<div>
+<div class="eyebrow">新竹・KHS 功學社單車專賣</div>
+<h1>乘風出發，<br><span class="hl">騎得更遠</span><span class="slash">／</span></h1>
+<p class="lede">車款介紹、配件零件、維修改裝保養，一次看完、線上先約。不用再靠粉專貼文找資訊，車有狀況先填表單。</p>
+<a class="btn" href="#book">線上預約諮詢</a><a class="btn ghost" href="#bikes">看車款配件</a>
+<div class="hero-meta">
+<div><b>KHS</b><span>功學社單車專賣</span></div>
+<div><b>維修・改裝</b><span>保養線上預約</span></div>
+<div><b>新竹市</b><span>中山路 204 號</span></div>
+</div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 520" role="img" aria-label="單車插圖">
+<defs><linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdf45e"/><stop offset="1" stop-color="#8fbc1a"/></linearGradient></defs>
+<g stroke="rgba(184,230,46,.35)" stroke-width="6" stroke-linecap="round">
+<path d="M30 150 h120"/><path d="M14 205 h150"/><path d="M40 260 h100"/><path d="M420 110 h110"/><path d="M452 160 h90"/>
+</g>
+<circle cx="470" cy="96" r="34" fill="#ff7a1a" opacity=".9"/>
+<g fill="none" stroke="#e8ecf2" stroke-width="13">
+<circle cx="158" cy="382" r="88"/><circle cx="418" cy="382" r="88"/>
+</g>
+<g stroke="#9aa3ae" stroke-width="4">
+<path d="M158 382 L158 296 M158 382 L232 430 M158 382 L84 430 M158 382 L228 336 M158 382 L88 336"/>
+<path d="M418 382 L418 296 M418 382 L492 430 M418 382 L344 430 M418 382 L488 336 M418 382 L348 336"/>
+</g>
+<g fill="none" stroke="url(#fr)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 382 L262 382 L212 252 L158 382"/>
+<path d="M212 252 L372 258 L262 382"/>
+<path d="M372 258 L418 382"/>
+<path d="M372 258 L388 212"/>
+<path d="M212 252 L196 206"/>
+</g>
+<path d="M162 200 h64" stroke="#16181d" stroke-width="17" stroke-linecap="round"/>
+<path d="M162 200 h64" stroke="#e8ecf2" stroke-width="9" stroke-linecap="round"/>
+<path d="M388 212 q34-16 44 10" fill="none" stroke="#e8ecf2" stroke-width="12" stroke-linecap="round"/>
+<circle cx="262" cy="382" r="27" fill="none" stroke="#ff7a1a" stroke-width="10"/>
+<path d="M262 382 L300 420 M262 382 L224 344" stroke="#e8ecf2" stroke-width="10" stroke-linecap="round"/>
+<path d="M288 428 h34 M202 336 h34" stroke="#e8ecf2" stroke-width="10" stroke-linecap="round"/>
+<circle cx="158" cy="382" r="13" fill="#ff7a1a"/><circle cx="418" cy="382" r="13" fill="#ff7a1a"/>
+<path d="M52 492 h456" stroke="#b8e62e" stroke-width="8" stroke-linecap="round" stroke-dasharray="42 26"/>
+</svg>
+<div class="badge b1">維修保養<small>線上預約免久等</small></div>
+<div class="badge b2">KHS 專賣<small>車款配件一次看</small></div>
+</div>
+</div></header>
+
+<div class="marquee"><div>車款詢問 ▸ 維修保養 ▸ 改裝升級 ▸ 配件零件 ▸ KHS 功學社 ▸ 新竹中山路 ▸&nbsp;車款詢問 ▸ 維修保養 ▸ 改裝升級 ▸ 配件零件 ▸ KHS 功學社 ▸ 新竹中山路 ▸&nbsp;</div></div>
+
+<section id="service">
+<div class="sec-head"><div class="eyebrow">CHOOSE YOUR SERVICE</div><h2>先選需要的服務，<br>表單自動幫您帶好</h2><p>點選下方分頁，說明與下方預約表單的「詢問項目」會同步切換，買車、修車一次問清楚。</p></div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-key="bike">🚲 車款詢問</button>
+<button type="button" class="tab" data-key="repair">🔧 維修保養預約</button>
+<button type="button" class="tab" data-key="upgrade">⚙️ 改裝升級詢問</button>
+<button type="button" class="tab" data-key="parts">🎒 配件零件詢價</button>
+</div>
+<div class="panel">
+<div><h3 id="panelTitle">車款詢問</h3><p id="panelDesc">KHS 功學社單車專賣。先留下騎乘需求與預算方向，店家確認適合車款後回覆，到店再慢慢看。</p><div class="price" id="panelPrice">車款價格洽詢</div></div>
+<ul id="panelList"><li>騎乘用途先說明</li><li>身高需求先留下</li><li>店家推薦適合車款</li><li>到店看車再決定</li></ul>
+</div>
+</section>
+
+<section id="bikes">
+<div class="sec-head"><div class="eyebrow">BIKES &amp; PARTS</div><h2>車款與配件，<br>分類好才好選</h2><p>正式版會依店內實際車款與配件上架，附照片與價格，客人出發前就能先看好。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">🚲</div><h3>KHS 車款介紹</h3><p>功學社單車專賣，依騎乘需求分類，正式版附完整車款清單。</p><ul><li>依用途分類</li><li>尺寸需求詢問</li><li>到店看實車</li></ul><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🔧</div><h3>維修保養</h3><p>車有狀況不用猜，先線上描述問題、約好時間再牽車到店。</p><ul><li>問題先描述</li><li>時間先預約</li><li>店家檢查回覆</li></ul><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">⚙️</div><h3>改裝升級</h3><p>想升級零件或調整騎乘感受，先填需求，店家評估後回覆。</p><ul><li>升級需求說明</li><li>零件搭配評估</li><li>確認後再施工</li></ul><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🎒</div><h3>配件零件</h3><p>騎乘配件與零件線上先問有沒有貨，確認了再出門。</p><ul><li>配件線上詢價</li><li>零件庫存確認</li><li>到店一次帶齊</li></ul><div class="price">價格洽詢</div></article>
+</div>
+</section>
+
+<section id="repair"><div class="service split">
+<div><div class="eyebrow">REPAIR &amp; CARE</div><h2>維修保養先預約，<br>到店不用乾等</h2>
+<p>把車況先寫清楚，店家確認時間與處理方式後回覆。正式版還能放保養提醒與維修紀錄查詢。</p>
+<ul class="checks">
+<li>維修／保養線上預約</li>
+<li>改裝需求先評估再施工</li>
+<li>配件零件先問庫存</li>
+<li>價格確認後再處理</li>
+</ul>
+<a class="btn" href="#book">預約維修保養</a></div>
+<div class="tiles">
+<div class="tile t1"><span class="big">🚲</span>車款展示<small>正式版放店內實景照片</small></div>
+<div class="tile t2"><span class="big">🔧</span>維修區<small>正式版放維修現場</small></div>
+<div class="tile t3"><span class="big">⚙️</span>改裝升級<small>正式版放施工紀錄</small></div>
+<div class="tile t4"><span class="big">🎒</span>配件零件<small>正式版放商品照片</small></div>
+</div></div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>從詢問到牽車，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選詢問項目</h3><p>車款、維修保養、改裝或配件，先選最接近的一種。</p></div>
+<div class="step"><h3>留下需求</h3><p>車況、想升級的零件或找的配件，一次說清楚。</p></div>
+<div class="step"><h3>店家確認回覆</h3><p>確認時間、庫存與價格，內容以正式回覆為準。</p></div>
+<div class="step"><h3>到店處理</h3><p>約好時間到中山路店裡，處理完再乘風出發。</p></div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>出發前，先看這裡</h2></div>
+<details><summary>車款與維修價格怎麼看？</summary><p>正式價格請透過詢問表單或到店確認，本概念示範頁不標示未經店家確認的金額；正式版官網會把價格直接標在車款與服務頁。</p></details>
+<details><summary>維修保養需要預約嗎？</summary><p>可以先在表單選擇「維修保養預約」，描述車況並留下希望時間，店家確認後回覆，減少到店等待。</p></details>
+<details><summary>不是 KHS 的車也能詢問嗎？</summary><p>可以在表單備註車款與狀況，店家確認能否處理後回覆，以店家正式回覆為準。</p></details>
+<details><summary>這是乘風單車店官方網站嗎？</summary><p>不是。這是網站設計概念示範，正式合作後會換上店家照片、車款清單與價格，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>線上預約諮詢</h2><p>留下需求，店家確認後回覆。此為示範流程，不會真的送出或儲存資料。</p></div>
+<div class="info"><h3>店家資訊</h3>
+<div><b>店名</b>乘風單車店</div>
+<div><b>地址</b>新竹市中山路204號</div>
+<div><b>電話</b>03-5247077</div>
+<div><b>專賣</b>KHS 功學社單車・配件零件・維修改裝保養</div>
+<div><b>社群</b><a href="https://www.facebook.com/victorsaxon01/" target="_blank" rel="noopener">Facebook 粉絲專頁</a></div>
+<div><b>價格</b>車款／配件／維修價格洽詢</div></div></div>
+<form id="f" novalidate>
+<label for="type">詢問項目</label>
+<select id="type"><option value="">請選擇</option><option>車款詢問</option><option>維修保養預約</option><option>改裝升級詢問</option><option>配件零件詢價</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot">上午</button><button type="button" class="slot">下午</button><button type="button" class="slot">晚上</button></div>
+<label for="people">車輛數量</label><input type="number" id="people" min="1" placeholder="例如 1">
+<label for="name">聯絡姓名</label><input id="name" placeholder="怎麼稱呼您">
+<label for="phone">聯絡電話</label><input id="phone" inputmode="tel" placeholder="09xx-xxx-xxx">
+<label for="note">車況／需求說明</label><textarea id="note" rows="3" placeholder="車款、問題狀況、想找的配件等"></textarea>
+<div id="err"></div>
+<div id="result"><p id="resultText"></p><textarea id="summary" readonly aria-label="可複製的詢問摘要"></textarea><button type="button" class="copy-btn" id="copyBtn">複製詢問摘要</button></div>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出詢問（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">乘風<em>單車店</em></div>
+<p>概念示範・非官方網站｜設計雛形示意，車款、配件與維修價格以店家正式公告為準</p></footer>
+<script>
+var DATA={
+ bike:{label:"車款詢問",title:"車款詢問",desc:"KHS 功學社單車專賣。先留下騎乘需求與預算方向，店家確認適合車款後回覆，到店再慢慢看。",price:"車款價格洽詢",list:["騎乘用途先說明","身高需求先留下","店家推薦適合車款","到店看車再決定"]},
+ repair:{label:"維修保養預約",title:"維修保養預約",desc:"車有狀況先描述、時間先預約。店家確認處理方式與時間後回覆，到店不用乾等。",price:"維修保養價格洽詢",list:["車況問題先描述","希望時間先預約","店家檢查後報價","確認後再處理"]},
+ upgrade:{label:"改裝升級詢問",title:"改裝升級詢問",desc:"想升級零件或調整騎乘感受，先把需求寫清楚，店家評估搭配與費用後回覆。",price:"改裝費用洽詢",list:["升級目標先說明","零件搭配評估","費用確認後施工","施工時間先約定"]},
+ parts:{label:"配件零件詢價",title:"配件零件詢價",desc:"找配件或零件先線上問庫存與價格，確認有貨再出門，不用白跑一趟。",price:"配件零件價格洽詢",list:["配件名稱先說明","庫存線上確認","價格店家回覆","到店一次帶齊"]}
+};
+var slot="";
+function setTab(key){
+ document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.key===key);});
+ var d=DATA[key];
+ document.getElementById("panelTitle").textContent=d.title;
+ document.getElementById("panelDesc").textContent=d.desc;
+ document.getElementById("panelPrice").textContent=d.price;
+ document.getElementById("panelList").innerHTML=d.list.map(function(x){return "<li>"+x+"</li>";}).join("");
+ document.getElementById("type").value=d.label;
+}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){setTab(b.dataset.key);});});
+document.getElementById("type").addEventListener("change",function(){
+ var v=this.value;
+ Object.keys(DATA).forEach(function(k){if(DATA[k].label===v)setTab(k);});
+});
+document.querySelectorAll(".slot").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("on");});
+ b.classList.add("on");slot=b.textContent.trim();
+});});
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var type=document.getElementById("type").value,date=document.getElementById("date").value,
+ people=document.getElementById("people").value,name=document.getElementById("name").value.trim(),
+ phone=document.getElementById("phone").value.trim(),note=document.getElementById("note").value.trim(),
+ err=document.getElementById("err"),res=document.getElementById("result");
+ var miss=[];
+ if(!type)miss.push("詢問項目");if(!date)miss.push("希望日期");if(!slot)miss.push("希望時段");
+ if(!people||Number(people)<1)miss.push("車輛數量");if(!name)miss.push("聯絡姓名");
+ if(!/^09\d{8}$/.test(phone.replace(/[-\s]/g,"")))miss.push("聯絡電話（09 開頭 10 碼）");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";return;}
+ err.style.display="none";
+ var summary="【乘風單車店 詢問】\n項目："+type+"\n日期："+date+"（"+slot+"）\n車輛數量："+people+"\n姓名："+name+"\n電話："+phone+(note?"\n需求："+note:"");
+ document.getElementById("resultText").textContent="🚲 已收到示範詢問！"+name+" 您好，您詢問的是「"+type+"」，正式版送出後店家會與您確認時間、庫存與價格。";
+ document.getElementById("summary").value=summary;
+ res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var s=document.getElementById("summary");s.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s.value);}
+ else{document.execCommand("copy");}
+ this.textContent="已複製 ✓";
+});
+setTab("bike");
+</script></body></html>

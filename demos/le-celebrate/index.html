@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le'Celebrate｜韓國選物・抓周派對 示範網站</title>
+<meta name="description" content="Le'Celebrate 網站設計示範，非官方網站。抓周、收涎、性別派對、求婚派對、場地出租與韓國選物。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff8f1;--paper:#fffdf9;--blush:#f6c9c0;--rose:#d96c7b;--rose-d:#b94a5e;--sage:#8fae94;--sage-d:#5f8268;--butter:#f4d58a;--ink:#43303a;--muted:#8a6f78;--line:#f0ddd2;--shadow:0 18px 45px rgba(185,74,94,.13)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:50;background:var(--ink);color:#ffe9dd;text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.14em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.02em;font-size:12.5px;opacity:.85}
+nav{position:sticky;top:52px;z-index:49;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,5vw,56px);background:rgba(255,248,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,serif;font-size:26px;font-weight:700}.logo em{color:var(--rose);font-style:italic}
+nav .links{display:flex;gap:26px;font-weight:700;font-size:15px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--rose-d)}
+.nav-cta{background:var(--rose);color:#fff!important;padding:9px 20px;border-radius:999px}
+@media(max-width:760px){nav .links a:not(.nav-cta){display:none}nav{top:66px}}
+.hero{position:relative;padding:clamp(56px,9vw,110px) clamp(20px,6vw,72px) 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;max-width:1240px;margin:0 auto}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 340px at 12% 8%,#fbe3d8,transparent 65%),radial-gradient(460px 320px at 92% 20%,#e4efe0,transparent 65%);z-index:-1}
+.eyebrow{letter-spacing:.42em;font-weight:900;color:var(--sage-d);font-size:13px}
+h1{font-family:Fraunces,"Noto Serif TC",serif;font-size:clamp(46px,7.5vw,84px);line-height:1.08;margin:16px 0 6px;font-weight:700}
+h1 .it{font-style:italic;color:var(--rose)}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.4vw,36px);line-height:1.45;font-weight:900}
+.hero h2 mark{background:linear-gradient(transparent 62%,var(--butter) 62%);color:inherit;padding:0 4px}
+.lede{color:var(--muted);max-width:540px;margin:20px 0 30px;font-size:18px}
+.btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:900;padding:15px 34px;border-radius:999px;border:none;cursor:pointer;font-size:17px;box-shadow:0 12px 26px rgba(217,108,123,.35);transition:.2s}
+.btn:hover{background:var(--rose-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;margin-left:12px}
+.hero-meta{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}.hero-meta div b{font-family:Fraunces,serif;font-size:26px;display:block;color:var(--rose-d)}.hero-meta span{color:var(--muted);font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 34px rgba(185,74,94,.18))}
+.badge{position:absolute;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:12px 18px;font-weight:900;font-size:15px}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-8px;bottom:56px;transform:rotate(-3deg)}.b2{right:-4px;top:36px;transform:rotate(3deg)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.badge{display:none}}
+.marquee{background:var(--rose);color:#fff;overflow:hidden;padding:13px 0;font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.18em;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,96px) clamp(20px,6vw,72px)}
+.sec-head{max-width:680px;margin-bottom:44px}.sec-head .eyebrow{color:var(--rose-d)}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(30px,4.4vw,46px);line-height:1.35;margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 30px;box-shadow:0 8px 26px rgba(67,48,58,.05);transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--blush),var(--butter),var(--sage))}
+.card .ic{font-size:40px}.card h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:16px}.card ul{list-style:none;margin-top:16px;font-weight:700;font-size:15px}
+.card li{padding:5px 0;border-top:1px dashed var(--line)}.card li:before{content:"✦ ";color:var(--rose)}
+.price{margin-top:18px;font-weight:900;color:var(--rose-d)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.venue{background:linear-gradient(145deg,#fdf0e4,#e9f1e5);border-radius:36px;padding:clamp(34px,5vw,56px)}
+.venue h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.4;margin:12px 0 14px}
+.venue p{color:#6d5a62}.checks{list-style:none;margin:24px 0;font-weight:700}
+.checks li{padding:9px 0;border-bottom:1px dashed #dcc7b8}.checks li:before{content:"✓ ";color:var(--sage-d);font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:Fraunces,serif;font-size:40px;font-weight:700;color:var(--blush);display:block;line-height:1}
+.step h3{margin:12px 0 6px;font-family:"Noto Serif TC",serif}.step p{color:var(--muted);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{border-radius:26px;min-height:230px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;line-height:1.5}
+.tile small{font-family:"Noto Sans TC";font-weight:500;font-size:14px;opacity:.8}
+.t1{background:linear-gradient(160deg,#f9d9cf,#f3b8b0)}.t2{background:linear-gradient(160deg,#e6efdf,#bcd3b4)}
+.t3{background:linear-gradient(160deg,#fbeecb,#f4d58a)}.t4{background:linear-gradient(160deg,#f6dde4,#eeb4c4)}
+.tile .big{font-size:56px;margin-bottom:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-family:"Noto Serif TC",serif;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:900px){.book-wrap{grid-template-columns:1fr}}
+form{background:#fff;border-radius:30px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow);border:1px solid var(--line)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid #ead9cf;border-radius:14px;font-size:16px;background:#fffdf9;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 20px;border:2px solid var(--blush);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit}
+.slot.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+#result{display:none;background:#eaf4ec;border:2px solid var(--sage);border-radius:18px;padding:20px;margin-top:22px;font-weight:700}
+#err{display:none;color:#b3261e;font-weight:900;margin-top:14px}
+.info{background:var(--ink);color:#ffe9dd;border-radius:30px;padding:clamp(28px,4vw,44px)}
+.info h3{font-family:"Noto Serif TC",serif;font-size:26px;margin-bottom:16px}
+.info div{padding:11px 0;border-bottom:1px solid rgba(255,233,221,.18)}.info b{color:var(--butter);margin-right:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:36px 20px 52px;border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">示範網站・非官方網站<small>此為網站設計雛形示意，方案內容與價格以店家正式公告為準</small></div>
+<nav><div class="logo">Le'<em>Celebrate</em></div>
+<div class="links"><a href="#party">派對方案</a><a href="#venue">場地出租</a><a href="#shop">韓國選物</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">預約諮詢</a></div></nav>
+
+<header class="hero">
+<div>
+<div class="eyebrow">竹北・韓國選物・派對空間</div>
+<h1>Le'<span class="it">Celebrate</span></h1>
+<h2>寶寶的第一個派對，<br>值得<mark>好好慶祝</mark>一次。</h2>
+<p class="lede">抓周、收涎、性別派對、求婚驚喜與場地出租，方案一次看完、日期線上先問，不用再從貼文裡慢慢找。</p>
+<a class="btn" href="#book">線上預約諮詢</a><a class="btn ghost" href="#party">看派對方案</a>
+<div class="hero-meta"><div><b>4+</b><span>派對類型一次規劃</span></div><div><b>1</b><span>個空間完成慶祝</span></div><div><b>KR</b><span>韓國選物同步挑選</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 520" role="img" aria-label="派對插圖">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9d9cf"/><stop offset="1" stop-color="#f3b8b0"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6efdf"/><stop offset="1" stop-color="#a9c6a2"/></linearGradient></defs>
+<path d="M70 500 V250 Q70 60 280 60 Q490 60 490 250 V500 Z" fill="url(#g1)"/>
+<path d="M115 500 V265 Q115 105 280 105 Q445 105 445 265 V500 Z" fill="#fff8f1"/>
+<circle cx="170" cy="190" r="46" fill="#d96c7b"/><path d="M170 236 q-14 60 6 104" stroke="#b94a5e" stroke-width="3" fill="none"/>
+<circle cx="392" cy="172" r="38" fill="url(#g2)"/><path d="M392 210 q14 54 -4 96" stroke="#5f8268" stroke-width="3" fill="none"/>
+<circle cx="318" cy="128" r="26" fill="#f4d58a"/>
+<path d="M150 500 h260 l-18-92 H168 Z" fill="#fff" stroke="#f0ddd2" stroke-width="3"/>
+<rect x="196" y="348" width="168" height="62" rx="14" fill="#f6c9c0"/>
+<rect x="222" y="300" width="116" height="52" rx="12" fill="#fff" stroke="#f0ddd2" stroke-width="3"/>
+<path d="M222 326 q14 16 29 0 q14 16 29 0 q14 16 29 0 q14 16 29 0" stroke="#d96c7b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="276" y="262" width="8" height="38" rx="4" fill="#8fae94"/><ellipse cx="280" cy="250" rx="9" ry="15" fill="#f4d58a"/>
+<g fill="#d96c7b"><circle cx="140" cy="300" r="5"/><circle cx="430" cy="300" r="5"/><circle cx="240" cy="160" r="4"/></g>
+<g fill="#8fae94"><circle cx="205" cy="120" r="5"/><circle cx="452" cy="392" r="5"/><circle cx="118" cy="402" r="5"/></g>
+<path d="M120 452 q160-34 320 0" stroke="#f4d58a" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="badge b1">抓周・收涎<small>流程佈置一次規劃</small></div>
+<div class="badge b2">場地出租<small>日期時段線上先問</small></div>
+</div></header>
+
+<div class="marquee"><div>抓周派對 ✦ 收涎儀式 ✦ 性別派對 ✦ 求婚驚喜 ✦ 生日慶祝 ✦ 場地出租 ✦ 韓國選物 ✦&nbsp;抓周派對 ✦ 收涎儀式 ✦ 性別派對 ✦ 求婚驚喜 ✦ 生日慶祝 ✦ 場地出租 ✦ 韓國選物 ✦&nbsp;</div></div>
+
+<section id="party">
+<div class="sec-head"><div class="eyebrow">PARTY PLANS</div><h2>每一種慶祝，<br>都有自己的樣子</h2><p>不用自己拼湊流程與佈置。先選派對類型，再一起把日期、人數與想要的氛圍談清楚。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">🎂</div><h3>抓周／收涎派對</h3><p>寶寶重要的第一次，儀式流程與佈置一次規劃，家人只要帶著笑容到場。</p><ul><li>抓周・收涎流程</li><li>主題佈置討論</li><li>生日派對延伸</li></ul><div class="price">方案價格洽詢</div></article>
+<article class="card"><div class="ic">🎈</div><h3>性別／求婚派對</h3><p>驚喜揭曉的那一刻最重要。從保密安排到現場氣氛，幫您把節奏抓好。</p><ul><li>性別 Party</li><li>求婚驚喜安排</li><li>親友到場動線</li></ul><div class="price">方案價格洽詢</div></article>
+<article class="card"><div class="ic">🏠</div><h3>場地出租</h3><p>想要自己的慶祝方式，也可以只租空間。日期與時段先線上確認，不用來回私訊。</p><ul><li>日期時段查詢</li><li>人數需求確認</li><li>使用方式說明</li></ul><div class="price">租金價格洽詢</div></article>
+<article class="card"><div class="ic">🛍️</div><h3>韓國選物</h3><p>派對之外，也能慢慢挑韓國選物。把喜歡的風格，帶回日常裡。</p><ul><li>韓國選物挑選</li><li>派對小物搭配</li><li>新品資訊整理</li></ul><div class="price">商品價格洽詢</div></article>
+</div></section>
+
+<section id="venue"><div class="venue split">
+<div><div class="eyebrow">THE SPACE</div><h2>不用搬家式準備，<br>到場就能開始慶祝</h2>
+<p>正式網站會放上空間照片、容納人數與設備清單，讓客人先看懂再預約，減少來回詢問。</p>
+<ul class="checks"><li>空間照片與格局一次看完</li><li>可容納人數與時段先確認</li><li>佈置與餐食需求事先溝通</li><li>預約後由店家確認回覆</li></ul>
+<a class="btn" href="#book">詢問可用日期</a></div>
+<div class="gallery">
+<div class="tile t1"><span class="big">🎂</span>抓周佈置<small>正式版放實景照片</small></div>
+<div class="tile t2"><span class="big">🌿</span>派對空間<small>正式版放空間全景</small></div>
+<div class="tile t3"><span class="big">✨</span>驚喜時刻<small>正式版放活動紀錄</small></div>
+<div class="tile t4"><span class="big">🎁</span>韓國選物<small>正式版放商品照片</small></div>
+</div></div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>從詢問到慶祝，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選派對類型</h3><p>抓周、收涎、性別、求婚，或只租場地，先選最接近的一種。</p></div>
+<div class="step"><h3>留下日期人數</h3><p>填希望的日期、時段與人數，需求一次說清楚。</p></div>
+<div class="step"><h3>店家確認回覆</h3><p>確認檔期與方案細節，價格與內容以正式回覆為準。</p></div>
+<div class="step"><h3>到場慶祝</h3><p>帶著主角與家人到場，把時間留給笑聲與照片。</p></div>
+</div></section>
+
+<section id="shop">
+<div class="sec-head"><div class="eyebrow">KOREAN SELECT</div><h2>韓國選物，<br>把喜歡的風格帶回家</h2><p>正式版可依分類上架商品、標示價格與庫存，客人看完派對方案，也能順手逛選物。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">🧸</div><h3>寶寶日常</h3><p>陪寶寶長大的日常小物，分類整理好找。</p><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🎀</div><h3>派對小物</h3><p>佈置與拍照用的小配件，和派對方案一起搭配。</p><div class="price">價格洽詢</div></article>
+<article class="card"><div class="ic">🌸</div><h3>生活選物</h3><p>韓國生活風格選物，新品上架即時更新。</p><div class="price">價格洽詢</div></article>
+</div></section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>預約前，先看這裡</h2></div>
+<details><summary>方案價格怎麼計算？</summary><p>依派對類型、人數與佈置需求不同，價格請透過預約諮詢確認，本示範頁不標示未經店家確認的金額。</p></details>
+<details><summary>可以只租場地嗎？</summary><p>可以先在表單選擇「場地出租」，留下日期與人數，店家確認檔期後回覆使用方式。</p></details>
+<details><summary>要提前多久預約？</summary><p>熱門週末檔期建議提早詢問；實際可預約日期以店家回覆為準。</p></details>
+<details><summary>這是 Le'Celebrate 官方網站嗎？</summary><p>不是。這是網站設計示範雛形，正式合作後會換上店家照片、方案與價格，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>線上預約諮詢</h2><p>留下需求，店家確認檔期後回覆。此為示範流程，不會真的送出資料。</p></div>
+<div class="info"><h3>店家資訊</h3>
+<div><b>店名</b>Le'Celebrate</div>
+<div><b>類型</b>韓國選物店・抓周派對・場地出租</div>
+<div><b>地區</b>竹北（詳細地址以店家公告為準）</div>
+<div><b>社群</b>Instagram @le_celebrate</div>
+<div><b>價格</b>方案與租金洽詢</div></div></div>
+<form id="f" novalidate>
+<label for="type">派對類型</label>
+<select id="type"><option value="">請選擇</option><option>抓周派對</option><option>收涎儀式</option><option>性別派對</option><option>求婚派對</option><option>生日派對</option><option>場地出租</option><option>韓國選物詢問</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot">上午</button><button type="button" class="slot">下午</button><button type="button" class="slot">晚上</button></div>
+<label for="people">預計人數</label><input type="number" id="people" min="1" placeholder="例如 12">
+<label for="name">聯絡姓名</label><input id="name" placeholder="怎麼稱呼您">
+<label for="phone">聯絡電話</label><input id="phone" inputmode="tel" placeholder="09xx-xxx-xxx">
+<label for="note">想補充的需求</label><textarea id="note" rows="3" placeholder="主題、佈置想法、驚喜安排等"></textarea>
+<div id="err"></div><div id="result"></div>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出預約諮詢（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">Le'<em>Celebrate</em></div>
+<p>示範網站・非官方網站｜設計雛形示意，內容與價格以店家正式公告為準</p></footer>
+<script>
+let slot="";
+document.querySelectorAll(".slot").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");slot=b.textContent.trim();
+}));
+document.getElementById("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const type=document.getElementById("type").value,date=document.getElementById("date").value,
+ people=document.getElementById("people").value,name=document.getElementById("name").value.trim(),
+ phone=document.getElementById("phone").value.trim(),note=document.getElementById("note").value.trim(),
+ err=document.getElementById("err"),res=document.getElementById("result");
+ const miss=[];
+ if(!type)miss.push("派對類型");if(!date)miss.push("希望日期");if(!slot)miss.push("希望時段");
+ if(!people)miss.push("預計人數");if(!name)miss.push("聯絡姓名");if(!phone)miss.push("聯絡電話");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";return;}
+ err.style.display="none";
+ res.innerHTML="🎉 已收到示範預約！<br>"+name+" 您好，您詢問的是「"+type+"」<br>日期："+date+"（"+slot+"）・預計 "+people+" 人<br>正式版送出後，店家會以 "+phone+" 與您確認檔期與方案。"+(note?"<br>您的需求："+note:"");
+ res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script></body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>放阿特美術教室｜兒童美術・成人繪畫・手作 示範網站</title>
+<meta name="description" content="放阿特美術教室網站設計示範，概念示範・非官方網站。竹北正式立案兒童美術教室，成人繪畫興趣班與手作課程，線上報名體驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffaf0;--cream:#fff3d9;--red:#e4572e;--yellow:#f2b705;--blue:#2a7f9e;--green:#5a9367;--ink:#33302a;--muted:#7a7264;--line:#efe0c2;--shadow:0 18px 42px rgba(228,87,46,.15)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:17px;overflow-x:hidden;background-image:radial-gradient(#f3e3bd 1.4px,transparent 1.4px);background-size:26px 26px}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff3d9;text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.16em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.03em;font-size:12.5px;opacity:.88}
+nav{position:sticky;top:53px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px clamp(18px,5vw,56px);background:rgba(255,250,240,.94);backdrop-filter:blur(10px);border-bottom:3px dashed var(--line)}
+.logo{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:27px;font-weight:900;line-height:1.1}
+.logo .r{color:var(--red)}.logo .y{color:var(--yellow)}.logo .b{color:var(--blue)}
+.logo small{display:block;font-size:11px;letter-spacing:.42em;color:var(--muted);font-weight:700;margin-top:2px}
+nav .links{display:flex;gap:26px;align-items:center;font-weight:900;font-size:15px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:#fff!important;padding:10px 22px;border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:860px){nav .links a:not(.nav-cta){display:none}nav{top:67px}}
+.hero{position:relative;max-width:1240px;margin:0 auto;padding:clamp(54px,8vw,100px) clamp(20px,6vw,72px) 78px;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.eyebrow{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;letter-spacing:.3em;font-size:13px;padding:6px 18px 6px 21px;border-radius:999px;transform:rotate(-1.5deg);box-shadow:2px 2px 0 var(--ink)}
+h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:clamp(52px,8vw,88px);line-height:1.12;font-weight:900;margin:22px 0 10px}
+h1 .r{color:var(--red)}h1 .b{color:var(--blue)}h1 .g{color:var(--green)}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.4vw,36px);line-height:1.55;font-weight:900}
+.hero h2 mark{background:linear-gradient(transparent 58%,#ffe08a 58%);color:inherit;padding:0 4px}
+.lede{color:var(--muted);max-width:540px;margin:22px 0 32px;font-size:18px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:900;padding:15px 34px;border-radius:999px;border:2px solid var(--ink);cursor:pointer;font-size:17px;font-family:inherit;box-shadow:4px 4px 0 var(--ink);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);margin-left:12px}
+.hero-meta{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap}.hero-meta div b{font-family:"Zen Maru Gothic";font-size:29px;display:block;color:var(--red);line-height:1.2}.hero-meta span{color:var(--muted);font-size:14px}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 32px rgba(51,48,42,.16))}
+.badge{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:11px 17px;font-weight:900;font-size:15px}
+.badge small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.b1{left:-6px;bottom:58px;transform:rotate(-3deg)}.b2{right:-2px;top:26px;transform:rotate(3deg)}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:42px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.marquee{background:var(--blue);color:#fff;overflow:hidden;padding:13px 0;font-family:"Zen Maru Gothic";font-weight:900;letter-spacing:.2em;white-space:nowrap;transform:rotate(-.6deg) scale(1.02)}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(62px,8vw,98px) clamp(20px,6vw,72px)}
+.sec-head{max-width:700px;margin-bottom:42px}
+.sec-head h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:clamp(30px,4.4vw,46px);line-height:1.4;margin:16px 0 10px;font-weight:900}
+.sec-head p{color:var(--muted)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.tab{padding:12px 26px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;font-weight:900;font-size:16px;font-family:inherit;color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.tab:hover{transform:translate(-1px,-1px)}.tab.on{color:#fff}
+.tab[data-course="兒童美術"].on{background:var(--red)}.tab[data-course="成人繪畫興趣班"].on{background:var(--blue)}
+.tab[data-course="手作課程"].on{background:var(--green)}.tab[data-course="藝術史系列"].on{background:#8a5aa8}
+.panel{display:none;background:#fff;border:2px solid var(--ink);border-radius:30px;padding:clamp(28px,4.5vw,48px);box-shadow:6px 6px 0 var(--line)}
+.panel.on{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(max-width:860px){.panel.on{grid-template-columns:1fr}}
+.panel h3{font-family:"Zen Maru Gothic";font-size:clamp(25px,3vw,33px);margin-bottom:12px;font-weight:900}
+.panel p{color:var(--muted)}.panel ul{list-style:none;margin-top:18px;font-weight:700}
+.panel li{padding:8px 0;border-top:2px dashed var(--line)}.panel li:before{content:"✏️ "}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tile{border:2px solid var(--ink);border-radius:22px;min-height:185px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"Zen Maru Gothic";font-weight:900;font-size:20px;line-height:1.5}
+.tile small{font-family:"Noto Sans TC";font-weight:500;font-size:13.5px;opacity:.85}
+.tile .big{font-size:46px;margin-bottom:auto}
+.t1{background:#ffe3d3;transform:rotate(-1.6deg)}.t2{background:#d9eef5;transform:rotate(1.4deg)}
+.t3{background:#e2f0e0;transform:rotate(1.2deg)}.t4{background:#f3e6f7;transform:rotate(-1.4deg)}
+.price{margin-top:18px;font-weight:900;color:var(--red)}
+.journey{background:var(--ink);color:#fff3d9;border-radius:38px;padding:clamp(36px,5vw,60px);position:relative;overflow:hidden}
+.journey .eyebrow{box-shadow:none}
+.journey h2{font-family:"Zen Maru Gothic";font-size:clamp(28px,4vw,42px);line-height:1.45;margin:18px 0 12px;font-weight:900}
+.journey>p{color:#d8cdb4;max-width:640px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:36px}
+.stop{background:rgba(255,243,217,.07);border:2px dashed rgba(255,243,217,.35);border-radius:22px;padding:24px}
+.stop .ic{font-size:38px}.stop h3{font-family:"Zen Maru Gothic";margin:10px 0 5px;font-size:20px}
+.stop p{color:#d8cdb4;font-size:15px}.stop.next{border-color:var(--yellow);background:rgba(242,183,5,.14)}
+.stop .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-size:12.5px;font-weight:900;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:32px 28px;box-shadow:5px 5px 0 var(--line);transition:.2s}
+.card:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:8px 8px 0 var(--line)}
+.card .ic{font-size:42px}.card h3{font-family:"Zen Maru Gothic";font-size:23px;margin:14px 0 8px;font-weight:900}
+.card p{color:var(--muted);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:30px}
+.step:nth-child(odd){transform:rotate(-.8deg)}.step:nth-child(even){transform:rotate(.8deg)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Zen Maru Gothic";font-size:40px;font-weight:900;display:block;line-height:1}
+.step:nth-child(1):before{color:var(--red)}.step:nth-child(2):before{color:var(--yellow)}
+.step:nth-child(3):before{color:var(--blue)}.step:nth-child(4):before{color:var(--green)}
+.step h3{margin:12px 0 6px;font-family:"Zen Maru Gothic";font-weight:900}.step p{color:var(--muted);font-size:16px}
+.faq details{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 26px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-family:"Zen Maru Gothic";font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:920px){.book-wrap{grid-template-columns:1fr}}
+form{background:#fff;border:2px solid var(--ink);border-radius:30px;padding:clamp(26px,4vw,42px);box-shadow:7px 7px 0 var(--line)}
+label{display:block;font-weight:900;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:#fffdf6;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--red)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 20px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;font-weight:900;font-size:15px;font-family:inherit;color:var(--ink)}
+.slot.on{background:var(--yellow)}
+#result{display:none;background:#eaf4ec;border:2px solid var(--green);border-radius:18px;padding:20px;margin-top:22px;font-weight:700;white-space:pre-line;word-break:break-word}
+#err{display:none;color:#b3261e;font-weight:900;margin-top:14px}
+.copy-btn{display:none;margin-top:14px;background:#fff;color:var(--blue);border:2px solid var(--blue);padding:11px 26px;border-radius:999px;font-weight:900;cursor:pointer;font-family:inherit;font-size:15.5px}
+.info{background:var(--blue);color:#eaf6fa;border:2px solid var(--ink);border-radius:30px;padding:clamp(28px,4vw,44px);box-shadow:7px 7px 0 var(--line)}
+.info h3{font-family:"Zen Maru Gothic";font-size:26px;margin-bottom:16px;font-weight:900}
+.info div{padding:11px 0;border-bottom:1px dashed rgba(234,246,250,.4)}.info b{color:#ffe08a;margin-right:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:38px 20px 54px;border-top:3px dashed var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，課程、時段與價格以教室正式公告為準</small></div>
+<nav><div class="logo"><span class="r">放</span><span class="y">阿</span><span class="b">特</span>美術教室<small>FUN ART STUDIO</small></div>
+<div class="links"><a href="#courses">課程分類</a><a href="#journey">藝術史之旅</a><a href="#works">作品展示</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">報名體驗</a></div></nav>
+
+<header class="hero">
+<div>
+<span class="eyebrow">竹北・正式立案兒童美術教室</span>
+<h1><span class="r">放</span><span class="b">阿</span><span class="g">特</span><br>美術教室</h1>
+<h2>把想像力放出來，<br>每一張畫都是<mark>自己的故事</mark>。</h2>
+<p class="lede">兒童美術、成人繪畫興趣班與手作課程，分類一次看完、體驗線上報名，不用再從私訊裡慢慢問課程。</p>
+<a class="btn" href="#book">線上報名體驗</a><a class="btn ghost" href="#courses">看課程分類</a>
+<div class="hero-meta"><div><b>4.9 ★</b><span>地圖評分（63 則）</span></div><div><b>3 類</b><span>兒童・成人・手作課程</span></div><div><b>單堂</b><span>成人繪畫可體驗</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 520" role="img" aria-label="畫架與調色盤插圖">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eef5"/><stop offset="1" stop-color="#fff3d9"/></linearGradient></defs>
+<rect x="60" y="40" width="440" height="430" rx="36" fill="url(#sky)" stroke="#33302a" stroke-width="4"/>
+<circle cx="150" cy="140" r="42" fill="#f2b705" stroke="#33302a" stroke-width="4"/>
+<path d="M60 380 Q170 300 280 368 Q390 436 500 350 V470 H60 Z" fill="#5a9367"/>
+<path d="M60 420 Q200 350 330 410 Q430 455 500 405 V470 H60 Z" fill="#487a54"/>
+<g stroke="#33302a" stroke-width="4"><path d="M196 250 l-34 190 M364 250 l34 190 M280 250 v190" stroke-linecap="round"/></g>
+<rect x="176" y="96" width="208" height="168" rx="14" fill="#fff" stroke="#33302a" stroke-width="5" transform="rotate(-2 280 180)"/>
+<g transform="rotate(-2 280 180)"><circle cx="238" cy="150" r="24" fill="#f2b705"/><path d="M196 238 Q250 178 300 224 Q340 258 368 228 V250 H196 Z" fill="#5a9367"/><path d="M300 132 q26-20 44 2 q-24 16-44-2z" fill="#e4572e"/><circle cx="330" cy="160" r="7" fill="#2a7f9e"/></g>
+<g><path d="M404 330 q64-8 72 44 q6 44-38 58 q-30 10-44-14 q-10-18 6-30 q14-10 4-28 q-10-20 0-30z" fill="#f7d9a8" stroke="#33302a" stroke-width="4"/>
+<circle cx="428" cy="362" r="13" fill="#e4572e"/><circle cx="458" cy="384" r="13" fill="#f2b705"/><circle cx="440" cy="414" r="13" fill="#2a7f9e"/><circle cx="414" cy="398" r="10" fill="#5a9367"/></g>
+<g transform="rotate(24 120 360)"><rect x="112" y="300" width="16" height="86" rx="7" fill="#e4572e" stroke="#33302a" stroke-width="3"/><path d="M112 300 l8-26 8 26z" fill="#f7d9a8" stroke="#33302a" stroke-width="3"/><path d="M117 284 l3-10 3 10z" fill="#33302a"/></g>
+<g transform="rotate(-18 452 210)"><rect x="444" y="150" width="15" height="80" rx="7" fill="#2a7f9e" stroke="#33302a" stroke-width="3"/><path d="M444 150 l7.5-24 7.5 24z" fill="#f7d9a8" stroke="#33302a" stroke-width="3"/></g>
+<g fill="#e4572e"><circle cx="120" cy="220" r="6"/><circle cx="470" cy="110" r="6"/></g>
+<g fill="#2a7f9e"><circle cx="96" cy="300" r="5"/><circle cx="430" cy="272" r="5"/></g>
+</svg>
+<div class="badge b1">兒童美術<small>正式立案教室</small></div>
+<div class="badge b2">成人繪畫<small>單堂體驗可報名</small></div>
+</div></header>
+
+<div class="marquee"><div>兒童美術 ✏️ 成人繪畫 🎨 手作課程 ✂️ 藝術史系列 🏛️ 單堂體驗 ✨&nbsp;兒童美術 ✏️ 成人繪畫 🎨 手作課程 ✂️ 藝術史系列 🏛️ 單堂體驗 ✨&nbsp;</div></div>
+
+<section id="courses">
+<div class="sec-head"><span class="eyebrow">COURSES</span><h2>想上哪一種課，<br>先點開看看</h2><p>點選課程分頁，下面的報名表單會自動帶入。正式版會放上每類課程的年齡、時段與作品照片。</p></div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-course="兒童美術">🧒 兒童美術</button>
+<button type="button" class="tab" data-course="成人繪畫興趣班">🎨 成人繪畫</button>
+<button type="button" class="tab" data-course="手作課程">✂️ 手作課程</button>
+<button type="button" class="tab" data-course="藝術史系列">🏛️ 藝術史系列</button>
+</div>
+<div class="panel on" data-panel="兒童美術">
+<div><h3>兒童美術・正式立案教室</h3><p>讓孩子從塗鴉開始，慢慢學會觀察、配色與表達。課程依年齡與程度安排，家長先線上了解再報名體驗。</p>
+<ul><li>正式版放分齡課程說明</li><li>學生作品定期展示</li><li>學費與時段洽詢</li></ul>
+<div class="price">課程費用洽詢</div></div>
+<div class="tiles"><div class="tile t1"><span class="big">🖍️</span>創意塗鴉<small>正式版放學生作品</small></div><div class="tile t2"><span class="big">🌈</span>色彩探索<small>正式版放學生作品</small></div></div>
+</div>
+<div class="panel" data-panel="成人繪畫興趣班">
+<div><h3>成人繪畫興趣班・單堂體驗</h3><p>下班後留一點時間給自己。可以先單堂體驗，喜歡再繼續，不用一次綁長期課程。</p>
+<ul><li>單堂體驗先試試看</li><li>正式版放可預約時段</li><li>費用與材料洽詢</li></ul>
+<div class="price">體驗費用洽詢</div></div>
+<div class="tiles"><div class="tile t2"><span class="big">🎨</span>繪畫興趣班<small>正式版放課堂照片</small></div><div class="tile t4"><span class="big">☕</span>療癒時光<small>正式版放作品照片</small></div></div>
+</div>
+<div class="panel" data-panel="手作課程">
+<div><h3>手作課程・動手做最開心</h3><p>除了畫畫，也有手作課程可以選。主題與場次正式版會整理成一頁，看完直接報名。</p>
+<ul><li>正式版放手作主題清單</li><li>完成作品帶回家</li><li>費用與場次洽詢</li></ul>
+<div class="price">課程費用洽詢</div></div>
+<div class="tiles"><div class="tile t3"><span class="big">✂️</span>手作主題<small>正式版放作品照片</small></div><div class="tile t1"><span class="big">🎁</span>完成作品<small>正式版放作品照片</small></div></div>
+</div>
+<div class="panel" data-panel="藝術史系列">
+<div><h3>藝術史系列・邊聽故事邊畫</h3><p>從洞穴壁畫一路走到拜占庭，下一站文藝復興。用故事認識藝術，孩子和大人都聽得懂。</p>
+<ul><li>系列主題依序推出</li><li>正式版放每站課程回顧</li><li>報名方式洽詢</li></ul>
+<div class="price">課程費用洽詢</div></div>
+<div class="tiles"><div class="tile t4"><span class="big">🏛️</span>藝術史之旅<small>正式版放課程照片</small></div><div class="tile t3"><span class="big">🗺️</span>下一站文藝復興<small>正式版放課程資訊</small></div></div>
+</div>
+</section>
+
+<section id="journey"><div class="journey">
+<span class="eyebrow">ART HISTORY</span>
+<h2>藝術史之旅，<br>我們走到哪一站了？</h2>
+<p>放阿特的藝術史課程系列，從最早的洞穴壁畫開始，一站一站往前走。正式網站會把每一站的回顧與下一站報名整理在這裡。</p>
+<div class="timeline">
+<div class="stop"><div class="ic">🪨</div><h3>洞穴壁畫</h3><p>人類最早的畫，故事從這裡開始。</p></div>
+<div class="stop"><div class="ic">🏺</div><h3>古代文明</h3><p>一路走過古代藝術的足跡。</p></div>
+<div class="stop"><div class="ic">⛪</div><h3>拜占庭</h3><p>系列回顧的最新一站。</p></div>
+<div class="stop next"><span class="tag">下一站</span><div class="ic">🎭</div><h3>文藝復興</h3><p>敬請期待，報名資訊洽詢教室。</p></div>
+</div></div></section>
+
+<section id="works">
+<div class="sec-head"><span class="eyebrow">STUDENT WORKS</span><h2>作品展示，<br>是教室最好的名片</h2><p>正式版會把學生作品依課程分類展示，家長報名前先看得到孩子會學到什麼。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">🧒</div><h3>兒童作品</h3><p>依年齡與主題分類，正式版放學生真實作品。</p><div class="price">課程費用洽詢</div></article>
+<article class="card"><div class="ic">🎨</div><h3>成人作品</h3><p>興趣班學員的完成作品，體驗前先參考。</p><div class="price">體驗費用洽詢</div></article>
+<article class="card"><div class="ic">✂️</div><h3>手作成品</h3><p>手作課程的完成品展示，主題一目瞭然。</p><div class="price">課程費用洽詢</div></article>
+</div></section>
+
+<section>
+<div class="sec-head"><span class="eyebrow">HOW IT WORKS</span><h2>從體驗到上課，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選課程類型</h3><p>兒童、成人、手作或藝術史，先點分頁看介紹。</p></div>
+<div class="step"><h3>留下體驗需求</h3><p>填希望日期、時段與學員年齡，需求一次說清。</p></div>
+<div class="step"><h3>教室確認回覆</h3><p>確認時段、費用與要準備的東西。</p></div>
+<div class="step"><h3>到教室開畫</h3><p>帶著好心情來，作品完成帶回家。</p></div>
+</div></section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><span class="eyebrow">FAQ</span><h2>報名前，先看這裡</h2></div>
+<details><summary>成人可以只上單堂嗎？</summary><p>成人繪畫興趣班可以單堂體驗，先試試看再決定要不要繼續，時段與費用請洽詢教室。</p></details>
+<details><summary>兒童課程適合幾歲？</summary><p>放阿特是正式立案的兒童美術教室，適合年齡與分班方式請在報名表單留下孩子年齡，教室確認後回覆。</p></details>
+<details><summary>課程費用怎麼計算？</summary><p>依課程類型與堂數不同，費用請透過報名諮詢確認，本示範頁不標示未經教室確認的金額。</p></details>
+<details><summary>教室在哪裡？</summary><p>新竹縣竹北市國盛街139-2號2樓，電話 03-6560567。</p></details>
+<details><summary>這是放阿特官方網站嗎？</summary><p>不是。這是概念示範・非官方網站，正式合作後會換上教室照片、課程與價格，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><span class="eyebrow">SIGN UP</span><h2>線上報名體驗</h2><p>留下需求，教室確認時段後回覆。此為示範流程，不會真的送出資料；送出後可複製摘要貼到 LINE 或 IG 私訊。</p></div>
+<div class="info"><h3>教室資訊</h3>
+<div><b>教室</b>放阿特美術教室</div>
+<div><b>類型</b>正式立案兒童美術・成人繪畫・手作課程</div>
+<div><b>地址</b>新竹縣竹北市國盛街139-2號2樓</div>
+<div><b>電話</b>03-6560567</div>
+<div><b>社群</b>Instagram @funartstudio2020</div>
+<div><b>評分</b>地圖 4.9（63 則）</div>
+<div><b>費用</b>課程費用洽詢</div></div></div>
+<form id="f" novalidate>
+<label for="course">想報名的課程</label>
+<select id="course"><option value="">請選擇</option><option>兒童美術</option><option>成人繪畫興趣班</option><option>手作課程</option><option>藝術史系列</option></select>
+<label for="age">學員年齡（兒童課程請填）</label><input id="age" placeholder="例如 7 歲；成人填「成人」">
+<label for="date">希望體驗日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot">上午</button><button type="button" class="slot">下午</button><button type="button" class="slot">晚上</button></div>
+<label for="name">聯絡姓名（家長或學員）</label><input id="name" placeholder="怎麼稱呼您">
+<label for="phone">聯絡電話</label><input id="phone" inputmode="tel" placeholder="09xx-xxx-xxx">
+<label for="note">想補充的需求</label><textarea id="note" rows="3" placeholder="孩子畫畫經驗、想上的主題等"></textarea>
+<div id="err"></div><div id="result"></div>
+<button type="button" class="copy-btn" id="copyBtn">複製報名摘要</button>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出報名體驗（示範）</button>
+</form></div></section>
+
+<footer><div class="logo"><span class="r">放</span><span class="y">阿</span><span class="b">特</span>美術教室</div>
+<p>概念示範・非官方網站｜設計雛形示意，課程、時段與價格以教室正式公告為準</p></footer>
+<script>
+let slot="",summary="";
+const courseSel=document.getElementById("course");
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.dataset.panel===t.dataset.course));
+ courseSel.value=t.dataset.course;
+}));
+courseSel.addEventListener("change",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.course===courseSel.value));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.dataset.panel===courseSel.value));
+});
+document.querySelectorAll(".slot").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".slot").forEach(x=>x.classList.remove("on"));b.classList.add("on");slot=b.textContent.trim();
+}));
+document.getElementById("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const err=document.getElementById("err"),res=document.getElementById("result"),copyBtn=document.getElementById("copyBtn");
+ const miss=[];
+ if(!v("course"))miss.push("想報名的課程");if(!v("age"))miss.push("學員年齡");if(!v("date"))miss.push("希望體驗日期");
+ if(!slot)miss.push("希望時段");if(!v("name"))miss.push("聯絡姓名");if(!v("phone"))miss.push("聯絡電話");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";copyBtn.style.display="none";return;}
+ err.style.display="none";
+ summary="【放阿特美術教室 報名體驗】\n課程："+v("course")+"\n學員年齡："+v("age")+"\n希望日期："+v("date")+"（"+slot+"）\n姓名："+v("name")+"\n電話："+v("phone")+(v("note")?"\n需求："+v("note"):"");
+ res.textContent="🎨 已收到示範報名！\n"+summary+"\n正式版送出後，教室會確認時段與費用。";
+ res.style.display="block";copyBtn.style.display="inline-block";copyBtn.textContent="複製報名摘要";
+ res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const btn=document.getElementById("copyBtn");
+ try{await navigator.clipboard.writeText(summary);btn.textContent="已複製 ✓ 可貼到 LINE／IG 私訊";}
+ catch(_){btn.textContent="複製失敗，請手動選取上方摘要";}
+});
+</script></body></html>

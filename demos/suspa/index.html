@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuSpa｜個人舒壓工作室 概念示範網站</title>
+<meta name="description" content="SuSpa 網站設計概念示範，非官方網站。竹北預約制一對一純手技按摩，安靜、舒適、簡潔、乾淨的空間，服務介紹與線上預約選時段。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f5f0e6;--paper:#fcf9f2;--stone:#8a7f6d;--stone-d:#5c5344;--moss:#6d7f5e;--moss-d:#47563c;--clay:#c08a63;--ink:#38332a;--muted:#857b6a;--line:#e3dac7;--shadow:0 24px 54px rgba(92,83,68,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--sand);color:var(--ink);line-height:2;font-size:17px;overflow-x:hidden}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--stone-d);color:#f1e9d8;text-align:center;padding:9px 16px;font-weight:700;letter-spacing:.2em;font-size:14px}
+.demo-bar small{display:block;font-weight:400;letter-spacing:.04em;font-size:12.5px;opacity:.88}
+nav{position:sticky;top:54px;z-index:59;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(18px,5vw,56px);background:rgba(245,240,230,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:31px;font-weight:600;letter-spacing:.1em;white-space:nowrap;line-height:1.1}
+.logo em{color:var(--moss);font-style:italic}
+.logo small{display:block;font-family:"Noto Sans TC";font-size:11px;letter-spacing:.4em;color:var(--muted);font-weight:700}
+nav .links{display:flex;gap:28px;align-items:center;font-weight:700;font-size:15px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--moss-d)}
+.nav-cta{background:var(--moss-d);color:#f5f0e6!important;padding:9px 22px;border-radius:999px;white-space:nowrap}
+@media(max-width:820px){nav .links a:not(.nav-cta){display:none}nav{top:68px}}
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(60px,9vw,116px) clamp(20px,6vw,72px) 88px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;border:1.5px solid rgba(109,127,94,.35);top:-280px;left:-180px}
+.hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;border:1.5px solid rgba(192,138,99,.4);bottom:-220px;right:6%}
+.eyebrow{letter-spacing:.46em;font-weight:700;color:var(--clay);font-size:13px}
+h1{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:clamp(72px,10vw,128px);line-height:1;margin:14px 0 2px;font-weight:600;letter-spacing:.04em}
+h1 em{color:var(--moss);font-style:italic}
+.hero .sub{font-family:"Noto Serif TC",serif;font-size:clamp(20px,2.8vw,27px);letter-spacing:.32em;color:var(--stone-d);font-weight:700}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:clamp(25px,3.5vw,38px);line-height:1.65;font-weight:700;margin-top:30px}
+.hero h2 mark{background:linear-gradient(transparent 62%,#e6d9b8 62%);color:inherit;padding:0 4px}
+.lede{color:var(--muted);max-width:520px;margin:20px 0 36px;font-size:18px}
+.btn{display:inline-block;background:var(--moss-d);color:#f5f0e6;text-decoration:none;font-weight:700;padding:15px 38px;border-radius:999px;border:none;cursor:pointer;font-size:17px;font-family:inherit;letter-spacing:.08em;box-shadow:0 14px 30px rgba(71,86,60,.32);transition:.2s}
+.btn:hover{background:var(--moss);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--stone);box-shadow:none;margin-left:12px}
+.hero-meta{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
+.hero-meta div b{font-family:"Cormorant Garamond",serif;font-size:32px;display:block;color:var(--moss-d);line-height:1.15}
+.hero-meta span{color:var(--muted);font-size:14px}
+.art{position:relative;z-index:1}.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 38px rgba(92,83,68,.22))}
+.badge{position:absolute;background:var(--paper);border-radius:999px;box-shadow:var(--shadow);padding:11px 22px;font-weight:700;font-size:15px;line-height:1.45;text-align:center}
+.badge small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.b1{left:-4px;bottom:70px}.b2{right:-2px;top:44px}
+@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding-top:50px}.badge{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+.marquee{background:var(--moss-d);color:#e9e4d2;overflow:hidden;padding:14px 0;font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.34em;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 34s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,100px) clamp(20px,6vw,72px)}
+.sec-head{max-width:700px;margin-bottom:46px}
+.sec-head .eyebrow{color:var(--moss)}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(30px,4.4vw,46px);line-height:1.5;margin:14px 0 12px;font-weight:700}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:44px 44px 44px 14px;padding:40px 34px;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card .ic{font-size:40px;line-height:1.2}
+.card h3{font-family:"Noto Serif TC",serif;font-size:24px;margin:16px 0 8px}
+.card p{color:var(--muted);font-size:16px}
+.card ul{list-style:none;margin-top:18px;font-weight:700;font-size:15px}
+.card li{padding:6px 0;border-top:1px dashed var(--line)}.card li:before{content:"・";color:var(--clay);font-weight:900}
+.price{margin-top:20px;font-weight:700;color:var(--moss-d);letter-spacing:.06em}
+.pick{margin-top:16px;background:#ece5d2;color:var(--stone-d);border:none;border-radius:999px;padding:11px 24px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
+.pick:hover{background:var(--moss-d);color:#f5f0e6}
+.band{background:linear-gradient(155deg,#efe7d5,#e2e6d6);border-radius:48px;padding:clamp(38px,5vw,62px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.band h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.55;margin:14px 0 14px}
+.band p{color:#5f584a}
+.words{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.words span{background:rgba(252,249,242,.85);border:1px solid var(--line);border-radius:999px;padding:8px 22px;font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.24em;color:var(--stone-d)}
+.checks{list-style:none;margin:8px 0 26px;font-weight:700}
+.checks li{padding:9px 0;border-bottom:1px dashed #cfc4a8}.checks li:before{content:"✓ ";color:var(--moss-d);font-weight:900}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px}
+.tile{border-radius:120px 120px 28px 28px;min-height:240px;padding:28px 22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;line-height:1.55}
+.tile small{font-family:"Noto Sans TC";font-weight:400;font-size:13.5px;opacity:.82}
+.tile .big{font-size:48px;margin:auto auto 12px}
+.t1{background:linear-gradient(170deg,#e8e2d0,#c9bda0)}.t2{background:linear-gradient(170deg,#dde3d2,#a9b894)}
+.t3{background:linear-gradient(170deg,#f0e0d2,#d3ac8b)}.t4{background:linear-gradient(170deg,#e6e6e0,#b8bcb0)}
+.breath-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:920px){.breath-wrap{grid-template-columns:1fr}}
+.breath-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+.breath-circle{width:min(260px,72vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f3ecd9,#cdd6ba 58%,#93a57e);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-size:23px;font-weight:700;letter-spacing:.3em;color:var(--moss-d);box-shadow:0 24px 48px rgba(71,86,60,.28);transform:scale(.82);transition:transform 4s ease-in-out}
+.breath-circle.inhale{transform:scale(1.08)}
+.breath-circle.exhale{transform:scale(.82)}
+.breath-hint{color:var(--muted);font-size:15px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:20px;counter-reset:s}
+.step{background:var(--paper);border-radius:32px;padding:32px;border:1px solid var(--line);text-align:center}
+.step:before{counter-increment:s;content:counter(s);font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600;color:var(--clay);display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto;border:1.5px solid var(--line);border-radius:50%;line-height:1}
+.step h3{margin:18px 0 6px;font-family:"Noto Serif TC",serif}.step p{color:var(--muted);font-size:16px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 28px;margin-bottom:14px}
+.faq summary{font-weight:700;cursor:pointer;font-family:"Noto Serif TC",serif;font-size:18px}
+.faq p{color:var(--muted);margin-top:10px}
+.book-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media(max-width:920px){.book-wrap{grid-template-columns:1fr}}
+form{background:var(--paper);border-radius:40px;padding:clamp(28px,4vw,44px);box-shadow:var(--shadow);border:1px solid var(--line)}
+label{display:block;font-weight:700;margin:20px 0 7px}label:first-child{margin-top:0}
+select,input,textarea{width:100%;padding:13px 16px;border:1.5px solid #d8cdb2;border-radius:16px;font-size:16px;background:#fffefa;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--moss)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 24px;border:1.5px solid #c9bd9f;border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;color:var(--stone-d)}
+.slot.on{background:var(--moss-d);color:#f5f0e6;border-color:var(--moss-d)}
+#err{display:none;color:#b3261e;font-weight:700;margin-top:16px}
+#result{display:none;background:#eef2e4;border:1.5px solid var(--moss);border-radius:20px;padding:20px;margin-top:22px;font-weight:700;line-height:1.85}
+#summary{display:none;margin-top:16px}
+#summary textarea{min-height:118px;font-size:15px;line-height:1.75;background:#fff}
+.copy-btn{margin-top:10px;background:#fff;border:1.5px solid var(--moss-d);color:var(--moss-d);border-radius:999px;padding:9px 24px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+.copy-btn:hover{background:var(--moss-d);color:#f5f0e6}
+.info{background:var(--stone-d);color:#efe8d6;border-radius:40px;padding:clamp(30px,4vw,46px)}
+.info h3{font-family:"Noto Serif TC",serif;font-size:26px;margin-bottom:16px}
+.info div{padding:11px 0;border-bottom:1px solid rgba(239,232,214,.2);overflow-wrap:anywhere}
+.info b{color:#dcc9a3;margin-right:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 20px 56px;border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}
+</style></head><body>
+<div class="demo-bar">概念示範・非官方網站<small>此為網站設計雛形示意，服務內容與價格以工作室正式公告為準</small></div>
+<nav><div class="logo">Su<em>Spa</em><small>個人舒壓工作室</small></div>
+<div class="links"><a href="#service">服務介紹</a><a href="#space">空間氛圍</a><a href="#breath">放鬆呼吸</a><a href="#faq">常見問題</a><a class="nav-cta" href="#book">線上預約</a></div></nav>
+
+<header class="hero"><div class="hero-in">
+<div>
+<div class="eyebrow">竹北・預約制一對一</div>
+<h1>Su<em>Spa</em></h1>
+<div class="sub">個人舒壓工作室</div>
+<h2>把步調放慢，<br>讓身體<mark>好好休息</mark>一次。</h2>
+<p class="lede">預約制一對一純手技按摩，安靜、舒適、簡潔、乾淨的空間。服務先看懂、時段線上先選，預約不用來回私訊確認。</p>
+<a class="btn" href="#book">線上預約選時段</a><a class="btn ghost" href="#service">先看服務介紹</a>
+<div class="hero-meta"><div><b>1對1</b><span>預約制專屬服務</span></div><div><b>手技</b><span>純手技按摩</span></div><div><b>安靜</b><span>簡潔乾淨的空間</span></div></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 560 540" role="img" aria-label="禪石與水紋插圖">
+<defs>
+<linearGradient id="stone1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7ab93"/><stop offset="1" stop-color="#7d7260"/></linearGradient>
+<linearGradient id="stone2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b894"/><stop offset="1" stop-color="#6d7f5e"/></linearGradient>
+<linearGradient id="stone3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c3a6"/><stop offset="1" stop-color="#c08a63"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6e8c8"/><stop offset="1" stop-color="#ecd9ac"/></radialGradient>
+</defs>
+<circle cx="280" cy="196" r="132" fill="url(#sun)"/>
+<circle cx="280" cy="196" r="158" fill="none" stroke="#c9bd9f" stroke-width="1.5" stroke-dasharray="2 10"/>
+<path d="M150 452 Q280 420 410 452 Q448 462 442 482 Q436 502 280 504 Q124 502 118 482 Q112 462 150 452 Z" fill="url(#stone1)"/>
+<path d="M188 404 Q280 378 372 404 Q402 414 396 432 Q390 450 280 452 Q170 450 164 432 Q158 414 188 404 Z" fill="url(#stone2)"/>
+<path d="M222 362 Q280 342 338 362 Q362 370 357 386 Q352 402 280 404 Q208 402 203 386 Q198 370 222 362 Z" fill="url(#stone3)"/>
+<path d="M248 326 Q280 312 312 326 Q328 332 324 344 Q320 356 280 357 Q240 356 236 344 Q232 332 248 326 Z" fill="url(#stone1)"/>
+<path d="M280 312 q-6-34 14-54 M280 312 q-26-22-24-50 M280 312 q24-14 44-8" stroke="#6d7f5e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="300" cy="250" rx="17" ry="9" fill="#93a57e" transform="rotate(-38 300 250)"/>
+<ellipse cx="252" cy="256" rx="15" ry="8" fill="#a9b894" transform="rotate(32 252 256)"/>
+<ellipse cx="330" cy="298" rx="14" ry="7.5" fill="#c08a63" transform="rotate(-14 330 298)"/>
+<g fill="none" stroke="#b7ab93" stroke-width="2.5" opacity=".75">
+<path d="M70 506 Q170 486 280 506 Q390 526 490 506"/>
+<path d="M110 526 Q200 510 290 526 Q380 540 450 526"/>
+</g>
+<g fill="#c08a63"><circle cx="128" cy="170" r="4.5"/><circle cx="440" cy="140" r="4.5"/><circle cx="462" cy="300" r="4"/></g>
+<g fill="#6d7f5e"><circle cx="104" cy="300" r="4"/><circle cx="410" cy="220" r="3.5"/></g>
+</svg>
+<div class="badge b1">一對一服務<small>預約制・專心休息</small></div>
+<div class="badge b2">純手技按摩<small>依當天狀態調整節奏</small></div>
+</div>
+</div></header>
+
+<div class="marquee"><div>安靜 ○ 舒適 ○ 簡潔 ○ 乾淨 ○ 一對一 ○ 純手技 ○ 預約制 ○ 慢慢放鬆 ○&nbsp;安靜 ○ 舒適 ○ 簡潔 ○ 乾淨 ○ 一對一 ○ 純手技 ○ 預約制 ○ 慢慢放鬆 ○&nbsp;</div></div>
+
+<section id="service">
+<div class="sec-head"><div class="eyebrow">SERVICE</div><h2>服務不多，<br>但每一項都專心做</h2><p>一對一純手技按摩，依你當天的狀態調整節奏與力道。選好項目按「選這個預約」，會自動帶入下方表單。</p></div>
+<div class="cards">
+<article class="card"><div class="ic">👐</div><h3>純手技按摩</h3><p>不用儀器，靠雙手慢慢把緊繃的地方鬆開。時長與方案細節請洽詢工作室。</p><ul><li>一對一專屬服務</li><li>力道依狀態調整</li><li>時長方案洽詢</li></ul><div class="price">服務價格洽詢</div><button type="button" class="pick" data-service="純手技按摩（時長洽詢）">選這個預約 →</button></article>
+<article class="card"><div class="ic">🌿</div><h3>舒壓放鬆</h3><p>累積了一整週的疲憊，留一段完整的時間給自己，什麼都不用想。</p><ul><li>全身放鬆節奏</li><li>安靜不被打擾</li><li>預約制準時開始</li></ul><div class="price">服務價格洽詢</div><button type="button" class="pick" data-service="舒壓放鬆（時長洽詢）">選這個預約 →</button></article>
+<article class="card"><div class="ic">💬</div><h3>先諮詢再決定</h3><p>不確定適合哪種服務，先留下你的狀況，工作室確認後再一起決定。</p><ul><li>依當天狀態建議</li><li>LINE 也可聯絡</li><li>無壓力詢問</li></ul><div class="price">諮詢洽詢</div><button type="button" class="pick" data-service="先諮詢再決定">先諮詢 →</button></article>
+</div></section>
+
+<section id="space"><div class="band split">
+<div><div class="eyebrow">THE SPACE</div><h2>安靜的空間，<br>專心休息就好</h2>
+<div class="words"><span>安靜</span><span>舒適</span><span>簡潔</span><span>乾淨</span></div>
+<p>正式網站會放上工作室實景照片與環境介紹，讓第一次來的你，先看過空間、再安心預約。</p>
+<ul class="checks"><li>環境照片先看過再出門</li><li>預約制，不用現場等候</li><li>一對一服務，隱私安心</li><li>時段線上先選再確認</li></ul>
+<a class="btn" href="#book">選一個放鬆的時段</a></div>
+<div class="tiles">
+<div class="tile t1"><span class="big">🕯️</span>按摩空間<small>正式版放實景照片</small></div>
+<div class="tile t2"><span class="big">🌿</span>綠意角落<small>正式版放環境照片</small></div>
+<div class="tile t3"><span class="big">🪨</span>禪意佈置<small>正式版放空間細節</small></div>
+<div class="tile t4"><span class="big">🍵</span>休息區<small>正式版放迎賓空間</small></div>
+</div>
+</div></section>
+
+<section id="breath"><div class="breath-wrap">
+<div>
+<div class="sec-head" style="margin-bottom:24px"><div class="eyebrow">BREATHE</div><h2>預約之前，<br>先陪自己呼吸一分鐘</h2>
+<p>這是示範網站的小互動：按下開始，跟著圓圈的節奏慢慢吸氣、吐氣。正式版也可以放上工作室想分享的放鬆小練習。</p></div>
+<button type="button" class="btn" id="breathBtn">開始呼吸練習</button>
+<p class="breath-hint" style="text-align:left;margin-top:18px">吸氣 4 秒・吐氣 4 秒，隨時可以再按一次停止。</p>
+</div>
+<div class="breath-stage">
+<div class="breath-circle" id="breathCircle">呼吸</div>
+<p class="breath-hint" id="breathCount">尚未開始</p>
+</div>
+</div></section>
+
+<section>
+<div class="sec-head"><div class="eyebrow">HOW IT WORKS</div><h2>預約放鬆，<br>四步就好</h2></div>
+<div class="steps">
+<div class="step"><h3>選服務項目</h3><p>純手技按摩、舒壓放鬆，或先諮詢再決定。</p></div>
+<div class="step"><h3>留下日期時段</h3><p>填希望的日期與時段，聯絡方式一次給齊。</p></div>
+<div class="step"><h3>工作室確認回覆</h3><p>確認時段與服務細節，價格以正式回覆為準。</p></div>
+<div class="step"><h3>準時到場休息</h3><p>預約制不用等候，到了就把時間交給自己。</p></div>
+</div></section>
+
+<section class="faq" id="faq">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>預約前，先看這裡</h2></div>
+<details><summary>服務價格與時長怎麼計算？</summary><p>依服務項目與時長方案不同，價格請透過線上預約或 LINE 確認，本示範頁不標示未經工作室確認的金額與時長。</p></details>
+<details><summary>一定要先預約嗎？</summary><p>工作室採預約制一對一服務，建議先選好時段再前往，避免現場等候或撲空。</p></details>
+<details><summary>可以用 LINE 預約嗎？</summary><p>可以，官方 LINE @911pmebe 也可聯絡；網站表單送出後產生的摘要，也可以直接複製貼到 LINE。</p></details>
+<details><summary>第一次來要注意什麼？</summary><p>預約時在備註留下你當天的狀況與偏好的力道，工作室確認時會再與你核對細節。</p></details>
+<details><summary>這是 SuSpa 官方網站嗎？</summary><p>不是。這是網站設計概念示範，正式合作後會換上工作室照片、服務方案與價格，並由設計工程師依需求修細節。</p></details>
+</section>
+
+<section id="book"><div class="book-wrap">
+<div><div class="sec-head" style="margin-bottom:26px"><div class="eyebrow">RESERVATION</div><h2>線上預約選時段</h2><p>留下需求，工作室確認時段後回覆。此為示範流程，不會真的送出資料；送出後會產生一段可複製的摘要，方便貼到 LINE。</p></div>
+<div class="info"><h3>工作室資訊</h3>
+<div><b>店名</b>SuSpa 個人舒壓工作室</div>
+<div><b>地址</b>新竹縣竹北市福興路805號2樓</div>
+<div><b>電話</b>0966-941622</div>
+<div><b>聯絡</b>LINE @911pmebe／IG @suspa.8614</div>
+<div><b>價格</b>服務價格洽詢</div></div></div>
+<form id="bookForm" novalidate>
+<label for="service">選擇服務</label>
+<select id="service"><option value="">請選擇服務</option><option>純手技按摩（時長洽詢）</option><option>舒壓放鬆（時長洽詢）</option><option>先諮詢再決定</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label>
+<div class="slots"><button type="button" class="slot" data-slot="上午">上午</button><button type="button" class="slot" data-slot="下午">下午</button><button type="button" class="slot" data-slot="晚上">晚上</button></div>
+<label for="cname">您的稱呼</label><input id="cname" placeholder="例如：王小姐">
+<label for="contact">聯絡方式（電話或 LINE ID）</label><input id="contact" placeholder="方便工作室與您確認">
+<label for="note">想補充的狀況</label><textarea id="note" rows="3" placeholder="當天狀態、偏好力道、想加強的部位等"></textarea>
+<div id="err"></div><div id="result"></div>
+<div id="summary"><label for="summaryText">可複製摘要（貼到 LINE 即可）</label>
+<textarea id="summaryText" readonly></textarea>
+<button type="button" class="copy-btn" id="copyBtn">複製摘要</button></div>
+<button class="btn" type="submit" style="margin-top:26px;width:100%">送出預約（示範）</button>
+</form></div></section>
+
+<footer><div class="logo">Su<em>Spa</em><small>個人舒壓工作室</small></div>
+<p>概念示範・非官方網站｜設計雛形示意，服務內容與價格以工作室正式公告為準</p></footer>
+<script>
+var slot="";
+document.querySelectorAll(".pick").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.getElementById("service").value=b.getAttribute("data-service");
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+ });
+});
+document.querySelectorAll(".slot").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");slot=b.getAttribute("data-slot");
+ });
+});
+var breathing=false,breathTimer=null,breathRounds=0;
+document.getElementById("breathBtn").addEventListener("click",function(){
+ var circle=document.getElementById("breathCircle"),
+ count=document.getElementById("breathCount"),btn=this;
+ if(breathing){
+  breathing=false;clearTimeout(breathTimer);
+  circle.classList.remove("inhale","exhale");circle.textContent="呼吸";
+  count.textContent="已停止，共完成 "+breathRounds+" 次呼吸";
+  btn.textContent="開始呼吸練習";return;
+ }
+ breathing=true;breathRounds=0;btn.textContent="停止練習";
+ function cycle(){
+  if(!breathing)return;
+  circle.classList.remove("exhale");circle.classList.add("inhale");
+  circle.textContent="吸氣";
+  breathTimer=setTimeout(function(){
+   if(!breathing)return;
+   circle.classList.remove("inhale");circle.classList.add("exhale");
+   circle.textContent="吐氣";
+   breathTimer=setTimeout(function(){
+    if(!breathing)return;
+    breathRounds++;
+    count.textContent="已完成 "+breathRounds+" 次呼吸";
+    cycle();
+   },4000);
+  },4000);
+ }
+ cycle();
+});
+document.getElementById("bookForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var service=document.getElementById("service").value,
+ date=document.getElementById("date").value,
+ cname=document.getElementById("cname").value.trim(),
+ contact=document.getElementById("contact").value.trim(),
+ note=document.getElementById("note").value.trim(),
+ err=document.getElementById("err"),res=document.getElementById("result"),
+ sum=document.getElementById("summary"),sumText=document.getElementById("summaryText");
+ var miss=[];
+ if(!service)miss.push("選擇服務");if(!date)miss.push("希望日期");if(!slot)miss.push("希望時段");
+ if(!cname)miss.push("您的稱呼");if(!contact)miss.push("聯絡方式");
+ if(miss.length){err.textContent="還差："+miss.join("、")+"，補上就能送出喔。";err.style.display="block";res.style.display="none";sum.style.display="none";return;}
+ err.style.display="none";
+ res.innerHTML="🌿 已收到示範預約！<br>"+cname+" 您好，您預約的是「"+service+"」<br>日期："+date+"（"+slot+"）<br>正式版送出後，工作室會透過 "+contact+" 與您確認時段。"+(note?"<br>您的備註："+note:"");
+ res.style.display="block";
+ sumText.value="您好，我想預約 SuSpa：\n服務："+service+"\n日期："+date+"（"+slot+"）\n稱呼："+cname+"\n聯絡方式："+contact+(note?"\n備註："+note:"");
+ sum.style.display="block";
+ try{res.scrollIntoView({behavior:"smooth",block:"center"});}catch(_){}
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var t=document.getElementById("summaryText"),btn=this;
+ t.select();
+ function done(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent="複製摘要";},2000);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand("copy");}catch(_){}done();});}
+ else{try{document.execCommand("copy");}catch(_){}done();}
+});
+</script></body></html>
