@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>革魂純手工皮具工作室｜網站示範</title>
+<meta name="description" content="革魂純手工皮具工作室網站設計示範：商品目錄、客製流程與線上詢價。示範網站，非官方網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ede3; --surface:#fffaf2; --surface2:#ece0cf; --ink:#2b1c11; --muted:#6f5a46;
+  --line:#d9c6ab; --brown:#3a2415; --brown2:#241407; --cognac:#a85b24; --cognac2:#c97a35;
+  --brass:#c9a45c; --tan:#d8b98a; --ok:#2e6b3e; --err:#b3261e;
+  --shadow:0 18px 40px rgba(58,36,21,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d120a;--surface:#2a1a0f;--surface2:#38220f;--ink:#f3e7d6;--muted:#c8ad8d;--line:#54381f;--shadow:0 18px 40px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){body{padding-bottom:0}}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;line-height:1.25}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo-bar{background:#160b03;color:#f0d9ae;text-align:center;font-size:13px;font-weight:700;letter-spacing:.06em;padding:9px 16px}
+.demo-bar span{color:#fff}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c97a35,#6b3a16 70%);color:#ffe9c4;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;border:2px dashed rgba(255,233,196,.75);outline:2px solid #6b3a16;outline-offset:-6px}
+.brand b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.04em}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em}
+.nav nav{display:flex;gap:4px}
+.nav nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav nav a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--brown);background:var(--brown);color:#ffe9c4;font-weight:900;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--cognac);border-color:var(--cognac);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cognac);color:var(--cognac);background:transparent}
+.btn.light{background:#e8b06a;border-color:#e8b06a;color:#2b1605}
+.btn.light:hover{background:#f2c483}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+@media(max-width:860px){.nav nav{display:none}.brand b{font-size:15px;white-space:nowrap}.brand small{display:none}.brand-mark{width:38px;height:38px;flex-basis:38px;font-size:17px}.nav{gap:10px;min-height:60px}.nav .btn{padding:9px 14px;white-space:nowrap;font-size:14px;min-height:42px}}
+
+/* hero */
+.hero{background:
+  radial-gradient(900px 480px at 85% -10%,rgba(201,122,53,.5),transparent 60%),
+  radial-gradient(700px 420px at -10% 110%,rgba(168,91,36,.35),transparent 60%),
+  linear-gradient(150deg,#2e1a0c 0%,#1d0f05 58%,#140a03 100%);
+  color:#f7ead4;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(216,185,138,.4);border-radius:22px;pointer-events:none}
+.hero-in{position:relative;z-index:1;padding:74px 20px 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(216,185,138,.55);color:#eccf9d;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.08em}
+.tag i{width:8px;height:8px;border-radius:50%;background:#e8b06a;display:inline-block}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:20px 0 6px;font-weight:900;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:#e8b06a}
+.hero .sub{font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.6vw,24px);color:#e6cfab;margin:0 0 16px}
+.hero p.lead{color:#d9c3a3;max-width:34em;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#f7ead4;border-color:rgba(216,185,138,.6)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-meta span{border:1px solid rgba(216,185,138,.35);border-radius:12px;padding:8px 14px;font-size:14px;color:#e6cfab;background:rgba(255,255,255,.04)}
+.hero-meta a{text-decoration:none;font-weight:900;color:#fff}
+/* stitched wallet illustration (pure CSS, no photo/logo) */
+.craft{position:relative;min-height:340px}
+.wallet{position:absolute;inset:8% 4% auto 4%;height:250px;border-radius:26px;background:linear-gradient(145deg,#8a4d1e,#5c3010 55%,#472408);box-shadow:0 34px 60px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.wallet::before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,226,178,.75);border-radius:18px}
+.wallet::after{content:"";position:absolute;left:0;right:0;top:52%;height:2px;background:rgba(0,0,0,.28)}
+.wallet .pocket{position:absolute;right:26px;bottom:24px;width:44%;height:38%;border-radius:14px;background:linear-gradient(145deg,#a85b24,#6b3a16);border:2px dashed rgba(255,226,178,.6)}
+.wallet .stamp{position:absolute;left:34px;top:34px;color:rgba(255,233,196,.9);font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;letter-spacing:.3em}
+.wallet .stamp small{display:block;font-size:11px;letter-spacing:.42em;color:rgba(255,233,196,.65);margin-top:4px}
+.swatch{position:absolute;border-radius:16px;box-shadow:0 22px 40px rgba(0,0,0,.45);border:2px dashed rgba(255,240,214,.65)}
+.swatch.a{width:150px;height:104px;right:0;bottom:6px;background:linear-gradient(140deg,#c98a4b,#8a5527);transform:rotate(7deg)}
+.swatch.b{width:118px;height:84px;left:2%;bottom:34px;background:linear-gradient(140deg,#6e4a2f,#402812);transform:rotate(-9deg)}
+.needle{position:absolute;right:12%;top:-6px;color:#eccf9d;font-size:13px;letter-spacing:.3em;font-weight:700}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:52px 20px 64px;gap:36px}.craft{min-height:300px}}
+
+section{padding:72px 0}
+section[id]{scroll-margin-top:78px}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head .kicker{color:var(--cognac);font-weight:900;letter-spacing:.22em;font-size:13px;margin:0 0 8px}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px);margin:0 0 10px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0}
+.note{border:1.5px dashed var(--cognac);background:color-mix(in srgb,var(--cognac) 8%,var(--surface));border-radius:16px;padding:14px 18px;font-size:14.5px}
+.note b{color:var(--cognac)}
+
+/* catalog */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#ffe9c4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .visual{height:150px;position:relative;display:grid;place-items:center;color:rgba(255,240,214,.95)}
+.card .visual::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(255,240,214,.55);border-radius:14px}
+.card .visual svg{width:74px;height:74px;position:relative}
+.v1{background:linear-gradient(145deg,#8a4d1e,#4a2708)} .v2{background:linear-gradient(145deg,#6e4a2f,#38220f)}
+.v3{background:linear-gradient(145deg,#a85b24,#5c3010)} .v4{background:linear-gradient(145deg,#7c3f16,#331a06)}
+.v5{background:linear-gradient(145deg,#96622f,#54340f)} .v6{background:linear-gradient(145deg,#5f3a1c,#2b1707)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .cat{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--cognac)}
+.card h3{margin:0;font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.card .foot{display:flex;align-items:center;gap:12px;margin-top:10px}
+.price{font-weight:900;color:var(--brown);background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.price{color:#eccf9d}}
+.card .foot .btn{margin-left:auto;min-height:44px;padding:9px 18px}
+.card .foot .btn.added{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* process */
+.process{background:linear-gradient(160deg,#2e1a0c,#1a0e04);color:#f7ead4}
+.process .sec-head p{color:#d9c3a3}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid rgba(216,185,138,.35);border-radius:20px;padding:22px;background:rgba(255,255,255,.04);position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:"Noto Serif TC",serif;font-weight:900;font-size:34px;color:#e8b06a;display:block;margin-bottom:10px}
+.step h3{margin:0 0 8px;font-size:19px}
+.step p{margin:0;color:#d9c3a3;font-size:14.5px}
+.process .note{margin-top:26px;background:rgba(232,176,106,.1);color:#f0dcc0}
+.process .note b{color:#e8b06a}
+
+/* course strip */
+.course{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+@media(max-width:760px){.course{grid-template-columns:1fr;padding:26px}}
+.course h2{margin:0 0 10px;font-size:clamp(24px,3.6vw,32px)}
+.course p{color:var(--muted);margin:0 0 8px}
+.course ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.course li{padding-left:26px;position:relative;font-weight:600}
+.course li::before{content:"✂";position:absolute;left:0;color:var(--cognac)}
+.course .side{text-align:center;border:2px dashed var(--line);border-radius:20px;padding:26px 18px}
+.course .side .big{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;margin:0 0 6px}
+.course .side p{font-size:14px;margin-bottom:16px}
+
+/* form */
+.inquiry{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:start}
+@media(max-width:900px){.inquiry{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 6px;font-size:22px}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+.cart-empty{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.cart-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.cart-item .info{flex:1;min-width:0}
+.cart-item b{display:block}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:900;font-size:17px;color:var(--ink)}
+.qty output{min-width:24px;text-align:center;font-weight:900}
+.remove{border:0;background:none;color:var(--err);font-weight:800;min-height:38px;padding:6px 4px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;margin-bottom:6px;font-size:15px}
+.field label .req{color:var(--err)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--bg);color:var(--ink)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--cognac2);outline-offset:1px;border-color:var(--cognac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.colors{display:flex;flex-wrap:wrap;gap:10px}
+.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.swatch-btn i{width:22px;height:22px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.swatch-btn[aria-pressed="true"]{border-color:var(--cognac);box-shadow:0 0 0 2px color-mix(in srgb,var(--cognac) 35%,transparent)}
+.err-msg{display:none;color:var(--err);font-weight:700;font-size:14px;margin-top:6px}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.field.invalid .err-msg{display:block}
+.form-err{display:none;background:color-mix(in srgb,var(--err) 10%,var(--surface));border:1px solid var(--err);color:var(--err);border-radius:14px;padding:12px 16px;font-weight:700;margin-bottom:16px}
+.form-err.show{display:block}
+.progress{display:flex;gap:8px;margin-bottom:22px}
+.progress span{flex:1;height:6px;border-radius:99px;background:var(--surface2)}
+.progress span.on{background:var(--cognac)}
+.step-label{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--cognac);margin:0 0 4px}
+.summary{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.summary div{display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.summary div:last-child{border-bottom:0}
+.summary dt{flex:0 0 96px;font-weight:900;color:var(--muted)}
+.summary dd{margin:0;flex:1;word-break:break-word}
+.success{text-align:center;padding:14px 4px}
+.success .seal{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c97a35,#6b3a16 72%);border:2px dashed rgba(255,233,196,.8);outline:3px solid #6b3a16;outline-offset:-9px;color:#ffe9c4;display:grid;place-items:center;font-size:38px;font-weight:900}
+.success h3{font-size:26px}
+.ref{display:inline-block;background:var(--surface2);border-radius:999px;padding:7px 18px;font-weight:900;letter-spacing:.06em;margin:6px 0 14px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.hidden{display:none!important}
+
+/* info / footer */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.info-card .ic{font-size:26px;margin-bottom:10px}
+.info-card h3{margin:0 0 8px;font-size:19px}
+.info-card p{margin:0;color:var(--muted)}
+.info-card a{font-weight:900;color:var(--cognac);text-decoration:none;display:inline-block;padding:6px 0}
+footer{background:#160b03;color:#c8ad8d;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer b{color:#f7ead4;font-family:"Noto Serif TC",serif}
+footer p{margin:4px 0 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:#241407;color:#ffe9c4;border:1px solid rgba(216,185,138,.5);border-radius:999px;padding:12px 22px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+@media(min-width:861px){.toast{bottom:32px}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mobile-bar .btn{flex:1}
+@media(max-width:860px){.mobile-bar{display:flex}}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#e8b06a;color:#2b1605;font-size:13px;font-weight:900}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">示範網站 · <span>非官方網站</span>　本頁為網站設計示範，商品與課程資訊以店家公告／電話確認為準</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="革魂純手工皮具工作室（示範）">
+      <span class="brand-mark" aria-hidden="true">革</span>
+      <span><b>革魂純手工皮具工作室</b><small>HANDMADE LEATHER · HSINCHU</small></span>
+    </a>
+    <nav aria-label="主要導覽">
+      <a href="#catalog">商品目錄</a>
+      <a href="#process">客製流程</a>
+      <a href="#course">手作課程</a>
+      <a href="#info">店家資訊</a>
+    </nav>
+    <a class="btn" href="#inquiry">線上詢價 <span class="badge" id="navCount">0</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="tag"><i></i>示範網站 · 非官方網站</span>
+        <h1>一針一線，<br>縫進<em>革魂</em>。</h1>
+        <p class="sub">純手工皮具 · 新竹光復路</p>
+        <p class="lead">皮夾、包款與小皮件，慢慢挑、慢慢問。這是為革魂設計的網站示範：商品目錄一目瞭然，客製流程先看懂，想問哪一款，線上填好詢價單就能送出（示範流程，不收集真實資料）。</p>
+        <div class="hero-cta">
+          <a class="btn light" href="#catalog">看商品目錄</a>
+          <a class="btn ghost" href="#inquiry">線上訂購／詢價</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 新竹市光復路二段 527 號</span>
+          <span>📞 <a href="tel:+886960222070">0960-222-070</a></span>
+          <span>價格一律洽詢店家</span>
+        </div>
+      </div>
+      <div class="craft" aria-hidden="true">
+        <div class="needle">HAND STITCHED —</div>
+        <div class="wallet">
+          <div class="stamp">革魂<small>LEATHER SOUL</small></div>
+          <div class="pocket"></div>
+        </div>
+        <div class="swatch a"></div>
+        <div class="swatch b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG -->
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">CATALOG</p>
+        <h2>商品目錄</h2>
+        <p>先用類別找方向，看到喜歡的款式就按「加入詢價」，最後一起送出詢問。實際款式、皮料與價格以店家現場／回覆確認為準。</p>
+      </div>
+      <div class="filters" role="group" aria-label="商品類別篩選">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="wallet" aria-pressed="false">皮夾</button>
+        <button class="chip" data-filter="bag" aria-pressed="false">包款</button>
+        <button class="chip" data-filter="small" aria-pressed="false">小皮件</button>
+        <button class="chip" data-filter="custom" aria-pressed="false">客製訂製</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+      <p class="note" style="margin-top:26px"><b>價格說明：</b>手工皮具依款式、皮料與客製內容不同，本示範站不標示價格，一律「洽詢」店家確認，避免誤導。</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" style="color:#e8b06a">CUSTOM ORDER</p>
+        <h2>客製流程</h2>
+        <p>想做一款屬於自己的皮具，先看懂流程再開口，溝通更快、也更準。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>提出想法</h3><p>告訴店家想做的品項、用途與大概尺寸，有參考照片也可以先準備好。</p></div>
+        <div class="step"><h3>溝通確認</h3><p>一起確認款式、皮料顏色、內部隔層與細節；可做範圍以店家回覆為準。</p></div>
+        <div class="step"><h3>報價確認</h3><p>店家依確認內容報價，雙方都同意後再進入製作，不先斬後奏。</p></div>
+        <div class="step"><h3>手工製作</h3><p>裁皮、縫製、收邊逐步完成；製作工期依款式複雜度由店家告知。</p></div>
+        <div class="step"><h3>取件交付</h3><p>完成後通知取件；自取或寄送方式、付款方式於確認訂單時一併約定。</p></div>
+      </div>
+      <p class="note"><b>提醒：</b>客製可做範圍、訂金與工期等細節尚待與店家確認，本頁僅為流程示範，正式合作時會依店家實際規定調整文案。</p>
+    </div>
+  </section>
+
+  <!-- COURSE -->
+  <section id="course">
+    <div class="wrap">
+      <div class="course">
+        <div>
+          <p class="kicker" style="color:var(--cognac);font-weight:900;letter-spacing:.22em;font-size:13px;margin:0 0 8px">WORKSHOP</p>
+          <h2>手作課程（示範區塊）</h2>
+          <p>如果之後開放皮革手作課程，網站可以這樣呈現：課程內容、適合對象與報名方式一頁看懂，學員不用來回私訊問。</p>
+          <ul>
+            <li>課程項目與成品範例（待店家提供）</li>
+            <li>上課時段、人數與費用（待確認）</li>
+            <li>線上報名／詢問，一鍵送出</li>
+          </ul>
+        </div>
+        <div class="side">
+          <p class="big">想上課？先問問看</p>
+          <p>課程細節待店家確認，<br>先留下詢問意願也可以。</p>
+          <button class="btn" id="courseAsk" type="button">詢問手作課程</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY -->
+  <section id="inquiry" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">ONLINE INQUIRY</p>
+        <h2>線上訂購／詢價</h2>
+        <p>三步驟完成詢價：確認品項 → 填寫需求 → 檢查送出。這是示範流程，填寫的內容只留在這個頁面，不會真的送出或保存。</p>
+      </div>
+
+      <div class="inquiry">
+        <!-- cart -->
+        <div class="panel" aria-labelledby="cartTitle">
+          <h3 id="cartTitle">詢價清單</h3>
+          <p class="hint">從上方目錄加入想問的款式，可調整數量；也可以不選品項，直接在表單說明想客製的內容。</p>
+          <div id="cartList"></div>
+          <div class="cart-empty" id="cartEmpty">
+            <p style="margin:0 0 12px">清單還是空的</p>
+            <a class="btn ghost" href="#catalog">去看商品目錄</a>
+          </div>
+          <p class="note" style="margin-top:18px"><b>價格洽詢：</b>送出後由店家依款式與需求回覆報價，本示範不計算金額。</p>
+        </div>
+
+        <!-- form -->
+        <div class="panel">
+          <div class="progress" aria-hidden="true"><span id="bar1" class="on"></span><span id="bar2"></span><span id="bar3"></span></div>
+
+          <!-- step 1: form -->
+          <form id="inquiryForm" novalidate>
+            <p class="step-label">STEP 1 · 填寫需求</p>
+            <h3>告訴店家你想問什麼</h3>
+            <p class="hint">標示 <span style="color:var(--err)">*</span> 為必填。示範用，不收集真實資料。</p>
+            <div class="form-err" id="formErr" role="alert"></div>
+
+            <div class="two">
+              <div class="field" id="f-name">
+                <label for="name">姓名 <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="例如：王小明">
+                <p class="err-msg">請填寫姓名</p>
+              </div>
+              <div class="field" id="f-contact">
+                <label for="contact">電話或 LINE ID <span class="req">*</span></label>
+                <input id="contact" name="contact" type="text" autocomplete="tel" placeholder="方便店家回覆的方式">
+                <p class="err-msg">請填寫電話或 LINE ID</p>
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label for="type">詢問類型</label>
+                <select id="type" name="type">
+                  <option value="現貨商品詢價">現貨商品詢價</option>
+                  <option value="客製訂製">客製訂製</option>
+                  <option value="手作課程詢問">手作課程詢問</option>
+                  <option value="維修／保養詢問">維修／保養詢問</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="budget">預算範圍（選填）</label>
+                <select id="budget" name="budget">
+                  <option value="未填寫">先不填，請店家報價</option>
+                  <option value="NT$1,000 以內">NT$1,000 以內</option>
+                  <option value="NT$1,000–3,000">NT$1,000–3,000</option>
+                  <option value="NT$3,000–6,000">NT$3,000–6,000</option>
+                  <option value="NT$6,000 以上">NT$6,000 以上</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label id="colorLabel">偏好皮革顏色（選填）</label>
+              <div class="colors" role="group" aria-labelledby="colorLabel" id="colorGroup">
+                <button type="button" class="swatch-btn" data-color="原色植鞣" aria-pressed="false"><i style="background:#d8b98a"></i>原色植鞣</button>
+                <button type="button" class="swatch-btn" data-color="焦糖棕" aria-pressed="false"><i style="background:#a85b24"></i>焦糖棕</button>
+                <button type="button" class="swatch-btn" data-color="深咖啡" aria-pressed="false"><i style="background:#4a2c14"></i>深咖啡</button>
+                <button type="button" class="swatch-btn" data-color="黑色" aria-pressed="false"><i style="background:#211a15"></i>黑色</button>
+                <button type="button" class="swatch-btn" data-color="其他／再討論" aria-pressed="false"><i style="background:linear-gradient(135deg,#a85b24,#4a2c14)"></i>其他／再討論</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pickup">取件方式</label>
+              <select id="pickup" name="pickup">
+                <option value="到店自取">到店自取（新竹市光復路二段 527 號）</option>
+                <option value="寄送（方式待店家確認）">寄送（方式待店家確認）</option>
+                <option value="再與店家討論">再與店家討論</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">需求說明</label>
+              <textarea id="message" name="message" placeholder="例如：想客製一個長夾，需要放 8 張卡和零錢袋；或是想問某款包還有沒有現貨…"></textarea>
+            </div>
+
+            <button class="btn" type="submit" style="width:100%">下一步：確認詢價內容 →</button>
+          </form>
+
+          <!-- step 2: review -->
+          <div id="reviewStep" class="hidden">
+            <p class="step-label">STEP 2 · 確認內容</p>
+            <h3>檢查一下，沒問題就送出</h3>
+            <p class="hint">正式上線後，這份內容會送到店家信箱／LINE；本示範只在本頁模擬。</p>
+            <dl class="summary" id="summaryList"></dl>
+            <div class="btn-row" style="justify-content:stretch">
+              <button class="btn ghost" id="backBtn" type="button" style="flex:1">← 回去修改</button>
+              <button class="btn" id="submitBtn" type="button" style="flex:2">送出詢價（示範）</button>
+            </div>
+          </div>
+
+          <!-- step 3: success -->
+          <div id="successStep" class="hidden">
+            <p class="step-label" style="text-align:center">STEP 3 · 完成</p>
+            <div class="success">
+              <div class="seal" aria-hidden="true">✓</div>
+              <h3>詢價已送出（示範）</h3>
+              <div><span class="ref" id="refNo">示範編號 —</span></div>
+              <p style="color:var(--muted);margin:0 auto;max-width:26em">這是示範流程，資料沒有真的送出或保存。正式網站上線後，店家會依你留下的聯絡方式回覆報價與製作細節。</p>
+              <div class="btn-row">
+                <button class="btn ghost" id="copyBtn" type="button">複製詢價內容</button>
+                <a class="btn ghost" href="tel:+886960222070">撥打 0960-222-070</a>
+                <button class="btn" id="againBtn" type="button">再填一筆</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">VISIT</p>
+        <h2>店家資訊</h2>
+        <p>出發前建議先打電話確認營業與現貨狀況，免得白跑一趟。</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="ic" aria-hidden="true">📍</div>
+          <h3>工作室地址</h3>
+          <p>新竹市光復路二段 527 號</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%85%89%E5%BE%A9%E8%B7%AF%E4%BA%8C%E6%AE%B5527%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟 →</a>
+        </div>
+        <div class="info-card">
+          <div class="ic" aria-hidden="true">📞</div>
+          <h3>電話聯絡</h3>
+          <p>詢問現貨、客製與課程，<br>直接打給店家最快。</p>
+          <a href="tel:+886960222070">0960-222-070</a>
+        </div>
+        <div class="info-card">
+          <div class="ic" aria-hidden="true">🕐</div>
+          <h3>營業時間</h3>
+          <p>營業時間待店家確認，<br>前往前請先電話確認。</p>
+          <a href="https://www.facebook.com/425609961725513" target="_blank" rel="noopener">Facebook 粉專 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>革魂純手工皮具工作室</b>
+      <p>新竹市光復路二段 527 號 · 0960-222-070</p>
+    </div>
+    <p>示範網站 · 非官方網站<br>本頁為網站設計示範，內容以店家正式公告為準。</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn ghost" href="tel:+886960222070">📞 撥打電話</a>
+  <a class="btn" href="#inquiry">詢價清單 <span class="badge" id="mobileCount">0</span></a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    wallet:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="6" y="16" width="52" height="36" rx="7"/><path d="M6 27h52" stroke-dasharray="4 4"/><rect x="38" y="35" width="20" height="11" rx="5.5"/><circle cx="44" cy="40.5" r="2" fill="currentColor"/></svg>',
+    bag:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 22h36l-3 32a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4L14 22Z"/><path d="M23 22v-4a9 9 0 0 1 18 0v4"/><path d="M17 34h30" stroke-dasharray="4 4"/></svg>',
+    small:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="22" cy="22" r="11"/><path d="M29 30 52 53M44 45l7-7M38 39l6-6"/></svg>',
+    custom:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 50c14-2 30-18 38-38l6 6C46 36 30 52 16 54l-6-4Z"/><path d="M42 16l6 6" stroke-dasharray="3 3"/><circle cx="14" cy="50" r="3"/></svg>'
+  };
+  var PRODUCTS = [
+    {id:"short-wallet", cat:"wallet", catLabel:"皮夾", name:"手工短夾", desc:"日常最實用的基本款，卡片、鈔票與零錢的配置可依需求討論。", v:"v1"},
+    {id:"long-wallet", cat:"wallet", catLabel:"皮夾", name:"手工長夾", desc:"鈔票不折疊、收納空間更完整，適合喜歡整齊分層的人。", v:"v3"},
+    {id:"card-holder", cat:"wallet", catLabel:"皮夾", name:"卡夾／名片夾", desc:"輕薄好攜帶，通勤、商務場合都俐落，送禮也合適。", v:"v5"},
+    {id:"tote", cat:"bag", catLabel:"包款", name:"皮革托特包", desc:"容量與質感兼具的日常大包，提把與內袋配置可再溝通。", v:"v2"},
+    {id:"crossbody", cat:"bag", catLabel:"包款", name:"斜背小包", desc:"手機、皮夾、鑰匙剛剛好，出門輕裝不負擔。", v:"v4"},
+    {id:"clutch", cat:"bag", catLabel:"包款", name:"手拿包", desc:"簡約線條配上皮革手感，正式與休閒場合都好搭。", v:"v6"},
+    {id:"coin-purse", cat:"small", catLabel:"小皮件", name:"零錢包", desc:"小巧耐用的日常小物，零錢、耳機、小配件都好收。", v:"v3"},
+    {id:"keyring", cat:"small", catLabel:"小皮件", name:"皮革鑰匙圈", desc:"入門手工皮件，刻字或吊飾搭配可詢問店家。", v:"v1"},
+    {id:"belt", cat:"small", catLabel:"小皮件", name:"手工皮帶", desc:"依腰圍製作更合身，皮料與扣頭款式以店家提供為準。", v:"v5"},
+    {id:"notebook", cat:"small", catLabel:"小皮件", name:"筆記本／書套", desc:"替每天用的筆記本穿上皮革外衣，尺寸可依需求討論。", v:"v2"},
+    {id:"custom-gift", cat:"custom", catLabel:"客製訂製", name:"客製禮品", desc:"生日、紀念日或企業贈禮，把心意縫進一件專屬皮具裡。", v:"v4"},
+    {id:"custom-full", cat:"custom", catLabel:"客製訂製", name:"全客製訂製", desc:"從款式、尺寸到隔層全依你的使用習慣設計，先聊聊再報價。", v:"v6"}
+  ];
+
+  var cart = {}; // id -> qty
+  var selectedColor = "";
+  var grid = document.getElementById("productGrid");
+  var cartList = document.getElementById("cartList");
+  var cartEmpty = document.getElementById("cartEmpty");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+  function cartCount(){ var n=0; for(var k in cart) n+=cart[k]; return n; }
+
+  function renderProducts(filter){
+    grid.innerHTML = "";
+    PRODUCTS.forEach(function(p){
+      if(filter!=="all" && p.cat!==filter) return;
+      var inCart = !!cart[p.id];
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="visual '+p.v+'">'+ICONS[p.cat]+'</div>'+
+        '<div class="body"><span class="cat">'+p.catLabel+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
+        '<div class="foot"><span class="price">價格洽詢</span>'+
+        '<button type="button" class="btn'+(inCart?" added":"")+'" data-add="'+p.id+'">'+(inCart?"✓ 已加入":"加入詢價")+'</button></div></div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCart(){
+    var ids = Object.keys(cart);
+    cartList.innerHTML = "";
+    cartEmpty.style.display = ids.length ? "none" : "";
+    ids.forEach(function(id){
+      var p = byId(id); if(!p) return;
+      var row = document.createElement("div");
+      row.className = "cart-item";
+      row.innerHTML =
+        '<div class="info"><b>'+esc(p.name)+'</b><small>'+esc(p.catLabel)+' · 價格洽詢</small></div>'+
+        '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="減少 '+esc(p.name)+' 數量">−</button>'+
+        '<output aria-label="數量">'+cart[id]+'</output>'+
+        '<button type="button" data-inc="'+id+'" aria-label="增加 '+esc(p.name)+' 數量">＋</button></div>'+
+        '<button type="button" class="remove" data-remove="'+id+'">移除</button>';
+      cartList.appendChild(row);
+    });
+    var n = cartCount();
+    document.getElementById("navCount").textContent = n;
+    document.getElementById("mobileCount").textContent = n;
+    var active = document.querySelector('.chip[aria-pressed="true"]');
+    renderProducts(active ? active.getAttribute("data-filter") : "all");
+  }
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-add]"); if(!btn) return;
+    var id = btn.getAttribute("data-add");
+    if(cart[id]){ toast("「"+byId(id).name+"」已在詢價清單，可在下方調整數量"); }
+    else { cart[id] = 1; renderCart(); toast("已加入詢價："+byId(id).name); }
+  });
+
+  cartList.addEventListener("click", function(e){
+    var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+    if(inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); }
+    else if(dec){ var id=dec.getAttribute("data-dec"); cart[id]--; if(cart[id]<=0) delete cart[id]; renderCart(); }
+    else if(rem){ delete cart[rem.getAttribute("data-remove")]; renderCart(); toast("已從清單移除"); }
+  });
+
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      renderProducts(chip.getAttribute("data-filter"));
+    });
+  });
+
+  document.querySelectorAll(".swatch-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var was = btn.getAttribute("aria-pressed")==="true";
+      document.querySelectorAll(".swatch-btn").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      if(!was){ btn.setAttribute("aria-pressed","true"); selectedColor = btn.getAttribute("data-color"); }
+      else selectedColor = "";
+    });
+  });
+
+  document.getElementById("courseAsk").addEventListener("click", function(){
+    document.getElementById("type").value = "手作課程詢問";
+    var msg = document.getElementById("message");
+    if(!msg.value) msg.value = "想詢問手作課程的內容、時段與費用，謝謝。";
+    document.getElementById("inquiry").scrollIntoView({behavior:"smooth"});
+    toast("已幫你選好「手作課程詢問」，填完送出即可");
+  });
+
+  // ---- form flow ----
+  var form = document.getElementById("inquiryForm");
+  var review = document.getElementById("reviewStep");
+  var success = document.getElementById("successStep");
+  var formErr = document.getElementById("formErr");
+  var lastSummaryText = "";
+
+  function setBars(n){
+    [1,2,3].forEach(function(i){ document.getElementById("bar"+i).classList.toggle("on", i<=n); });
+  }
+  function showStep(n){
+    form.classList.toggle("hidden", n!==1);
+    review.classList.toggle("hidden", n!==2);
+    success.classList.toggle("hidden", n!==3);
+    setBars(n);
+  }
+  function cartText(){
+    var ids = Object.keys(cart);
+    if(!ids.length) return "（未選品項，於需求說明描述）";
+    return ids.map(function(id){ return byId(id).name+" × "+cart[id]; }).join("、");
+  }
+  function collect(){
+    return {
+      name: document.getElementById("name").value.trim(),
+      contact: document.getElementById("contact").value.trim(),
+      type: document.getElementById("type").value,
+      budget: document.getElementById("budget").value,
+      color: selectedColor || "未指定",
+      pickup: document.getElementById("pickup").value,
+      message: document.getElementById("message").value.trim() || "（未填寫）",
+      items: cartText()
+    };
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = collect();
+    var ok = true;
+    document.getElementById("f-name").classList.toggle("invalid", !d.name);
+    document.getElementById("f-contact").classList.toggle("invalid", !d.contact);
+    if(!d.name || !d.contact) ok = false;
+    if(!Object.keys(cart).length && document.getElementById("message").value.trim()===""){
+      formErr.textContent = "請至少加入一個詢價品項，或在「需求說明」寫下想問的內容。";
+      formErr.classList.add("show"); ok = false;
+    } else if(!ok){
+      formErr.textContent = "還有必填欄位沒填好，請檢查標示紅色的欄位。";
+      formErr.classList.add("show");
+    } else formErr.classList.remove("show");
+    if(!ok){ formErr.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+
+    var rows = [["詢價品項",d.items],["詢問類型",d.type],["偏好顏色",d.color],["預算範圍",d.budget],
+                ["取件方式",d.pickup],["姓名",d.name],["聯絡方式",d.contact],["需求說明",d.message]];
+    document.getElementById("summaryList").innerHTML = rows.map(function(r){
+      return "<div><dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd></div>";
+    }).join("");
+    lastSummaryText = "【革魂手工皮具詢價（示範）】\n" + rows.map(function(r){ return r[0]+"："+r[1]; }).join("\n");
+    showStep(2);
+    review.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  ["name","contact"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      document.getElementById("f-"+id).classList.remove("invalid");
+    });
+  });
+
+  document.getElementById("backBtn").addEventListener("click", function(){ showStep(1); });
+
+  document.getElementById("submitBtn").addEventListener("click", function(){
+    var btn = this;
+    btn.disabled = true; btn.textContent = "送出中…";
+    setTimeout(function(){
+      var ref = "DEMO-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.floor(1000+Math.random()*9000);
+      document.getElementById("refNo").textContent = "示範編號 " + ref;
+      lastSummaryText += "\n示範編號：" + ref;
+      btn.disabled = false; btn.textContent = "送出詢價（示範）";
+      showStep(3);
+      success.scrollIntoView({behavior:"smooth",block:"center"});
+      toast("詢價已送出（示範）");
+    }, 650);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var done = function(){ toast("詢價內容已複製"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummaryText).then(done, function(){ toast("複製失敗，請手動複製"); });
+    } else toast("此瀏覽器不支援自動複製");
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    form.reset();
+    cart = {}; selectedColor = "";
+    document.querySelectorAll(".swatch-btn").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    renderCart(); showStep(1);
+    document.getElementById("inquiry").scrollIntoView({behavior:"smooth"});
+  });
+
+  renderCart();
+})();
+</script>
+</body>
+</html>

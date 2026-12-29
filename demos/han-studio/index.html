@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>HAN STUDIO 攝影網站示範｜HankHsu Photography</title>
+<meta name="description" content="HAN STUDIO / HankHsu Photography 網站設計示範：作品集分類、拍攝方案與檔期預約流程。示範網站，非官方網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141110; --bg2:#1d1916; --bg3:#262019;
+    --paper:#f2ead9; --ink:#ede5d5; --muted:#aa9f8c; --faint:#7d7362;
+    --line:rgba(237,229,213,.14); --line2:rgba(237,229,213,.28);
+    --bronze:#c99b5f; --bronze2:#e6c58c; --bronze-ink:#241a0d;
+    --serif:"Noto Serif TC",serif; --latin:"Cormorant Garamond","Noto Serif TC",serif;
+    --sans:"Noto Sans TC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--bronze);color:var(--bronze-ink)}
+
+  /* ---------- demo banner + nav ---------- */
+  .topbar{position:sticky;top:0;z-index:50}
+  .demo-banner{background:var(--bronze);color:var(--bronze-ink);text-align:center;
+    font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 14px;line-height:1.5}
+  .demo-banner .thin{font-weight:500;opacity:.82}
+  nav{background:rgba(20,17,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:58px}
+  .brand{text-decoration:none;line-height:1.15;margin-right:auto;padding:8px 0}
+  .brand b{font-family:var(--latin);font-size:22px;letter-spacing:.22em;font-weight:600;display:block}
+  .brand span{font-size:10.5px;letter-spacing:.3em;color:var(--muted)}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{text-decoration:none;font-size:14.5px;color:var(--muted);padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    border:1px solid var(--line2);border-radius:999px;padding:11px 22px;min-height:44px;
+    font-size:15px;font-weight:700;background:transparent;transition:background .2s,color .2s,border-color .2s}
+  .btn:hover{border-color:var(--bronze2);color:var(--bronze2)}
+  .btn-solid{background:var(--bronze);border-color:var(--bronze);color:var(--bronze-ink)}
+  .btn-solid:hover{background:var(--bronze2);color:var(--bronze-ink)}
+  .btn-sm{padding:8px 16px;min-height:38px;font-size:13.5px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(720px 460px at 82% 8%,rgba(201,155,95,.20),transparent 62%),
+               radial-gradient(560px 420px at 4% 96%,rgba(122,84,58,.16),transparent 60%)}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;padding-top:64px;padding-bottom:58px;align-items:center}
+  .kicker{font-size:12px;letter-spacing:.42em;color:var(--bronze2);margin:0 0 18px}
+  h1{font-family:var(--latin);font-weight:600;font-size:clamp(58px,8.4vw,104px);line-height:.98;letter-spacing:.04em;margin:0}
+  h1 .thin{display:block;font-style:italic;font-weight:500;font-size:.44em;letter-spacing:.14em;color:var(--bronze2);margin-top:10px}
+  .hero-line{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.6vw,28px);line-height:1.5;margin:26px 0 12px}
+  .hero-sub{color:var(--muted);max-width:32em;margin:0 0 30px;font-size:15.5px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--muted)}
+  .hero-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);padding:2px 0}
+  .hero-meta b{color:var(--bronze2);font-weight:700;margin-right:6px}
+
+  /* contact-sheet colour blocks */
+  .sheet{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(3,118px);gap:10px;position:relative}
+  .frame{position:relative;border:1px solid var(--line2);border-radius:4px;overflow:hidden;padding:12px 14px;
+    display:flex;flex-direction:column;justify-content:flex-end}
+  .frame::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,250,238,.28);border-radius:2px;pointer-events:none}
+  .frame .no{position:absolute;top:14px;left:16px;font-family:var(--latin);font-style:italic;font-size:14px;letter-spacing:.18em;color:rgba(255,250,238,.85)}
+  .frame .cat{position:relative;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.14em;color:#fffaf0;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .frame .en{position:relative;font-size:10px;letter-spacing:.34em;color:rgba(255,250,238,.78)}
+  .f-wedding{grid-row:span 2;background:
+    radial-gradient(300px 220px at 78% 12%,rgba(255,244,214,.95),transparent 60%),
+    linear-gradient(155deg,#e8d9ba 0%,#b98d5a 48%,#5e4630 100%)}
+  .f-maternity{background:
+    radial-gradient(240px 170px at 22% 18%,rgba(255,226,214,.9),transparent 62%),
+    linear-gradient(150deg,#d9a08c,#8a5748 58%,#46302c)}
+  .f-register{background:
+    radial-gradient(240px 170px at 80% 14%,rgba(233,240,214,.85),transparent 60%),
+    linear-gradient(150deg,#9aa582,#5c6650 55%,#30382c)}
+  .f-portrait{background:
+    radial-gradient(260px 200px at 26% 10%,rgba(214,228,232,.8),transparent 60%),
+    linear-gradient(155deg,#5d6d72,#33414a 55%,#1b232a)}
+  .f-event{background:
+    radial-gradient(280px 190px at 76% 8%,rgba(255,214,150,.95),transparent 58%),
+    linear-gradient(150deg,#c47b3a,#7c4526 55%,#3c2417)}
+  .sheet-note{grid-column:1/-1;font-size:12.5px;color:var(--faint);margin:2px 2px 0}
+
+  /* marquee */
+  .marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+  .marquee span{font-family:var(--serif);font-weight:700;letter-spacing:.3em;font-size:14px;color:var(--muted);
+    padding:13px 26px;white-space:nowrap}
+  .marquee i{color:var(--bronze);font-style:normal}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- sections ---------- */
+  section{padding:74px 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 34px;margin-bottom:34px}
+  .sec-head .en{font-family:var(--latin);font-style:italic;font-size:17px;letter-spacing:.3em;color:var(--bronze2);margin:0 0 6px}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.3;margin:0;letter-spacing:.04em}
+  .sec-head p.lead{color:var(--muted);max-width:36em;margin:0 0 4px;font-size:15px}
+
+  /* portfolio */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+  .chip{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:9px 18px;min-height:40px;
+    font-size:14.5px;font-weight:500;color:var(--muted)}
+  .chip:hover{color:var(--ink);border-color:var(--bronze)}
+  .chip[aria-pressed="true"]{background:var(--paper);color:#211a12;border-color:var(--paper);font-weight:700}
+  .filter-count{font-size:13px;color:var(--faint);margin:10px 2px 20px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;aspect-ratio:4/5;
+    padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end}
+  .tile.wide{grid-column:span 2;aspect-ratio:auto}
+  .tile::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,250,238,.26);border-radius:3px;pointer-events:none}
+  .tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,250,238,.05) 46px 47px)}
+  .tile .no{position:absolute;top:16px;left:18px;font-family:var(--latin);font-style:italic;font-size:14px;letter-spacing:.16em;color:rgba(255,250,238,.85)}
+  .tile .demo-tag{position:absolute;top:16px;right:16px;font-size:10.5px;letter-spacing:.22em;color:rgba(255,250,238,.75);
+    border:1px solid rgba(255,250,238,.35);border-radius:999px;padding:2px 9px}
+  .tile .cat{position:relative;z-index:1;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.16em;color:#fffaf0;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .tile .en{position:relative;z-index:1;font-size:10px;letter-spacing:.34em;color:rgba(255,250,238,.8)}
+  .tile[hidden]{display:none}
+  .g1{background:radial-gradient(320px 240px at 80% 8%,rgba(255,244,214,.95),transparent 60%),linear-gradient(155deg,#e6d5b2,#b0824f 52%,#54402c)}
+  .g2{background:radial-gradient(300px 220px at 16% 12%,rgba(255,238,220,.85),transparent 60%),linear-gradient(150deg,#c9b18a,#8a6a44 55%,#453322)}
+  .g3{background:radial-gradient(300px 220px at 78% 10%,rgba(255,214,150,.95),transparent 58%),linear-gradient(150deg,#c47b3a,#7c4526 55%,#38220f)}
+  .g4{background:radial-gradient(280px 210px at 20% 10%,rgba(255,226,214,.9),transparent 62%),linear-gradient(150deg,#d9a08c,#8a5748 58%,#3f2a26)}
+  .g5{background:radial-gradient(280px 210px at 82% 12%,rgba(247,222,208,.85),transparent 60%),linear-gradient(155deg,#b98a7d,#75504a 55%,#37282a)}
+  .g6{background:radial-gradient(280px 210px at 22% 12%,rgba(233,240,214,.85),transparent 60%),linear-gradient(150deg,#9aa582,#5c6650 55%,#2b3327)}
+  .g7{background:radial-gradient(280px 210px at 80% 8%,rgba(240,244,220,.8),transparent 60%),linear-gradient(155deg,#7e8b6d,#4a5540 55%,#242b20)}
+  .g8{background:radial-gradient(300px 230px at 24% 8%,rgba(214,228,232,.8),transparent 60%),linear-gradient(155deg,#5d6d72,#33414a 55%,#171f26)}
+  .g9{background:radial-gradient(300px 230px at 80% 14%,rgba(226,214,240,.75),transparent 60%),linear-gradient(155deg,#6d5d78,#42374e 55%,#211a2b)}
+  .g10{background:radial-gradient(300px 220px at 18% 10%,rgba(255,226,170,.9),transparent 58%),linear-gradient(150deg,#a86a34,#63391d 55%,#2e1c0e)}
+  .g11{background:radial-gradient(300px 220px at 82% 10%,rgba(255,240,205,.9),transparent 60%),linear-gradient(155deg,#d8c49c,#96754c 52%,#4a3823)}
+  .g12{background:radial-gradient(300px 220px at 20% 12%,rgba(220,232,226,.8),transparent 60%),linear-gradient(150deg,#6f7f74,#41504a 55%,#202925)}
+
+  /* plans */
+  .plans-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .plan{border:1px solid var(--line);border-radius:8px;padding:26px 24px 22px;background:var(--bg);
+    display:flex;flex-direction:column}
+  .plan .en{font-size:10.5px;letter-spacing:.34em;color:var(--bronze2);margin:0 0 8px}
+  .plan h3{font-family:var(--serif);font-weight:900;font-size:23px;margin:0 0 10px;letter-spacing:.08em}
+  .plan p{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .plan ul{list-style:none;margin:0 0 20px;padding:16px 0 0;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13.5px;display:grid;gap:7px}
+  .plan ul b{color:var(--ink);font-weight:700}
+  .plan-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .price{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--bronze2);letter-spacing:.1em}
+  .price small{display:block;font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .step{padding:26px 20px 24px;background:var(--bg2)}
+  .step + .step{border-left:1px solid var(--line)}
+  .step .n{font-family:var(--latin);font-style:italic;font-size:30px;color:var(--bronze);line-height:1}
+  .step h3{font-family:var(--serif);font-size:17.5px;font-weight:700;margin:12px 0 7px;letter-spacing:.06em}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .fine{font-size:12.5px;color:var(--faint);margin-top:14px}
+
+  /* booking */
+  .booking-sec{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+  .booking-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:48px;align-items:start}
+  .booking-side p{color:var(--muted);font-size:15px;max-width:30em}
+  .line-note{border:1px solid rgba(201,155,95,.45);background:rgba(201,155,95,.08);border-radius:8px;
+    padding:18px 20px;margin-top:24px;font-size:14.5px}
+  .line-note b{color:var(--bronze2)}
+  .contact-rows{margin-top:24px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .contact-rows div{display:flex;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .contact-rows b{flex:0 0 64px;color:var(--bronze2);font-weight:700}
+  .contact-rows a{text-decoration:none;border-bottom:1px solid var(--line2)}
+
+  .form-card{border:1px solid var(--line2);border-radius:12px;background:var(--bg);padding:28px 28px 24px}
+  .progress{display:flex;gap:6px;margin-bottom:10px}
+  .progress i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+  .progress i.on{background:var(--bronze)}
+  .step-label{font-size:13px;color:var(--muted);letter-spacing:.14em;margin:0 0 20px}
+  .step-label b{color:var(--bronze2)}
+  .pane[hidden]{display:none}
+  .pane h3{font-family:var(--serif);font-weight:700;font-size:21px;margin:0 0 16px;letter-spacing:.05em}
+  .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .type-btn{text-align:left;border:1px solid var(--line2);background:var(--bg2);border-radius:8px;
+    padding:15px 16px;min-height:56px}
+  .type-btn b{display:block;font-family:var(--serif);font-size:16.5px;letter-spacing:.08em}
+  .type-btn span{font-size:11px;letter-spacing:.26em;color:var(--faint)}
+  .type-btn[aria-pressed="true"]{border-color:var(--bronze);background:rgba(201,155,95,.13)}
+  .type-btn[aria-pressed="true"] span{color:var(--bronze2)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13.5px;font-weight:700;letter-spacing:.08em;margin-bottom:7px}
+  .field label .opt{color:var(--faint);font-weight:400}
+  .field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);
+    border-radius:8px;padding:12px 14px;min-height:48px;font-size:15.5px}
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--bronze);outline-offset:1px;border-color:transparent}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .date-row{display:flex;gap:10px;align-items:stretch}
+  .date-row input{flex:1;min-width:0}
+  .toggle-btn{flex:0 0 auto;border:1px solid var(--line2);background:transparent;border-radius:8px;
+    padding:0 16px;min-height:48px;font-size:14px;color:var(--muted)}
+  .toggle-btn[aria-pressed="true"]{background:var(--paper);color:#211a12;border-color:var(--paper);font-weight:700}
+  input:disabled{opacity:.38}
+  .err{display:none;color:#e8a08a;font-size:13.5px;margin:4px 0 0}
+  .err.show{display:block}
+  .form-nav{display:flex;gap:10px;margin-top:24px}
+  .form-nav .spacer{flex:1}
+  .summary{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+  .summary div{display:flex;gap:16px;padding:12px 16px;font-size:14.5px;background:var(--bg2)}
+  .summary div + div{border-top:1px solid var(--line)}
+  .summary b{flex:0 0 92px;color:var(--bronze2)}
+  .summary span{white-space:pre-wrap;word-break:break-word}
+  .demo-note{font-size:13px;color:var(--muted);background:rgba(201,155,95,.08);
+    border:1px dashed rgba(201,155,95,.5);border-radius:8px;padding:12px 16px;margin:0 0 6px}
+  .copy-status{font-size:13.5px;color:var(--bronze2);min-height:22px;margin:8px 0 0}
+  .success{text-align:center;padding:18px 6px 8px}
+  .success .ring{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;border:1.5px solid var(--bronze);
+    display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--bronze2)}
+  .success h3{font-size:24px}
+  .success p{color:var(--muted);font-size:14.5px;max-width:26em;margin:0 auto 22px}
+  .success .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+  /* faq + footer */
+  .faq{max-width:820px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 4px;min-height:44px;
+    font-family:var(--serif);font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--latin);font-size:24px;color:var(--bronze);flex:0 0 auto}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 4px 18px;color:var(--muted);font-size:14.5px;max-width:42em}
+  footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40px}
+  .foot-brand{font-family:var(--latin);font-size:clamp(38px,6vw,62px);letter-spacing:.1em;line-height:1.05;margin:0 0 8px}
+  .foot-sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:14.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:22px}
+  .foot-grid a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);padding:3px 0}
+  .foot-demo{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.8}
+
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding-top:44px;padding-bottom:46px}
+    .plans{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step + .step{border-left:none}
+    .step{border-top:1px solid var(--line)}
+    .step:nth-child(-n+2){border-top:none}
+    .step:nth-child(even){border-left:1px solid var(--line)}
+    .booking-grid{grid-template-columns:1fr;gap:34px}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:52px 0}
+    .sheet{grid-template-rows:repeat(3,96px)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .tile.wide{grid-column:span 2}
+    .plans{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-top:1px solid var(--line)!important;border-left:none!important}
+    .step:first-child{border-top:none!important}
+    .form-card{padding:22px 18px 20px}
+    .field-row{grid-template-columns:1fr}
+    .type-grid{grid-template-columns:1fr 1fr}
+    .demo-banner{font-size:12px}
+    .brand b{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="demo-banner">示範網站 · 非官方網站 <span class="thin">— 本頁為網站設計示範，方案、價格與檔期請以店家官方管道確認</span></div>
+  <nav>
+    <div class="wrap nav-in">
+      <a class="brand" href="#top"><b>HAN STUDIO</b><span>HANKHSU PHOTOGRAPHY</span></a>
+      <div class="nav-links">
+        <a href="#portfolio">作品集</a>
+        <a href="#plans">拍攝方案</a>
+        <a href="#process">預約流程</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <a class="btn btn-solid btn-sm" href="#booking">查詢檔期</a>
+    </div>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="kicker">ZHUBEI · HSINCHU — PHOTOGRAPHY STUDIO</p>
+      <h1>HAN STUDIO<span class="thin">HankHsu Photography</span></h1>
+      <p class="hero-line">把重要的那一天，<br>留成值得回看的畫面。</p>
+      <p class="hero-sub">婚紗、婚攝、孕婦寫真、登記寫真、個人藝術與活動紀錄。作品、方案與檔期詢問一次整理好，不用在私訊裡來回找資訊。</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#booking">查詢檔期（示範流程）</a>
+        <a class="btn" href="#portfolio">看作品分類</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>地址</b>新竹縣竹北市連興三街236巷118號</span>
+        <span><b>電話</b><a href="tel:+886911296536">0911-296-536</a></span>
+        <span><b>IG</b><a href="https://www.instagram.com/hankhsu_photography" target="_blank" rel="noopener">@hankhsu_photography</a></span>
+        <span><b>詢問</b>請用 LINE（IG 訊息易漏）</span>
+      </div>
+    </div>
+    <div>
+      <div class="sheet" aria-label="作品分類示範色塊">
+        <div class="frame f-wedding"><span class="no">No.01</span><span class="cat">婚紗 · 婚攝</span><span class="en">WEDDING</span></div>
+        <div class="frame f-maternity"><span class="no">No.02</span><span class="cat">孕婦寫真</span><span class="en">MATERNITY</span></div>
+        <div class="frame f-register"><span class="no">No.03</span><span class="cat">登記寫真</span><span class="en">REGISTRATION</span></div>
+        <div class="frame f-portrait"><span class="no">No.04</span><span class="cat">個人藝術</span><span class="en">PORTRAIT</span></div>
+        <div class="frame f-event"><span class="no">No.05</span><span class="cat">活動紀錄</span><span class="en">EVENT</span></div>
+        <p class="sheet-note">示範排版以攝影感色塊呈現分類；正式網站可換上店家實際作品照片。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="en">PORTFOLIO</p>
+        <h2>作品集分類</h2>
+      </div>
+      <p class="lead">依拍攝類型分類瀏覽，客人一進站就找到想看的風格。以下為示範色塊排版，正式上線後替換為店家作品。</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="作品分類篩選"></div>
+    <p class="filter-count" id="filterCount" aria-live="polite"></p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="plans-sec" id="plans">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="en">SESSIONS</p>
+        <h2>拍攝方案</h2>
+      </div>
+      <p class="lead">方案架構先講清楚，價格一律洽詢——依日期、地點與需求由店家報價，不亂標價。</p>
+    </div>
+    <div class="plans" id="planGrid"></div>
+    <p class="fine">※ 方案內容為示範架構，實際拍攝時段、精修張數與交件方式以店家說明為準。</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="en">PROCESS</p>
+        <h2>預約流程</h2>
+      </div>
+      <p class="lead">從詢問到交件五個步驟，客人看完就知道下一步要做什麼。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>LINE 詢問檔期</h3><p>提供拍攝類型與希望日期，先確認檔期是否可預約。</p></div>
+      <div class="step"><div class="n">02</div><h3>溝通需求</h3><p>討論風格、地點、人數與想拍的畫面，確認方案內容。</p></div>
+      <div class="step"><div class="n">03</div><h3>確認預約</h3><p>雙方確認日期、方案與費用後，完成檔期保留。</p></div>
+      <div class="step"><div class="n">04</div><h3>拍攝日</h3><p>依約定時間地點進行拍攝，放鬆交給攝影師引導。</p></div>
+      <div class="step"><div class="n">05</div><h3>選片與交件</h3><p>挑選喜歡的照片精修，依約定方式交付成品。</p></div>
+    </div>
+    <p class="fine">※ 流程為示範說明，實際預約方式與交件時間以店家回覆為準。</p>
+  </div>
+</section>
+
+<section class="booking-sec" id="booking">
+  <div class="wrap">
+    <div class="booking-grid">
+      <div class="booking-side">
+        <p class="en" style="font-family:var(--latin);font-style:italic;font-size:17px;letter-spacing:.3em;color:var(--bronze2);margin:0 0 6px">BOOKING</p>
+        <h2>檔期預約詢問</h2>
+        <p>四個步驟把需求整理好，最後一鍵複製成詢問訊息，貼到 LINE 就能送出——不用自己想該怎麼開口問。</p>
+        <div class="line-note"><b>詢問請用 LINE。</b>店家 IG 簡介註明訊息容易漏看，檔期與方案詢問以 LINE 聯繫最準確。</div>
+        <div class="contact-rows">
+          <div><b>地址</b><span>新竹縣竹北市連興三街236巷118號</span></div>
+          <div><b>電話</b><span><a href="tel:+886911296536">0911-296-536</a></span></div>
+          <div><b>IG</b><span><a href="https://www.instagram.com/hankhsu_photography" target="_blank" rel="noopener">@hankhsu_photography</a></span></div>
+          <div><b>詢問</b><span>請用 LINE 聯繫（IG 訊息易漏）</span></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="step-label" id="stepLabel"></p>
+
+        <!-- Step 1 -->
+        <div class="pane" data-pane="1">
+          <h3>想拍哪一種？</h3>
+          <div class="type-grid" id="typeGrid"></div>
+          <p class="err" id="errType">請先選擇拍攝類型。</p>
+          <div class="form-nav"><span class="spacer"></span><button class="btn btn-solid" type="button" data-next="2">下一步</button></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pane" data-pane="2" hidden>
+          <h3>日期與地點</h3>
+          <div class="field">
+            <label for="fDate">希望拍攝日期</label>
+            <div class="date-row">
+              <input type="date" id="fDate">
+              <button class="toggle-btn" type="button" id="dateTbd" aria-pressed="false">日期未定</button>
+            </div>
+            <p class="err" id="errDate">請選擇日期，或點「日期未定」。</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fTime">時段偏好</label>
+              <select id="fTime">
+                <option>尚未確定</option><option>上午</option><option>下午</option>
+                <option>傍晚（夕陽光）</option><option>全天</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fPeople">拍攝人數 <span class="opt">（選填）</span></label>
+              <select id="fPeople">
+                <option value="">尚未確定</option><option>1 人</option><option>2 人</option>
+                <option>3–5 人</option><option>6 人以上</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fPlace">希望地點 <span class="opt">（選填）</span></label>
+            <input type="text" id="fPlace" placeholder="例：竹北、婚宴場地、戶外景點…">
+          </div>
+          <div class="field">
+            <label for="fNote">其他需求 <span class="opt">（選填）</span></label>
+            <textarea id="fNote" placeholder="想拍的風格、服裝、特殊需求…"></textarea>
+          </div>
+          <div class="form-nav">
+            <button class="btn" type="button" data-back="1">上一步</button>
+            <span class="spacer"></span>
+            <button class="btn btn-solid" type="button" data-next="3">下一步</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pane" data-pane="3" hidden>
+          <h3>聯絡方式</h3>
+          <div class="field">
+            <label for="fName">稱呼</label>
+            <input type="text" id="fName" placeholder="例：陳小姐 / 阿哲" autocomplete="name">
+            <p class="err" id="errName">請填寫稱呼，方便店家回覆時稱呼您。</p>
+          </div>
+          <div class="field">
+            <label for="fContact">LINE ID 或電話</label>
+            <input type="text" id="fContact" placeholder="例：LINE ID 或 09xx-xxx-xxx">
+            <p class="err" id="errContact">請填寫 LINE ID 或電話。</p>
+          </div>
+          <p class="demo-note">示範流程：本表單不會送出、也不會保存任何資料。完成後可複製詢問訊息，貼到 LINE 傳給店家。</p>
+          <div class="form-nav">
+            <button class="btn" type="button" data-back="2">上一步</button>
+            <span class="spacer"></span>
+            <button class="btn btn-solid" type="button" data-next="4">確認內容</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="pane" data-pane="4" hidden>
+          <h3>確認詢問內容</h3>
+          <div class="summary" id="summary"></div>
+          <p class="demo-note">這是示範流程，尚未真正預約。複製下方訊息，透過 LINE 傳給店家確認檔期與報價。</p>
+          <div class="form-nav" style="flex-wrap:wrap">
+            <button class="btn" type="button" data-back="3">上一步</button>
+            <span class="spacer"></span>
+            <button class="btn" type="button" id="copyBtn">複製詢問訊息</button>
+            <button class="btn btn-solid" type="button" id="finishBtn">完成示範</button>
+          </div>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+
+        <!-- Success -->
+        <div class="pane" data-pane="5" hidden>
+          <div class="success">
+            <div class="ring">✓</div>
+            <h3>示範流程完成</h3>
+            <p>正式網站上，這一步會把詢問送到店家手上。現在請複製剛才的訊息，透過 LINE 聯繫 HAN STUDIO 確認檔期。</p>
+            <div class="row">
+              <button class="btn btn-solid" type="button" id="copyBtn2">複製詢問訊息</button>
+              <button class="btn" type="button" id="restartBtn">再填一次</button>
+            </div>
+            <p class="copy-status" id="copyStatus2" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="en">FAQ</p>
+        <h2>常見問題</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>怎麼詢問檔期？</summary>
+        <p>請用 LINE 聯繫店家，並提供拍攝類型與希望日期。店家 IG 簡介註明訊息容易漏看，重要詢問建議走 LINE。</p>
+      </details>
+      <details>
+        <summary>方案價格怎麼看？</summary>
+        <p>價格依拍攝類型、日期、地點與需求而定，一律洽詢報價。先用上方表單整理需求，再傳 LINE 給店家確認。</p>
+      </details>
+      <details>
+        <summary>可以拍哪些類型？</summary>
+        <p>婚紗、婚攝、孕婦寫真、登記寫真、個人藝術與活動紀錄。其他拍攝需求也可直接詢問店家。</p>
+      </details>
+      <details>
+        <summary>工作室在哪裡？</summary>
+        <p>新竹縣竹北市連興三街236巷118號。電話 0911-296-536，IG @hankhsu_photography。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">HAN STUDIO</p>
+    <p class="foot-sub">HankHsu Photography — 婚紗 · 婚攝 · 孕婦寫真 · 登記寫真 · 個人藝術 · 活動紀錄</p>
+    <div class="foot-grid">
+      <span>新竹縣竹北市連興三街236巷118號</span>
+      <a href="tel:+886911296536">0911-296-536</a>
+      <a href="https://www.instagram.com/hankhsu_photography" target="_blank" rel="noopener">IG @hankhsu_photography</a>
+      <span>詢問請用 LINE</span>
+    </div>
+    <p class="foot-demo">示範網站 · 非官方網站。本頁為網站設計示範，店家資訊來自公開頁面；方案、價格、檔期與預約方式請以店家官方管道（LINE／電話／IG）確認為準，示範表單不會收集或傳送任何資料。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CATS = [
+    {id:"wedding",    zh:"婚紗",     en:"PRE-WEDDING", desc:"從禮服到場景，把兩個人的故事拍成一組值得收藏的畫面。",
+     fit:"即將結婚、想留下婚紗照的新人"},
+    {id:"weddingday", zh:"婚攝",     en:"WEDDING DAY", desc:"婚禮當天的儀式、笑聲與眼淚，完整紀錄不錯過每個瞬間。",
+     fit:"訂婚、結婚宴客當天紀錄"},
+    {id:"maternity",  zh:"孕婦寫真", en:"MATERNITY",   desc:"紀錄迎接新生命前的這段時光，溫柔而有力量。",
+     fit:"孕期中的準媽媽與家人"},
+    {id:"register",   zh:"登記寫真", en:"REGISTRATION",desc:"登記結婚這一天，輕鬆拍下屬於兩個人的紀念。",
+     fit:"戶政登記當天想留念的新人"},
+    {id:"portrait",   zh:"個人藝術", en:"PORTRAIT",    desc:"為自己拍一組有風格的照片，紀念此刻的樣子。",
+     fit:"個人寫真、形象與藝術照"},
+    {id:"event",      zh:"活動紀錄", en:"EVENT",       desc:"活動現場的氛圍與重要時刻，交給專業紀錄。",
+     fit:"聚會、發表、團體活動紀錄"}
+  ];
+
+  /* marquee */
+  var words = CATS.map(function(c){return c.zh;}).concat(["竹北攝影工作室","詢問請用 LINE"]);
+  var seq = words.map(function(w){return "<span>"+w+" <i>✦</i></span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML = seq + seq;
+
+  /* portfolio tiles: 2 per category, colour-block demo */
+  var gradients = ["g1","g2","g3","g11","g4","g5","g6","g7","g8","g9","g10","g12"];
+  var gallery = document.getElementById("gallery");
+  var tiles = [];
+  CATS.forEach(function(c, ci){
+    for (var k=0;k<2;k++){
+      var idx = ci*2+k;
+      var d = document.createElement("div");
+      d.className = "tile " + gradients[idx] + ((idx===0||idx===9) ? " wide" : "");
+      d.dataset.cat = c.id;
+      d.innerHTML = '<span class="no">Frame ' + ("0"+(idx+1)).slice(-2) + '</span>' +
+        '<span class="demo-tag">示範</span>' +
+        '<span class="cat">' + c.zh + '</span><span class="en">' + c.en + '</span>';
+      gallery.appendChild(d);
+      tiles.push(d);
+    }
+  });
+
+  var filtersEl = document.getElementById("filters");
+  var countEl = document.getElementById("filterCount");
+  var filterDefs = [{id:"all", zh:"全部"}].concat(CATS);
+  filterDefs.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = f.zh;
+    b.setAttribute("aria-pressed", f.id==="all" ? "true" : "false");
+    b.addEventListener("click", function(){
+      filtersEl.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      var shown = 0;
+      tiles.forEach(function(t){
+        var show = (f.id==="all" || t.dataset.cat===f.id);
+        t.hidden = !show;
+        if (show) shown++;
+      });
+      countEl.textContent = f.id==="all"
+        ? "顯示全部 " + shown + " 組分類示範"
+        : "「" + f.zh + "」共 " + shown + " 組分類示範";
+    });
+    filtersEl.appendChild(b);
+  });
+  countEl.textContent = "顯示全部 " + tiles.length + " 組分類示範";
+
+  /* plans */
+  var planGrid = document.getElementById("planGrid");
+  CATS.forEach(function(c){
+    var card = document.createElement("article");
+    card.className = "plan";
+    card.innerHTML =
+      '<p class="en">' + c.en + '</p><h3>' + c.zh + '</h3><p>' + c.desc + '</p>' +
+      '<ul><li><b>適合</b>　' + c.fit + '</li>' +
+      '<li><b>內容</b>　拍攝時段、精修張數、交件方式依方案洽詢</li>' +
+      '<li><b>檔期</b>　請用 LINE 確認希望日期</li></ul>' +
+      '<div class="plan-foot"><span class="price">價格洽詢<small>依日期與需求報價</small></span>' +
+      '<button class="btn btn-sm" type="button" data-plan="' + c.id + '">帶入預約詢問</button></div>';
+    planGrid.appendChild(card);
+  });
+
+  /* booking state */
+  var state = { type:"", typeZh:"", dateTbd:false };
+  var typeGrid = document.getElementById("typeGrid");
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "type-btn"; b.dataset.type = c.id;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = "<b>" + c.zh + "</b><span>" + c.en + "</span>";
+    b.addEventListener("click", function(){ selectType(c.id); hideErr("errType"); });
+    typeGrid.appendChild(b);
+  });
+  function selectType(id){
+    var c = CATS.filter(function(x){return x.id===id;})[0];
+    if (!c) return;
+    state.type = c.id; state.typeZh = c.zh;
+    typeGrid.querySelectorAll(".type-btn").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.type===id ? "true" : "false");
+    });
+  }
+  planGrid.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-plan]");
+    if (!btn) return;
+    selectType(btn.dataset.plan);
+    hideErr("errType");
+    showPane(1);
+    document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+  });
+
+  var dateInput = document.getElementById("fDate");
+  var today = new Date();
+  dateInput.min = today.getFullYear() + "-" +
+    ("0"+(today.getMonth()+1)).slice(-2) + "-" + ("0"+today.getDate()).slice(-2);
+  var tbdBtn = document.getElementById("dateTbd");
+  tbdBtn.addEventListener("click", function(){
+    state.dateTbd = !state.dateTbd;
+    tbdBtn.setAttribute("aria-pressed", state.dateTbd ? "true" : "false");
+    dateInput.disabled = state.dateTbd;
+    if (state.dateTbd) hideErr("errDate");
+  });
+  dateInput.addEventListener("change", function(){ if (dateInput.value) hideErr("errDate"); });
+
+  function showErr(id){ document.getElementById(id).classList.add("show"); }
+  function hideErr(id){ document.getElementById(id).classList.remove("show"); }
+
+  var panes = document.querySelectorAll(".pane");
+  var progressBars = document.querySelectorAll("#progress i");
+  var stepLabel = document.getElementById("stepLabel");
+  var labels = {1:"選擇拍攝類型",2:"日期與地點",3:"聯絡方式",4:"確認詢問內容",5:"完成"};
+  function showPane(n){
+    panes.forEach(function(p){ p.hidden = Number(p.dataset.pane) !== n; });
+    progressBars.forEach(function(bar,i){ bar.className = i < Math.min(n,4) ? "on" : ""; });
+    stepLabel.innerHTML = n <= 4
+      ? "步驟 <b>" + n + " / 4</b>　" + labels[n]
+      : "<b>示範完成</b>　" + labels[n];
+    if (n === 4) renderSummary();
+  }
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function collect(){
+    return {
+      type: state.typeZh,
+      date: state.dateTbd ? "日期未定，想先詢問可預約檔期" : (dateInput.value || ""),
+      time: val("fTime"),
+      people: val("fPeople"),
+      place: val("fPlace"),
+      note: val("fNote"),
+      name: val("fName"),
+      contact: val("fContact")
+    };
+  }
+  function renderSummary(){
+    var d = collect();
+    var rows = [
+      ["拍攝類型", d.type],
+      ["希望日期", d.date + (d.time && d.time!=="尚未確定" ? "（" + d.time + "）" : "")],
+      ["拍攝人數", d.people || "尚未確定"],
+      ["希望地點", d.place || "尚未確定，想聽建議"],
+      ["其他需求", d.note || "—"],
+      ["稱呼", d.name],
+      ["聯絡方式", d.contact]
+    ];
+    document.getElementById("summary").innerHTML = rows.map(function(r){
+      return "<div><b>" + r[0] + "</b><span></span></div>";
+    }).join("");
+    var spans = document.querySelectorAll("#summary span");
+    rows.forEach(function(r,i){ spans[i].textContent = r[1]; });
+  }
+  function messageText(){
+    var d = collect();
+    var lines = [
+      "您好，我想詢問 HAN STUDIO 的拍攝檔期：",
+      "・拍攝類型：" + d.type,
+      "・希望日期：" + d.date + (d.time && d.time!=="尚未確定" ? "（" + d.time + "）" : "")
+    ];
+    if (d.people) lines.push("・拍攝人數：" + d.people);
+    if (d.place) lines.push("・希望地點：" + d.place);
+    if (d.note) lines.push("・其他需求：" + d.note);
+    lines.push("・稱呼：" + d.name);
+    lines.push("・聯絡方式：" + d.contact);
+    lines.push("想請問這個檔期是否可預約，以及方案與價格，謝謝！");
+    return lines.join("\n");
+  }
+  function copyMessage(statusId){
+    var text = messageText();
+    var status = document.getElementById(statusId);
+    function done(){ status.textContent = "已複製詢問訊息，貼到 LINE 傳給店家即可。"; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ status.textContent = "複製失敗，請手動選取確認內容。"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  document.getElementById("copyBtn").addEventListener("click", function(){ copyMessage("copyStatus"); });
+  document.getElementById("copyBtn2").addEventListener("click", function(){ copyMessage("copyStatus2"); });
+  document.getElementById("finishBtn").addEventListener("click", function(){ showPane(5); });
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    ["fPlace","fNote","fName","fContact"].forEach(function(id){ document.getElementById(id).value = ""; });
+    dateInput.value = "";
+    document.getElementById("fTime").selectedIndex = 0;
+    document.getElementById("fPeople").selectedIndex = 0;
+    if (state.dateTbd) tbdBtn.click();
+    state.type = ""; state.typeZh = "";
+    typeGrid.querySelectorAll(".type-btn").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    document.getElementById("copyStatus").textContent = "";
+    document.getElementById("copyStatus2").textContent = "";
+    showPane(1);
+  });
+
+  document.querySelectorAll("[data-next]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = Number(btn.dataset.next);
+      if (target === 2 && !state.type){ showErr("errType"); return; }
+      if (target === 3 && !state.dateTbd && !dateInput.value){ showErr("errDate"); return; }
+      if (target === 4){
+        var ok = true;
+        if (!val("fName")){ showErr("errName"); ok = false; } else hideErr("errName");
+        if (!val("fContact")){ showErr("errContact"); ok = false; } else hideErr("errContact");
+        if (!ok) return;
+      }
+      showPane(target);
+    });
+  });
+  document.querySelectorAll("[data-back]").forEach(function(btn){
+    btn.addEventListener("click", function(){ showPane(Number(btn.dataset.back)); });
+  });
+  ["fName","fContact"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      hideErr(id === "fName" ? "errName" : "errContact");
+    });
+  });
+
+  showPane(1);
+})();
+</script>
+</body>
+</html>

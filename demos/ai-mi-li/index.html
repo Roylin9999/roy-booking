@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>艾米粒手作教室｜網站示範</title>
+<meta name="description" content="艾米粒手作教室網站概念示範：竹北親子手作、黏土、畫畫、各式手作，週六日預約制。示範網站，非官方網站。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fff8ec;
+    --bg-dot:#f3e2c2;
+    --surface:#fffdf8;
+    --surface-2:#fff1d6;
+    --ink:#33241a;
+    --ink-soft:#6f5947;
+    --line:#ecd9ba;
+    --coral:#e4572e;
+    --coral-dark:#c7431f;
+    --teal:#0f8a72;
+    --teal-soft:#d9f0e8;
+    --sun:#f5b301;
+    --sun-soft:#fdeec3;
+    --pink:#ef7aa5;
+    --pink-soft:#fde3ee;
+    --sky:#4a9eda;
+    --sky-soft:#ddeefb;
+    --grape:#7c5cbf;
+    --grape-soft:#e9e1fb;
+    --shadow:0 14px 34px rgba(120,72,20,.14);
+    --shadow-sm:0 6px 18px rgba(120,72,20,.12);
+    --radius:22px;
+    --header-bg:rgba(255,248,236,.94);
+    --input-bg:#ffffff;
+    --error:#c62f2f;
+    --ok:#0f8a72;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#211812;
+      --bg-dot:#3a2a1e;
+      --surface:#2d2018;
+      --surface-2:#38281d;
+      --ink:#fdf3e3;
+      --ink-soft:#d8c3ab;
+      --line:#4d3828;
+      --coral:#ff7a4d;
+      --coral-dark:#ff8f66;
+      --teal:#3ec9a7;
+      --teal-soft:#173d34;
+      --sun:#ffc93c;
+      --sun-soft:#4a3a10;
+      --pink:#ff9dbf;
+      --pink-soft:#472534;
+      --sky:#7cc0f2;
+      --sky-soft:#1d3548;
+      --grape:#b79df0;
+      --grape-soft:#342a52;
+      --shadow:0 14px 34px rgba(0,0,0,.4);
+      --shadow-sm:0 6px 18px rgba(0,0,0,.35);
+      --header-bg:rgba(33,24,18,.94);
+      --input-bg:#241a13;
+      --error:#ff9a9a;
+      --ok:#3ec9a7;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle, var(--bg-dot) 1.6px, transparent 1.7px) 0 0/26px 26px,
+      var(--bg);
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+  /* ---------- sticky demo banner + nav ---------- */
+  .topbar{position:sticky;top:0;z-index:50}
+  .demo-banner{
+    background:var(--ink);color:#fff8ec;text-align:center;
+    padding:8px 16px;font-size:.86rem;font-weight:700;letter-spacing:.04em;
+  }
+  @media (prefers-color-scheme: dark){.demo-banner{background:#120d09;color:#ffe9c4}}
+  .demo-banner .demo-sub{font-weight:400;opacity:.85}
+  @media (max-width:640px){.demo-banner .demo-sub{display:none}}
+  .nav{
+    background:var(--header-bg);backdrop-filter:blur(10px);
+    border-bottom:2px dashed var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.12rem;letter-spacing:.02em;min-height:44px}
+  .brand-mark{width:38px;height:38px;flex:none}
+  .brand small{display:block;font-size:.68rem;font-weight:700;color:var(--coral);letter-spacing:.14em;line-height:1.2}
+  .nav-links{display:flex;gap:6px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink-soft);
+    padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--coral);background:var(--surface-2)}
+  @media (max-width:760px){.nav-links{display:none}}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;text-decoration:none;font-weight:900;border-radius:999px;
+    padding:12px 24px;min-height:48px;font-size:1rem;line-height:1.3;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(228,87,46,.35)}
+  .btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--coral);color:var(--coral)}
+  .btn-nav{margin-left:auto;padding:10px 20px;min-height:44px}
+  @media (min-width:761px){.btn-nav{margin-left:8px}}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 30px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:22px}.hero{padding-top:34px}}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--sun-soft);
+    border:2px dashed var(--sun);color:var(--ink);font-weight:900;font-size:.86rem;
+    padding:6px 14px;border-radius:999px;transform:rotate(-1.2deg);
+  }
+  h1{
+    font-size:clamp(2.15rem,6.2vw,3.6rem);line-height:1.18;font-weight:900;
+    margin:18px 0 14px;letter-spacing:.01em;
+  }
+  h1 .hl-coral{color:var(--coral)}
+  h1 .hl-teal{color:var(--teal)}
+  .hero-lead{font-size:1.12rem;color:var(--ink-soft);margin:0 0 22px;max-width:34em}
+  .hero-lead strong{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .hero-chips li{
+    display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+    border:2px solid var(--line);border-radius:999px;padding:7px 14px;
+    font-weight:700;font-size:.92rem;box-shadow:var(--shadow-sm);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .hero-art{
+    background:var(--surface);border:2px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:14px;position:relative;transform:rotate(1deg);
+  }
+  .hero-art::before,.hero-art::after{
+    content:"";position:absolute;width:96px;height:26px;border-radius:3px;z-index:2;
+    background:repeating-linear-gradient(45deg,rgba(245,179,1,.55) 0 8px,rgba(245,179,1,.35) 8px 16px);
+  }
+  .hero-art::before{top:-12px;left:34px;transform:rotate(-5deg)}
+  .hero-art::after{bottom:-12px;right:34px;transform:rotate(-4deg)}
+  .hero-art figcaption{
+    text-align:center;font-size:.85rem;color:var(--ink-soft);font-weight:700;padding:10px 4px 2px;
+  }
+  figure{margin:0}
+
+  /* ---------- quick info strip ---------- */
+  .quick{padding:18px 0 6px}
+  .quick-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  @media (max-width:860px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:430px){.quick-grid{grid-template-columns:1fr 1fr;gap:10px}}
+  .quick-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow-sm);
+  }
+  .quick-card .q-label{font-size:.82rem;font-weight:900;letter-spacing:.1em;color:var(--coral);margin-bottom:4px}
+  .quick-card .q-value{font-weight:900;font-size:1.02rem;line-height:1.45}
+  .quick-card .q-value a{text-decoration:none}
+  .quick-card .q-note{font-size:.86rem;color:var(--ink-soft)}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 10px;scroll-margin-top:118px}
+  .sec-head{max-width:44em;margin-bottom:26px}
+  .sec-kicker{
+    display:inline-block;font-weight:900;font-size:.85rem;letter-spacing:.14em;
+    color:var(--teal);background:var(--teal-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  h2{font-size:clamp(1.7rem,4.4vw,2.4rem);font-weight:900;line-height:1.25;margin:0 0 10px}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.02rem}
+
+  /* ---------- courses ---------- */
+  .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){.course-grid{grid-template-columns:1fr}}
+  .course-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:26px;
+    overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .course-card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--shadow)}
+  .course-art{padding:22px 22px 6px}
+  .course-art svg{height:150px;width:auto;margin-inline:auto}
+  .course-body{padding:14px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .course-tag{align-self:flex-start;font-size:.8rem;font-weight:900;letter-spacing:.1em;padding:3px 11px;border-radius:999px}
+  .tag-clay{background:var(--pink-soft);color:var(--coral-dark)}
+  .tag-paint{background:var(--sky-soft);color:var(--sky)}
+  .tag-craft{background:var(--grape-soft);color:var(--grape)}
+  @media (prefers-color-scheme: dark){.tag-clay{color:var(--pink)}}
+  .course-body h3{margin:0;font-size:1.35rem;font-weight:900}
+  .course-body p{margin:0;color:var(--ink-soft);font-size:.98rem}
+  .course-meta{list-style:none;margin:2px 0 0;padding:12px 0 0;border-top:2px dashed var(--line);display:grid;gap:5px;font-size:.94rem}
+  .course-meta li{display:flex;justify-content:space-between;gap:12px}
+  .course-meta .m-label{color:var(--ink-soft);font-weight:700}
+  .course-meta .m-value{font-weight:900;text-align:right}
+  .course-body .btn{margin-top:auto;width:100%}
+
+  /* ---------- works ---------- */
+  .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .filter-btn{
+    border:2px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:9px 20px;min-height:44px;font-weight:900;font-size:.95rem;color:var(--ink-soft);
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{border-color:var(--coral);color:var(--coral)}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff8ec;border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.filter-btn[aria-pressed="true"]{background:var(--sun);color:#33241a;border-color:var(--sun)}}
+  .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:860px){.works-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:480px){.works-grid{grid-template-columns:1fr 1fr;gap:12px}}
+  .work-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:22px;
+    overflow:hidden;box-shadow:var(--shadow-sm);
+  }
+  .work-card[hidden]{display:none}
+  .work-art{aspect-ratio:4/3;display:grid;place-items:center;padding:16px}
+  .work-art svg{height:100%;width:auto;max-width:100%}
+  .work-info{padding:12px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .work-info h3{margin:0;font-size:1rem;font-weight:900}
+  .work-info span{font-size:.8rem;font-weight:900;padding:2px 10px;border-radius:999px;flex:none}
+  .works-note{margin-top:16px;font-size:.9rem;color:var(--ink-soft)}
+
+  /* ---------- booking ---------- */
+  .booking-shell{
+    background:var(--surface);border:2px solid var(--line);border-radius:30px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .booking-head{
+    background:linear-gradient(120deg,var(--sun-soft),var(--pink-soft));
+    padding:26px 30px 22px;border-bottom:2px dashed var(--line);
+  }
+  @media (max-width:640px){.booking-head{padding:22px 20px 18px}}
+  .booking-head h2{margin-bottom:6px}
+  .booking-head p{margin:0;color:var(--ink-soft)}
+  .booking-head .demo-note{
+    margin-top:12px;display:inline-flex;gap:8px;align-items:flex-start;
+    background:var(--surface);border:2px dashed var(--sun);border-radius:14px;
+    padding:9px 14px;font-size:.9rem;font-weight:700;
+  }
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+    list-style:none;margin:0;padding:22px 30px 4px;
+  }
+  @media (max-width:640px){.steps{padding:18px 16px 2px;gap:6px}}
+  .steps li{text-align:center;position:relative}
+  .steps .step-dot{
+    width:40px;height:40px;margin:0 auto 6px;border-radius:50%;
+    display:grid;place-items:center;font-weight:900;font-size:1rem;
+    background:var(--surface-2);color:var(--ink-soft);border:2px solid var(--line);
+    position:relative;z-index:1;transition:all .2s ease;
+  }
+  .steps li:not(:last-child)::after{
+    content:"";position:absolute;top:20px;left:calc(50% + 26px);right:calc(-50% + 26px);
+    border-top:3px dashed var(--line);
+  }
+  .steps .step-name{font-size:.86rem;font-weight:900;color:var(--ink-soft)}
+  @media (max-width:480px){.steps .step-name{font-size:.78rem}}
+  .steps li.is-current .step-dot{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.12)}
+  .steps li.is-current .step-name{color:var(--coral)}
+  .steps li.is-done .step-dot{background:var(--teal);border-color:var(--teal);color:#fff}
+  .steps li.is-done .step-name{color:var(--teal)}
+  .booking-body{padding:20px 30px 30px}
+  @media (max-width:640px){.booking-body{padding:16px 18px 24px}}
+  .step-panel[hidden]{display:none}
+  .step-panel h3{margin:4px 0 6px;font-size:1.28rem;font-weight:900}
+  .step-panel .panel-note{margin:0 0 18px;color:var(--ink-soft);font-size:.96rem}
+  fieldset{border:none;margin:0;padding:0;min-width:0}
+  legend{padding:0}
+
+  .option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){.option-grid{grid-template-columns:1fr}}
+  .option-card{position:relative;display:block;cursor:pointer}
+  .option-card input{
+    position:absolute;top:16px;right:16px;width:24px;height:24px;margin:0;
+    accent-color:var(--coral);cursor:pointer;z-index:2;
+  }
+  .option-face{
+    display:flex;flex-direction:column;gap:4px;height:100%;
+    border:2.5px solid var(--line);border-radius:20px;padding:18px 52px 18px 18px;
+    background:var(--surface);transition:all .15s ease;
+  }
+  .option-face .o-icon{height:64px;width:auto;align-self:flex-start;margin-bottom:6px}
+  .option-face .o-title{font-weight:900;font-size:1.12rem}
+  .option-face .o-desc{color:var(--ink-soft);font-size:.9rem}
+  .option-face .o-price{margin-top:8px;font-weight:900;color:var(--coral)}
+  .option-card:hover .option-face{border-color:var(--sun)}
+  .option-card input:checked + .option-face{
+    border-color:var(--coral);background:var(--pink-soft);
+    box-shadow:0 0 0 3px rgba(228,87,46,.18);
+  }
+  .option-card input:focus-visible + .option-face{outline:3px solid var(--sky);outline-offset:2px}
+  .option-card .check-badge{
+    position:absolute;top:14px;right:48px;width:28px;height:28px;border-radius:50%;
+    background:var(--coral);color:#fff;display:grid;place-items:center;
+    font-size:.95rem;font-weight:900;opacity:0;transform:scale(.6);transition:all .15s ease;z-index:1;
+  }
+  .option-card input:checked ~ .check-badge{opacity:1;transform:scale(1)}
+
+  .date-group{margin-bottom:20px}
+  .date-group h4{margin:0 0 10px;font-size:1rem;font-weight:900;display:flex;align-items:center;gap:10px}
+  .date-group h4::after{content:"";flex:1;border-top:2px dashed var(--line)}
+  .slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:860px){.slot-grid{grid-template-columns:repeat(2,1fr)}}
+  .slot-card{position:relative;display:block;cursor:pointer}
+  .slot-card input{
+    position:absolute;top:10px;left:10px;width:22px;height:22px;margin:0;
+    accent-color:var(--teal);cursor:pointer;z-index:2;
+  }
+  .slot-face{
+    display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+    border:2.5px solid var(--line);border-radius:18px;padding:14px 10px;background:var(--surface);
+    transition:all .15s ease;min-height:96px;justify-content:center;
+  }
+  .slot-face .s-date{font-weight:900;font-size:1.05rem}
+  .slot-face .s-day{font-size:.84rem;font-weight:700;color:var(--teal)}
+  .slot-face .s-time{font-weight:900;color:var(--ink-soft);font-size:.95rem}
+  .slot-card:hover .slot-face{border-color:var(--sun)}
+  .slot-card input:checked + .slot-face{
+    border-color:var(--teal);background:var(--teal-soft);
+    box-shadow:0 0 0 3px rgba(15,138,114,.18);
+  }
+  .slot-card input:focus-visible + .slot-face{outline:3px solid var(--sky);outline-offset:2px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:grid;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:900;font-size:.95rem}
+  .field label .req{color:var(--coral)}
+  .field input,.field select,.field textarea{
+    width:100%;border:2px solid var(--line);border-radius:14px;
+    background:var(--input-bg);padding:12px 14px;min-height:50px;font-size:1rem;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,138,114,.18);
+  }
+  .field .hint{font-size:.85rem;color:var(--ink-soft)}
+  .field .err{display:none;font-size:.88rem;font-weight:700;color:var(--error)}
+  .field.has-error input{border-color:var(--error)}
+  .field.has-error .err{display:block}
+
+  .summary-box{
+    margin-top:20px;background:var(--surface-2);border:2px dashed var(--line);
+    border-radius:18px;padding:16px 20px;
+  }
+  .summary-box h4{margin:0 0 8px;font-size:.92rem;letter-spacing:.08em;color:var(--coral)}
+  .summary-box dl{margin:0;display:grid;gap:4px;font-size:.98rem}
+  .summary-box .row{display:flex;gap:14px}
+  .summary-box dt{color:var(--ink-soft);font-weight:700;flex:none;width:5.2em}
+  .summary-box dd{margin:0;font-weight:900}
+
+  .booking-nav{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .booking-nav .spacer{flex:1}
+  @media (max-width:480px){
+    .booking-nav .btn{flex:1}
+    .booking-nav .spacer{display:none}
+  }
+  .form-error{
+    display:none;margin-top:16px;background:var(--pink-soft);border:2px solid var(--error);
+    color:var(--error);border-radius:14px;padding:11px 16px;font-weight:700;font-size:.94rem;
+  }
+  .form-error.show{display:block}
+
+  .done-wrap{text-align:center;padding:10px 0 4px}
+  .done-art{height:150px;width:auto;margin:0 auto 8px}
+  .done-wrap h3{font-size:1.5rem}
+  .done-wrap .panel-note{max-width:32em;margin-inline:auto}
+  .done-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .done-wrap .summary-box{text-align:left;max-width:480px;margin:20px auto 0}
+
+  /* ---------- info + faq ---------- */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media (max-width:860px){.info-grid{grid-template-columns:1fr}}
+  .info-card{
+    background:var(--surface);border:2px solid var(--line);border-radius:26px;
+    padding:26px 28px;box-shadow:var(--shadow-sm);
+  }
+  @media (max-width:640px){.info-card{padding:22px 20px}}
+  .info-card h3{margin:0 0 16px;font-size:1.3rem;font-weight:900}
+  .info-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .info-list li{
+    display:flex;gap:16px;padding:13px 0;border-bottom:2px dashed var(--line);align-items:baseline;
+  }
+  .info-list li:last-child{border-bottom:none}
+  .info-list .i-label{flex:none;width:5.4em;font-weight:900;color:var(--coral);font-size:.94rem}
+  .info-list .i-value{font-weight:700}
+  .info-list .i-value a{text-decoration:none;border-bottom:2px solid var(--sun)}
+  .info-card .btn{margin-top:18px}
+  details.faq{
+    background:var(--surface);border:2px solid var(--line);border-radius:18px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  details.faq summary{
+    cursor:pointer;font-weight:900;padding:16px 20px;min-height:52px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{
+    content:"+";flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--sun-soft);display:grid;place-items:center;font-size:1.15rem;color:var(--coral);
+  }
+  details.faq[open] summary::after{content:"−"}
+  details.faq .faq-body{padding:0 20px 18px;color:var(--ink-soft)}
+  details.faq .faq-body p{margin:0}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:70px;border-top:2px dashed var(--line);background:var(--surface)}
+  .footer-inner{padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));text-align:center}
+  .footer-brand{font-weight:900;font-size:1.15rem;margin-bottom:6px}
+  .footer-demo{
+    display:inline-block;background:var(--ink);color:#fff8ec;font-weight:900;font-size:.85rem;
+    padding:5px 16px;border-radius:999px;margin-bottom:14px;letter-spacing:.05em;
+  }
+  @media (prefers-color-scheme: dark){.footer-demo{background:#120d09;color:#ffe9c4}}
+  footer p{margin:4px auto;color:var(--ink-soft);font-size:.92rem;max-width:40em}
+  footer a{font-weight:900;text-decoration:none;border-bottom:2px solid var(--sun)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="demo-banner" role="note">
+    示範網站 · 非官方網站
+    <span class="demo-sub">— 本頁為網站概念示範，實際課程與報名請以教室官方公告為準</span>
+  </div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="艾米粒手作教室（示範網站）回到頁首">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="26" r="17" fill="#f5b301"/>
+          <circle cx="18" cy="20" r="5" fill="#e4572e"/>
+          <circle cx="29" cy="17" r="4.4" fill="#0f8a72"/>
+          <circle cx="32" cy="28" r="4.8" fill="#4a9eda"/>
+          <circle cx="20" cy="31" r="4" fill="#ef7aa5"/>
+          <ellipse cx="24" cy="26" rx="6.5" ry="5" fill="#fff8ec" transform="rotate(-18 24 26)"/>
+          <path d="M38 6l3 9-6-2z" fill="#7c5cbf"/>
+        </svg>
+        <span>艾米粒手作教室<small>網站示範 DEMO</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#courses">課程分類</a>
+        <a href="#works">作品集</a>
+        <a href="#info">教室資訊</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a class="btn btn-primary btn-nav" href="#booking">線上報名</a>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">🎨 竹北親子手作教室 · 預約制</span>
+        <h1>週末一起<br /><span class="hl-coral">捏黏土</span>、<span class="hl-teal">畫畫</span>、<br />動手做作品</h1>
+        <p class="hero-lead">
+          艾米粒手作教室位於<strong>竹北市新寰街 33 號</strong>，週六、週日開課，
+          有<strong>黏土、畫畫與各式手作</strong>課程。先在線上選好課程與時段，
+          再由教室確認，就不用來回私訊等回覆。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#booking">線上報名（示範）→</a>
+          <a class="btn btn-ghost" href="#courses">看課程分類</a>
+        </div>
+        <ul class="hero-chips">
+          <li><span class="dot" style="background:var(--coral)"></span>週六 · 週日開課</li>
+          <li><span class="dot" style="background:var(--teal)"></span>10:00–12:00／14:00–17:00</li>
+          <li><span class="dot" style="background:var(--sun)"></span>預約制</li>
+        </ul>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 520 400" role="img" aria-label="手作教室插圖：桌上有黏土小兔、調色盤、畫紙與彩色筆">
+          <!-- sky / wall -->
+          <rect x="6" y="6" width="508" height="388" rx="22" fill="#ddeefb"/>
+          <circle cx="448" cy="66" r="34" fill="#f5b301"/>
+          <circle cx="448" cy="66" r="44" fill="none" stroke="#f5b301" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+          <g fill="#ffffff" opacity=".9">
+            <ellipse cx="96" cy="64" rx="42" ry="20"/>
+            <ellipse cx="128" cy="52" rx="30" ry="18"/>
+            <ellipse cx="330" cy="48" rx="34" ry="15"/>
+          </g>
+          <!-- bunting -->
+          <path d="M20 96 Q260 150 500 92" fill="none" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+          <g>
+            <path d="M70 106l26 4-14 26z" fill="#e4572e"/>
+            <path d="M140 118l26 3-13 27z" fill="#f5b301"/>
+            <path d="M212 124l26 1-12 27z" fill="#0f8a72"/>
+            <path d="M284 122l26-2-11 27z" fill="#ef7aa5"/>
+            <path d="M354 114l26-4-10 27z" fill="#4a9eda"/>
+            <path d="M420 102l26-5-9 27z" fill="#7c5cbf"/>
+          </g>
+          <!-- table -->
+          <rect x="36" y="300" width="448" height="20" rx="9" fill="#b5763c"/>
+          <rect x="66" y="318" width="18" height="62" rx="7" fill="#96602e"/>
+          <rect x="436" y="318" width="18" height="62" rx="7" fill="#96602e"/>
+          <!-- paper with rainbow -->
+          <g transform="rotate(-4 190 240)">
+            <rect x="118" y="176" width="148" height="126" rx="10" fill="#fffdf8" stroke="#ecd9ba" stroke-width="3"/>
+            <path d="M142 272a50 50 0 0 1 100 0" fill="none" stroke="#e4572e" stroke-width="11"/>
+            <path d="M154 272a38 38 0 0 1 76 0" fill="none" stroke="#f5b301" stroke-width="11"/>
+            <path d="M166 272a26 26 0 0 1 52 0" fill="none" stroke="#0f8a72" stroke-width="11"/>
+            <circle cx="146" cy="272" r="13" fill="#ffffff" stroke="#ddeefb" stroke-width="3"/>
+            <circle cx="238" cy="272" r="13" fill="#ffffff" stroke="#ddeefb" stroke-width="3"/>
+            <circle cx="236" cy="202" r="12" fill="#f5b301"/>
+          </g>
+          <!-- clay bunny -->
+          <g>
+            <ellipse cx="356" cy="292" rx="46" ry="12" fill="#00000018"/>
+            <ellipse cx="338" cy="196" rx="13" ry="38" fill="#fde3ee" transform="rotate(-12 338 196)"/>
+            <ellipse cx="338" cy="200" rx="6" ry="26" fill="#ef7aa5" transform="rotate(-12 338 200)"/>
+            <ellipse cx="376" cy="196" rx="13" ry="38" fill="#fde3ee" transform="rotate(12 376 196)"/>
+            <ellipse cx="376" cy="200" rx="6" ry="26" fill="#ef7aa5" transform="rotate(12 376 200)"/>
+            <circle cx="357" cy="248" r="42" fill="#fff3f8" stroke="#f3c6da" stroke-width="3"/>
+            <circle cx="343" cy="244" r="4.6" fill="#33241a"/>
+            <circle cx="371" cy="244" r="4.6" fill="#33241a"/>
+            <ellipse cx="357" cy="256" rx="6" ry="4.4" fill="#ef7aa5"/>
+            <path d="M350 266q7 6 14 0" fill="none" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="330" cy="258" r="7" fill="#f9b8d0"/>
+            <circle cx="384" cy="258" r="7" fill="#f9b8d0"/>
+            <path d="M398 232l16-12 3 18z" fill="#e4572e"/>
+            <circle cx="400" cy="236" r="6" fill="#f5b301"/>
+          </g>
+          <!-- palette -->
+          <g transform="rotate(8 96 292)">
+            <path d="M52 268a44 34 0 1 0 30 62c8 0 8-12 16-14 22-6 26-30 8-42-16-11-38-16-54-6z" fill="#e8b06e" stroke="#c98a45" stroke-width="3"/>
+            <circle cx="72" cy="282" r="9" fill="#e4572e"/>
+            <circle cx="96" cy="272" r="9" fill="#f5b301"/>
+            <circle cx="112" cy="290" r="9" fill="#0f8a72"/>
+            <circle cx="84" cy="304" r="9" fill="#4a9eda"/>
+            <circle cx="66" cy="312" r="7" fill="#fff8ec"/>
+          </g>
+          <!-- pencil cup -->
+          <g>
+            <path d="M448 240l10-44 9 3-8 44z" fill="#e4572e"/>
+            <path d="M462 242l22-38 8 5-20 38z" fill="#0f8a72"/>
+            <path d="M436 242l-6-42 9-2 7 42z" fill="#f5b301"/>
+            <path d="M428 244h58l-7 58a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7z" fill="#7c5cbf"/>
+            <path d="M428 244h58l-2 16h-54z" fill="#6648a8"/>
+            <circle cx="457" cy="280" r="9" fill="#f5b301"/>
+          </g>
+          <!-- clay blobs on table -->
+          <circle cx="292" cy="292" r="13" fill="#0f8a72"/>
+          <circle cx="318" cy="296" r="9" fill="#f5b301"/>
+          <path d="M252 300c2-14 16-20 24-10 6 8-2 14-12 14s-13 2-12-4z" fill="#4a9eda"/>
+          <!-- sparkles -->
+          <g fill="#f5b301">
+            <path d="M52 160l3.5 9 9 3.5-9 3.5L52 185l-3.5-9-9-3.5 9-3.5z"/>
+            <path d="M478 160l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+            <path d="M300 168l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z"/>
+          </g>
+        </svg>
+        <figcaption>插圖示意 · 非教室實際照片</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ================= QUICK INFO ================= -->
+  <div class="quick">
+    <div class="wrap quick-grid">
+      <div class="quick-card">
+        <div class="q-label">上課時間</div>
+        <div class="q-value">週六 · 週日</div>
+        <div class="q-note">10:00–12:00／14:00–17:00</div>
+      </div>
+      <div class="quick-card">
+        <div class="q-label">教室地址</div>
+        <div class="q-value">竹北市新寰街 33 號</div>
+        <div class="q-note">新竹縣竹北市</div>
+      </div>
+      <div class="quick-card">
+        <div class="q-label">洽詢電話</div>
+        <div class="q-value"><a href="tel:+886925909850">0925-909850</a></div>
+        <div class="q-note">課程與費用歡迎來電詢問</div>
+      </div>
+      <div class="quick-card">
+        <div class="q-label">報名方式</div>
+        <div class="q-value">預約制</div>
+        <div class="q-note">請先預約再前往上課</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COURSES ================= -->
+  <section id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">課程分類</span>
+        <h2>三種手作，週末輪著玩</h2>
+        <p>從捏塑、塗鴉到綜合手作，依孩子的興趣挑一堂。費用依課程內容而定，請洽詢教室；下方可直接進入線上報名示範。</p>
+      </div>
+      <div class="course-grid">
+        <article class="course-card">
+          <div class="course-art" style="background:var(--pink-soft)">
+            <svg viewBox="0 0 200 150" role="img" aria-label="黏土小動物插圖">
+              <ellipse cx="100" cy="132" rx="62" ry="10" fill="#00000014"/>
+              <ellipse cx="76" cy="46" rx="11" ry="30" fill="#fff3f8" transform="rotate(-12 76 46)"/>
+              <ellipse cx="76" cy="50" rx="5" ry="20" fill="#ef7aa5" transform="rotate(-12 76 50)"/>
+              <ellipse cx="112" cy="46" rx="11" ry="30" fill="#fff3f8" transform="rotate(12 112 46)"/>
+              <ellipse cx="112" cy="50" rx="5" ry="20" fill="#ef7aa5" transform="rotate(12 112 50)"/>
+              <circle cx="94" cy="92" r="38" fill="#fff3f8" stroke="#f3c6da" stroke-width="3"/>
+              <circle cx="82" cy="88" r="4.2" fill="#33241a"/>
+              <circle cx="106" cy="88" r="4.2" fill="#33241a"/>
+              <ellipse cx="94" cy="98" rx="5.4" ry="4" fill="#ef7aa5"/>
+              <path d="M88 107q6 5 12 0" fill="none" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="70" cy="100" r="6.4" fill="#f9b8d0"/>
+              <circle cx="118" cy="100" r="6.4" fill="#f9b8d0"/>
+              <circle cx="150" cy="116" r="17" fill="#0f8a72"/>
+              <circle cx="168" cy="126" r="12" fill="#f5b301"/>
+              <circle cx="38" cy="122" r="13" fill="#4a9eda"/>
+              <path d="M140 66l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f5b301"/>
+            </svg>
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-clay">黏土</span>
+            <h3>黏土手作</h3>
+            <p>揉、捏、塑形，把腦袋裡的小動物與小物件，一點一點捏成看得見、摸得到的作品。</p>
+            <ul class="course-meta">
+              <li><span class="m-label">上課時間</span><span class="m-value">週六日 10:00–12:00／14:00–17:00</span></li>
+              <li><span class="m-label">報名方式</span><span class="m-value">預約制</span></li>
+              <li><span class="m-label">課程費用</span><span class="m-value">洽詢</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-pick-course="clay">選黏土手作報名</button>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-art" style="background:var(--sky-soft)">
+            <svg viewBox="0 0 200 150" role="img" aria-label="畫畫調色盤插圖">
+              <ellipse cx="100" cy="134" rx="64" ry="9" fill="#00000014"/>
+              <g transform="rotate(-5 92 84)">
+                <rect x="34" y="26" width="116" height="104" rx="10" fill="#fffdf8" stroke="#cfe4f5" stroke-width="3"/>
+                <circle cx="122" cy="52" r="13" fill="#f5b301"/>
+                <path d="M48 112l30-40 20 24 14-16 24 32z" fill="#0f8a72"/>
+                <path d="M48 112l30-40 12 14-26 26z" fill="#3ec9a7"/>
+                <path d="M56 48q8-8 16 0M84 42q8-8 16 0" fill="none" stroke="#4a9eda" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(10 156 108)">
+                <path d="M124 84a36 29 0 1 0 24 50c7 0 7-10 13-12 18-5 21-24 6-34-13-9-31-13-43-4z" fill="#e8b06e" stroke="#c98a45" stroke-width="3"/>
+                <circle cx="140" cy="96" r="7.6" fill="#e4572e"/>
+                <circle cx="160" cy="88" r="7.6" fill="#f5b301"/>
+                <circle cx="172" cy="104" r="7.6" fill="#0f8a72"/>
+                <circle cx="150" cy="114" r="7.6" fill="#4a9eda"/>
+              </g>
+              <path d="M168 30l3.4 9 9 3.4-9 3.4-3.4 9-3.4-9-9-3.4 9-3.4z" fill="#ef7aa5"/>
+            </svg>
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-paint">畫畫</span>
+            <h3>畫畫創作</h3>
+            <p>從色彩與線條開始，把看到的、想到的畫下來，慢慢累積屬於自己的畫畫作品集。</p>
+            <ul class="course-meta">
+              <li><span class="m-label">上課時間</span><span class="m-value">週六日 10:00–12:00／14:00–17:00</span></li>
+              <li><span class="m-label">報名方式</span><span class="m-value">預約制</span></li>
+              <li><span class="m-label">課程費用</span><span class="m-value">洽詢</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-pick-course="paint">選畫畫創作報名</button>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-art" style="background:var(--grape-soft)">
+            <svg viewBox="0 0 200 150" role="img" aria-label="各式手作紙房子與剪刀插圖">
+              <ellipse cx="100" cy="134" rx="64" ry="9" fill="#00000014"/>
+              <path d="M52 74L100 34l48 40" fill="none" stroke="#e4572e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="64" y="72" width="72" height="58" rx="6" fill="#fff3d6" stroke="#ecd9ba" stroke-width="3"/>
+              <rect x="90" y="96" width="20" height="34" rx="9" fill="#0f8a72"/>
+              <circle cx="106" cy="114" r="2.6" fill="#f5b301"/>
+              <rect x="72" y="82" width="14" height="14" rx="3" fill="#4a9eda"/>
+              <rect x="114" y="82" width="14" height="14" rx="3" fill="#ef7aa5"/>
+              <path d="M100 34v-12" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M100 22l18 5-18 6z" fill="#f5b301"/>
+              <g transform="rotate(24 160 104)">
+                <circle cx="148" cy="122" r="9" fill="none" stroke="#7c5cbf" stroke-width="5"/>
+                <circle cx="170" cy="122" r="9" fill="none" stroke="#7c5cbf" stroke-width="5"/>
+                <path d="M152 114L172 76M166 114L146 76" stroke="#9aa7b4" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <path d="M34 44l3.2 8.4 8.4 3.2-8.4 3.2L34 67l-3.2-8.2-8.4-3.2 8.4-3.2z" fill="#f5b301"/>
+              <circle cx="44" cy="118" r="11" fill="#ef7aa5"/>
+              <path d="M36 112q8 6 16 0M36 122q8-6 16 0" fill="none" stroke="#fff3f8" stroke-width="2.6"/>
+            </svg>
+          </div>
+          <div class="course-body">
+            <span class="course-tag tag-craft">各式手作</span>
+            <h3>各式手作</h3>
+            <p>剪貼、拼組、裝飾，隨著主題換材料換玩法，每一次來都有新的作品帶回家。</p>
+            <ul class="course-meta">
+              <li><span class="m-label">上課時間</span><span class="m-value">週六日 10:00–12:00／14:00–17:00</span></li>
+              <li><span class="m-label">報名方式</span><span class="m-value">預約制</span></li>
+              <li><span class="m-label">課程費用</span><span class="m-value">洽詢</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-pick-course="craft">選各式手作報名</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKS ================= -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">作品集示意</span>
+        <h2>小手做出來的大作品</h2>
+        <p>正式網站可以把學生作品依課程分類放進來，家長一眼就知道孩子會做出什麼。以下為插圖示意。</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="作品分類篩選">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部作品</button>
+        <button type="button" class="filter-btn" data-filter="clay" aria-pressed="false">黏土</button>
+        <button type="button" class="filter-btn" data-filter="paint" aria-pressed="false">畫畫</button>
+        <button type="button" class="filter-btn" data-filter="craft" aria-pressed="false">各式手作</button>
+      </div>
+      <div class="works-grid" id="worksGrid">
+        <article class="work-card" data-cat="clay">
+          <div class="work-art" style="background:var(--pink-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="黏土小兔作品示意">
+              <ellipse cx="80" cy="108" rx="44" ry="7" fill="#00000014"/>
+              <ellipse cx="64" cy="34" rx="9" ry="24" fill="#fff3f8" transform="rotate(-12 64 34)"/>
+              <ellipse cx="64" cy="38" rx="4" ry="16" fill="#ef7aa5" transform="rotate(-12 64 38)"/>
+              <ellipse cx="94" cy="34" rx="9" ry="24" fill="#fff3f8" transform="rotate(12 94 34)"/>
+              <ellipse cx="94" cy="38" rx="4" ry="16" fill="#ef7aa5" transform="rotate(12 94 38)"/>
+              <circle cx="79" cy="74" r="31" fill="#fff3f8" stroke="#f3c6da" stroke-width="3"/>
+              <circle cx="69" cy="70" r="3.6" fill="#33241a"/><circle cx="89" cy="70" r="3.6" fill="#33241a"/>
+              <ellipse cx="79" cy="79" rx="4.6" ry="3.4" fill="#ef7aa5"/>
+              <path d="M74 87q5 4 10 0" fill="none" stroke="#33241a" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="59" cy="81" r="5.4" fill="#f9b8d0"/><circle cx="99" cy="81" r="5.4" fill="#f9b8d0"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>黏土小兔</h3><span class="tag-clay">黏土</span></div>
+        </article>
+
+        <article class="work-card" data-cat="paint">
+          <div class="work-art" style="background:var(--sky-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="彩虹畫作作品示意">
+              <rect x="22" y="14" width="116" height="92" rx="8" fill="#fffdf8" stroke="#cfe4f5" stroke-width="3"/>
+              <path d="M44 92a36 36 0 0 1 72 0" fill="none" stroke="#e4572e" stroke-width="9"/>
+              <path d="M54 92a26 26 0 0 1 52 0" fill="none" stroke="#f5b301" stroke-width="9"/>
+              <path d="M64 92a16 16 0 0 1 32 0" fill="none" stroke="#0f8a72" stroke-width="9"/>
+              <circle cx="44" cy="92" r="10" fill="#fff" stroke="#ddeefb" stroke-width="3"/>
+              <circle cx="116" cy="92" r="10" fill="#fff" stroke="#ddeefb" stroke-width="3"/>
+              <circle cx="118" cy="34" r="10" fill="#f5b301"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>彩虹的一天</h3><span class="tag-paint">畫畫</span></div>
+        </article>
+
+        <article class="work-card" data-cat="craft">
+          <div class="work-art" style="background:var(--grape-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="紙房子作品示意">
+              <ellipse cx="80" cy="106" rx="46" ry="7" fill="#00000014"/>
+              <path d="M38 58L80 24l42 34" fill="none" stroke="#e4572e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="50" y="56" width="60" height="48" rx="5" fill="#fff3d6" stroke="#ecd9ba" stroke-width="3"/>
+              <rect x="71" y="76" width="18" height="28" rx="8" fill="#0f8a72"/>
+              <rect x="57" y="64" width="12" height="12" rx="3" fill="#4a9eda"/>
+              <rect x="91" y="64" width="12" height="12" rx="3" fill="#ef7aa5"/>
+              <path d="M80 24V12" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M80 12l16 4.4L80 21z" fill="#f5b301"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>我的小房子</h3><span class="tag-craft">手作</span></div>
+        </article>
+
+        <article class="work-card" data-cat="clay">
+          <div class="work-art" style="background:var(--sun-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="黏土蛋糕作品示意">
+              <ellipse cx="80" cy="106" rx="48" ry="7" fill="#00000014"/>
+              <rect x="38" y="66" width="84" height="36" rx="8" fill="#ef7aa5"/>
+              <path d="M38 74c8 10 16-4 24 4s14-6 22 0 14-6 22 0 12-4 16-2v-10H38z" fill="#fff3f8"/>
+              <rect x="50" y="42" width="60" height="28" rx="8" fill="#f5b301"/>
+              <path d="M50 49c7 8 13-3 20 3s12-5 18 0 12-4 22-1v-9H50z" fill="#fff8ec"/>
+              <rect x="76" y="22" width="8" height="20" rx="3" fill="#4a9eda"/>
+              <path d="M80 8c6 7 6 11 0 15-6-4-6-8 0-15z" fill="#e4572e"/>
+              <circle cx="58" cy="88" r="4" fill="#fff"/><circle cx="80" cy="92" r="4" fill="#fff"/><circle cx="102" cy="88" r="4" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>黏土小蛋糕</h3><span class="tag-clay">黏土</span></div>
+        </article>
+
+        <article class="work-card" data-cat="paint">
+          <div class="work-art" style="background:var(--teal-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="花園畫作作品示意">
+              <rect x="22" y="14" width="116" height="92" rx="8" fill="#fffdf8" stroke="#cfe9df" stroke-width="3"/>
+              <path d="M22 88q30-14 58 0t58 0v18H22z" fill="#7fd1ae"/>
+              <g stroke="#0f8a72" stroke-width="3.4" stroke-linecap="round">
+                <path d="M52 92V64M80 94V56M108 92V66"/>
+              </g>
+              <g>
+                <circle cx="52" cy="54" r="7" fill="#ef7aa5"/><circle cx="42" cy="62" r="7" fill="#ef7aa5"/>
+                <circle cx="62" cy="62" r="7" fill="#ef7aa5"/><circle cx="52" cy="60" r="5.4" fill="#f5b301"/>
+                <circle cx="80" cy="44" r="7" fill="#e4572e"/><circle cx="70" cy="52" r="7" fill="#e4572e"/>
+                <circle cx="90" cy="52" r="7" fill="#e4572e"/><circle cx="80" cy="50" r="5.4" fill="#f5b301"/>
+                <circle cx="108" cy="56" r="7" fill="#7c5cbf"/><circle cx="98" cy="64" r="7" fill="#7c5cbf"/>
+                <circle cx="118" cy="64" r="7" fill="#7c5cbf"/><circle cx="108" cy="62" r="5.4" fill="#f5b301"/>
+              </g>
+              <circle cx="122" cy="30" r="9" fill="#f5b301"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>小花園</h3><span class="tag-paint">畫畫</span></div>
+        </article>
+
+        <article class="work-card" data-cat="craft">
+          <div class="work-art" style="background:var(--pink-soft)">
+            <svg viewBox="0 0 160 120" role="img" aria-label="手作風鈴作品示意">
+              <path d="M80 8v16" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M48 52a32 30 0 0 1 64 0z" fill="#4a9eda"/>
+              <path d="M48 52h64" stroke="#3577ad" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="66" cy="38" r="4" fill="#fff"/><circle cx="88" cy="32" r="4" fill="#fff"/><circle cx="98" cy="44" r="3.4" fill="#fff"/>
+              <g stroke="#b8a88f" stroke-width="2.6">
+                <path d="M58 54v30M80 54v38M102 54v30"/>
+              </g>
+              <path d="M58 84l4 10 10 1-8 6 2 10-8-6-8 6 2-10-8-6 10-1z" fill="#f5b301"/>
+              <path d="M80 92l4 10 10 1-8 6 2 10-8-6-8 6 2-10-8-6 10-1z" fill="#e4572e" transform="translate(0 -6) scale(.92) translate(7 8)"/>
+              <circle cx="102" cy="92" r="9" fill="#0f8a72"/>
+            </svg>
+          </div>
+          <div class="work-info"><h3>星星風鈴</h3><span class="tag-craft">手作</span></div>
+        </article>
+      </div>
+      <p class="works-note">※ 以上為插圖示意，非教室實際作品照片；正式網站可換上學生作品實拍。</p>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING ================= -->
+  <section id="booking">
+    <div class="wrap">
+      <div class="booking-shell">
+        <div class="booking-head">
+          <span class="sec-kicker">線上報名</span>
+          <h2>選課程、選時段，線上完成報名</h2>
+          <p>週六、週日兩個時段：上午 10:00–12:00、下午 14:00–17:00，預約制。</p>
+          <p class="demo-note">🧪 這是示範流程：填寫的資料不會送出、也不會被儲存，請安心試填。</p>
+        </div>
+
+        <ol class="steps" id="stepIndicator" aria-label="報名進度">
+          <li data-step-ind="1"><span class="step-dot">1</span><span class="step-name">選課程</span></li>
+          <li data-step-ind="2"><span class="step-dot">2</span><span class="step-name">選時段</span></li>
+          <li data-step-ind="3"><span class="step-dot">3</span><span class="step-name">聯絡資料</span></li>
+          <li data-step-ind="4"><span class="step-dot">4</span><span class="step-name">完成</span></li>
+        </ol>
+
+        <div class="booking-body">
+          <!-- STEP 1 -->
+          <div class="step-panel" id="panel-1">
+            <h3>第一步：想上哪一堂課？</h3>
+            <p class="panel-note">點選一堂課程，再按「下一步」選週末時段。課程費用請洽詢教室。</p>
+            <fieldset>
+              <legend class="panel-note" style="position:absolute;left:-9999px">選擇課程</legend>
+              <div class="option-grid" id="courseOptions">
+                <label class="option-card">
+                  <input type="radio" name="course" value="clay" />
+                  <span class="option-face">
+                    <svg class="o-icon" viewBox="0 0 80 64" aria-hidden="true">
+                      <ellipse cx="32" cy="16" rx="6" ry="14" fill="#fde3ee" transform="rotate(-12 32 16)"/>
+                      <ellipse cx="50" cy="16" rx="6" ry="14" fill="#fde3ee" transform="rotate(12 50 16)"/>
+                      <circle cx="41" cy="40" r="20" fill="#fff3f8" stroke="#f3c6da" stroke-width="3"/>
+                      <circle cx="34" cy="37" r="2.6" fill="#33241a"/><circle cx="48" cy="37" r="2.6" fill="#33241a"/>
+                      <ellipse cx="41" cy="44" rx="3.4" ry="2.6" fill="#ef7aa5"/>
+                      <circle cx="14" cy="54" r="8" fill="#0f8a72"/><circle cx="68" cy="54" r="7" fill="#f5b301"/>
+                    </svg>
+                    <span class="o-title">黏土手作</span>
+                    <span class="o-desc">捏塑小動物與小物件</span>
+                    <span class="o-price">費用：洽詢</span>
+                  </span>
+                  <span class="check-badge" aria-hidden="true">✓</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="course" value="paint" />
+                  <span class="option-face">
+                    <svg class="o-icon" viewBox="0 0 80 64" aria-hidden="true">
+                      <path d="M14 18a26 22 0 1 0 17 38c5 0 5-8 10-9 14-4 16-18 5-26-10-7-24-10-32-3z" fill="#e8b06e" stroke="#c98a45" stroke-width="3"/>
+                      <circle cx="26" cy="27" r="5.6" fill="#e4572e"/>
+                      <circle cx="41" cy="21" r="5.6" fill="#f5b301"/>
+                      <circle cx="50" cy="33" r="5.6" fill="#0f8a72"/>
+                      <circle cx="33" cy="41" r="5.6" fill="#4a9eda"/>
+                      <path d="M58 8l14 22-6 4L52 14z" fill="#7c5cbf"/>
+                      <path d="M52 14l14 20-8-2z" fill="#33241a"/>
+                    </svg>
+                    <span class="o-title">畫畫創作</span>
+                    <span class="o-desc">色彩、線條與想像力</span>
+                    <span class="o-price">費用：洽詢</span>
+                  </span>
+                  <span class="check-badge" aria-hidden="true">✓</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="course" value="craft" />
+                  <span class="option-face">
+                    <svg class="o-icon" viewBox="0 0 80 64" aria-hidden="true">
+                      <path d="M14 32L40 12l26 20" fill="none" stroke="#e4572e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="22" y="30" width="36" height="28" rx="4" fill="#fff3d6" stroke="#ecd9ba" stroke-width="3"/>
+                      <rect x="35" y="41" width="11" height="17" rx="5" fill="#0f8a72"/>
+                      <rect x="26" y="35" width="8" height="8" rx="2" fill="#4a9eda"/>
+                      <rect x="47" y="35" width="8" height="8" rx="2" fill="#ef7aa5"/>
+                      <path d="M66 8l2.4 6.4L75 17l-6.6 2.4L66 26l-2.4-6.6L57 17l6.6-2.6z" fill="#f5b301"/>
+                    </svg>
+                    <span class="o-title">各式手作</span>
+                    <span class="o-desc">剪貼、拼組、主題手作</span>
+                    <span class="o-price">費用：洽詢</span>
+                  </span>
+                  <span class="check-badge" aria-hidden="true">✓</span>
+                </label>
+              </div>
+            </fieldset>
+            <p class="form-error" id="error-1" role="alert">請先選一堂課程，再繼續下一步喔。</p>
+            <div class="booking-nav">
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-primary" id="toStep2">下一步：選時段 →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-panel" id="panel-2" hidden>
+            <h3>第二步：選週六、週日時段</h3>
+            <p class="panel-note">以下是接下來四個週末的示範時段，實際名額以教室確認為準。</p>
+            <fieldset>
+              <legend class="panel-note" style="position:absolute;left:-9999px">選擇日期與時段</legend>
+              <div id="slotContainer"></div>
+            </fieldset>
+            <p class="form-error" id="error-2" role="alert">請先選一個日期與時段，再繼續下一步喔。</p>
+            <div class="booking-nav">
+              <button type="button" class="btn btn-ghost" data-back="1">← 上一步</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-primary" id="toStep3">下一步：填聯絡資料 →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step-panel" id="panel-3" hidden>
+            <h3>第三步：填聯絡資料</h3>
+            <p class="panel-note">正式網站送出後，教室會依您留的電話確認名額。這裡是示範，不會真的送出。</p>
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="field" id="field-name">
+                  <label for="parentName">家長姓名 <span class="req">*</span></label>
+                  <input id="parentName" name="parentName" type="text" autocomplete="name" placeholder="例如：王小明" />
+                  <span class="err">請填寫家長姓名。</span>
+                </div>
+                <div class="field" id="field-phone">
+                  <label for="phone">手機號碼 <span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例如：0912345678" />
+                  <span class="err">請填寫正確的手機號碼（09 開頭，共 10 碼）。</span>
+                </div>
+                <div class="field">
+                  <label for="kidsCount">參加小朋友人數</label>
+                  <select id="kidsCount" name="kidsCount">
+                    <option value="1 位">1 位</option>
+                    <option value="2 位">2 位</option>
+                    <option value="3 位">3 位</option>
+                    <option value="4 位以上">4 位以上</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="note">備註（選填）</label>
+                  <input id="note" name="note" type="text" placeholder="想先告訴教室的事" />
+                </div>
+              </div>
+            </form>
+            <div class="summary-box" aria-live="polite">
+              <h4>報名內容確認</h4>
+              <dl>
+                <div class="row"><dt>課程</dt><dd id="sumCourse3">—</dd></div>
+                <div class="row"><dt>日期時段</dt><dd id="sumSlot3">—</dd></div>
+                <div class="row"><dt>課程費用</dt><dd>洽詢教室</dd></div>
+              </dl>
+            </div>
+            <div class="booking-nav">
+              <button type="button" class="btn btn-ghost" data-back="2">← 上一步</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-primary" id="submitBooking">送出報名（示範）</button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="step-panel" id="panel-4" hidden>
+            <div class="done-wrap">
+              <svg class="done-art" viewBox="0 0 200 150" role="img" aria-label="報名完成插圖">
+                <circle cx="100" cy="72" r="46" fill="#d9f0e8"/>
+                <circle cx="100" cy="72" r="46" fill="none" stroke="#0f8a72" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+                <path d="M76 74l17 17 32-36" fill="none" stroke="#0f8a72" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <g>
+                  <path d="M34 34l3.4 9 9 3.4-9 3.4-3.4 9-3.4-9-9-3.4 9-3.4z" fill="#f5b301"/>
+                  <path d="M166 26l2.8 7.4 7.4 2.8-7.4 2.8-2.8 7.4-2.8-7.4-7.4-2.8 7.4-2.8z" fill="#ef7aa5"/>
+                  <path d="M170 104l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" fill="#4a9eda"/>
+                  <circle cx="30" cy="108" r="6" fill="#e4572e"/>
+                  <circle cx="52" cy="126" r="4.6" fill="#7c5cbf"/>
+                  <circle cx="150" cy="130" r="4.6" fill="#f5b301"/>
+                </g>
+              </svg>
+              <h3>示範報名完成 🎉</h3>
+              <p class="panel-note">
+                這是示範完成畫面，剛剛填的資料<strong>沒有送出、也沒有被儲存</strong>。
+                正式網站會在這一步把報名資料送到教室後台，再由教室電話確認名額。
+              </p>
+              <div class="summary-box">
+                <h4>您剛剛選的內容</h4>
+                <dl>
+                  <div class="row"><dt>課程</dt><dd id="sumCourse4">—</dd></div>
+                  <div class="row"><dt>日期時段</dt><dd id="sumSlot4">—</dd></div>
+                  <div class="row"><dt>家長姓名</dt><dd id="sumName4">—</dd></div>
+                  <div class="row"><dt>參加人數</dt><dd id="sumKids4">—</dd></div>
+                </dl>
+              </div>
+              <div class="done-actions">
+                <button type="button" class="btn btn-primary" id="restartBooking">再試填一次</button>
+                <a class="btn btn-ghost" href="tel:+886925909850">真的想詢問課程：0925-909850</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INFO + FAQ ================= -->
+  <section id="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">教室資訊</span>
+        <h2>來上課之前，先看這裡</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>艾米粒手作教室</h3>
+          <ul class="info-list">
+            <li><span class="i-label">地址</span><span class="i-value">新竹縣竹北市新寰街 33 號</span></li>
+            <li><span class="i-label">電話</span><span class="i-value"><a href="tel:+886925909850">0925-909850</a></span></li>
+            <li><span class="i-label">上課時間</span><span class="i-value">週六、週日<br />10:00–12:00／14:00–17:00</span></li>
+            <li><span class="i-label">課程</span><span class="i-value">黏土、畫畫、各式手作（親子手作）</span></li>
+            <li><span class="i-label">報名方式</span><span class="i-value">預約制，請先預約再前往</span></li>
+            <li><span class="i-label">課程費用</span><span class="i-value">依課程內容而定，請洽詢教室</span></li>
+          </ul>
+          <a class="btn btn-primary" href="#booking">前往線上報名（示範）</a>
+        </div>
+
+        <div id="faq" style="scroll-margin-top:118px">
+          <details class="faq" open>
+            <summary>需要先預約嗎？可以直接去嗎？</summary>
+            <div class="faq-body"><p>教室採預約制，建議先完成預約再前往。正式網站上線後，可直接在本頁選課程與時段報名，等教室確認名額。</p></div>
+          </details>
+          <details class="faq">
+            <summary>什麼時候有課？</summary>
+            <div class="faq-body"><p>週六、週日開課，時段為上午 10:00–12:00 與下午 14:00–17:00。實際開課日期與名額請以教室公告為準。</p></div>
+          </details>
+          <details class="faq">
+            <summary>課程費用是多少？</summary>
+            <div class="faq-body"><p>費用依課程內容而定，本示範頁未列價格。歡迎來電 <a href="tel:+886925909850">0925-909850</a> 洽詢。</p></div>
+          </details>
+          <details class="faq">
+            <summary>教室在哪裡？</summary>
+            <div class="faq-body"><p>新竹縣竹北市新寰街 33 號。第一次前往若找不到路，可先打電話詢問教室。</p></div>
+          </details>
+          <details class="faq">
+            <summary>這個網站是官方網站嗎？</summary>
+            <div class="faq-body"><p>不是。這是網站概念示範頁，頁面上的報名表單不會送出或儲存任何資料；實際課程、費用與名額請以教室官方公告為準。</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">艾米粒手作教室</div>
+    <span class="footer-demo">示範網站 · 非官方網站</span>
+    <p>本頁為網站概念示範，插圖皆為示意，非教室實際照片；報名表單不會送出或儲存資料。</p>
+    <p>新竹縣竹北市新寰街 33 號 · 週六日 10:00–12:00／14:00–17:00 · 預約制 · <a href="tel:+886925909850">0925-909850</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var COURSE_NAMES = { clay:"黏土手作", paint:"畫畫創作", craft:"各式手作" };
+  var state = { course:"", slot:"", step:1 };
+
+  /* ---------- works filter ---------- */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var workCards = document.querySelectorAll(".work-card");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      workCards.forEach(function(card){
+        card.hidden = !(f === "all" || card.getAttribute("data-cat") === f);
+      });
+    });
+  });
+
+  /* ---------- weekend slots (next 4 weekends) ---------- */
+  var WEEKDAYS = ["週日","週一","週二","週三","週四","週五","週六"];
+  function upcomingWeekends(count){
+    var days = [];
+    var d = new Date();
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + 1); /* start from tomorrow */
+    while (days.length < count * 2){
+      var day = d.getDay();
+      if (day === 6 || day === 0) days.push(new Date(d.getTime()));
+      d.setDate(d.getDate() + 1);
+    }
+    return days;
+  }
+  function fmtDate(d){
+    return (d.getMonth()+1) + "月" + d.getDate() + "日";
+  }
+  var slotContainer = document.getElementById("slotContainer");
+  var weekends = upcomingWeekends(4);
+  var html = "";
+  for (var w = 0; w < 4; w++){
+    var sat = weekends[w*2], sun = weekends[w*2+1];
+    html += '<div class="date-group"><h4>第 ' + (w+1) + ' 個週末 · ' + fmtDate(sat) + '（六）– ' + fmtDate(sun) + '（日）</h4>';
+    html += '<div class="slot-grid">';
+    [sat, sun].forEach(function(date){
+      ["10:00–12:00","14:00–17:00"].forEach(function(time){
+        var label = fmtDate(date) + " " + WEEKDAYS[date.getDay()] + " " + time;
+        var period = time.indexOf("10:") === 0 ? "上午" : "下午";
+        html += '<label class="slot-card">' +
+          '<input type="radio" name="slot" value="' + label + '" />' +
+          '<span class="slot-face">' +
+            '<span class="s-date">' + fmtDate(date) + '</span>' +
+            '<span class="s-day">' + WEEKDAYS[date.getDay()] + ' · ' + period + '</span>' +
+            '<span class="s-time">' + time + '</span>' +
+          '</span></label>';
+      });
+    });
+    html += "</div></div>";
+  }
+  slotContainer.innerHTML = html;
+
+  /* ---------- step navigation ---------- */
+  var panels = {1:document.getElementById("panel-1"),2:document.getElementById("panel-2"),
+                3:document.getElementById("panel-3"),4:document.getElementById("panel-4")};
+  var indicators = document.querySelectorAll("#stepIndicator li");
+
+  function goStep(n, shouldScroll){
+    state.step = n;
+    [1,2,3,4].forEach(function(i){ panels[i].hidden = (i !== n); });
+    indicators.forEach(function(li){
+      var s = parseInt(li.getAttribute("data-step-ind"), 10);
+      li.classList.toggle("is-current", s === n);
+      li.classList.toggle("is-done", s < n);
+      var dot = li.querySelector(".step-dot");
+      dot.textContent = s < n ? "✓" : String(s);
+    });
+    updateSummary();
+    if (shouldScroll) scrollToBooking();
+  }
+  function scrollToBooking(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("booking").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  }
+  function selectedCourse(){
+    var el = document.querySelector('input[name="course"]:checked');
+    return el ? el.value : "";
+  }
+  function selectedSlot(){
+    var el = document.querySelector('input[name="slot"]:checked');
+    return el ? el.value : "";
+  }
+  function updateSummary(){
+    var course = COURSE_NAMES[state.course] || "—";
+    var slot = state.slot || "—";
+    document.getElementById("sumCourse3").textContent = course;
+    document.getElementById("sumSlot3").textContent = slot;
+    document.getElementById("sumCourse4").textContent = course;
+    document.getElementById("sumSlot4").textContent = slot;
+  }
+
+  document.getElementById("toStep2").addEventListener("click", function(){
+    state.course = selectedCourse();
+    var err = document.getElementById("error-1");
+    if (!state.course){ err.classList.add("show"); return; }
+    err.classList.remove("show");
+    goStep(2, true);
+  });
+  document.getElementById("toStep3").addEventListener("click", function(){
+    state.slot = selectedSlot();
+    var err = document.getElementById("error-2");
+    if (!state.slot){ err.classList.add("show"); return; }
+    err.classList.remove("show");
+    goStep(3, true);
+  });
+  document.querySelectorAll("[data-back]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      goStep(parseInt(btn.getAttribute("data-back"), 10), true);
+    });
+  });
+
+  /* course cards jump into booking with course preselected */
+  document.querySelectorAll("[data-pick-course]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var value = btn.getAttribute("data-pick-course");
+      var radio = document.querySelector('input[name="course"][value="' + value + '"]');
+      if (radio) radio.checked = true;
+      state.course = value;
+      document.getElementById("error-1").classList.remove("show");
+      goStep(2, true);
+    });
+  });
+
+  /* clear step errors as soon as a choice is made */
+  document.getElementById("courseOptions").addEventListener("change", function(){
+    document.getElementById("error-1").classList.remove("show");
+  });
+  slotContainer.addEventListener("change", function(){
+    document.getElementById("error-2").classList.remove("show");
+  });
+
+  /* ---------- submit (demo only, nothing is sent or stored) ---------- */
+  document.getElementById("submitBooking").addEventListener("click", function(){
+    var nameInput = document.getElementById("parentName");
+    var phoneInput = document.getElementById("phone");
+    var name = nameInput.value.trim();
+    var phone = phoneInput.value.replace(/[\s-]/g, "");
+    var nameOk = name.length > 0;
+    var phoneOk = /^09\d{8}$/.test(phone);
+    document.getElementById("field-name").classList.toggle("has-error", !nameOk);
+    document.getElementById("field-phone").classList.toggle("has-error", !phoneOk);
+    if (!nameOk){ nameInput.focus(); return; }
+    if (!phoneOk){ phoneInput.focus(); return; }
+    document.getElementById("sumName4").textContent = name;
+    document.getElementById("sumKids4").textContent = document.getElementById("kidsCount").value;
+    goStep(4, true);
+  });
+  ["parentName","phone"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      this.closest(".field").classList.remove("has-error");
+    });
+  });
+
+  document.getElementById("restartBooking").addEventListener("click", function(){
+    document.querySelectorAll('input[name="course"], input[name="slot"]').forEach(function(r){ r.checked = false; });
+    document.getElementById("bookingForm").reset();
+    state.course = ""; state.slot = "";
+    goStep(1, true);
+  });
+
+  goStep(1);
+})();
+</script>
+</body>
+</html>

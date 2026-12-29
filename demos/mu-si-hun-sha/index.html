@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>musée musee 沐思婚紗｜示範網站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfaf6; --surface:#ffffff; --surface2:#f7efe6; --ink:#3d2f2b; --muted:#85736c;
+  --rose:#b07d6b; --rose-deep:#96634f; --gold:#c2a15c; --blush:#f3e2d8; --sage:#9aa88f;
+  --line:#eadfd4; --chip:#f7efe6; --shadow:0 18px 45px rgba(120,85,65,.13);
+  --hero-grad:linear-gradient(160deg,#fdf6ee 0%,#f7e8dc 55%,#efe0d2 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1d1714; --surface:#2a211c; --surface2:#332820; --ink:#f2e7dc; --muted:#c4ab9c;
+    --rose:#d3a189; --rose-deep:#e0b49c; --gold:#d3b578; --blush:#3d2d24; --sage:#aebba2;
+    --line:#45352b; --chip:#332820; --shadow:0 18px 45px rgba(0,0,0,.35);
+    --hero-grad:linear-gradient(160deg,#2a2019 0%,#38281e 55%,#2e211a 100%);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* demo banner */
+.demo-bar{position:sticky;top:0;z-index:50;background:var(--rose-deep);color:#fff;text-align:center;
+  font-size:.86rem;font-weight:700;letter-spacing:.14em;padding:9px 16px}
+@media (prefers-color-scheme:dark){.demo-bar{color:#2a1c14}}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{text-decoration:none;line-height:1.25}
+.brand .en{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;letter-spacing:.06em}
+.brand .zh{display:block;font-size:.82rem;letter-spacing:.55em;color:var(--muted)}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-size:.95rem;padding:10px 12px;border-radius:999px;color:var(--muted)}
+.nav-links a:hover{background:var(--chip);color:var(--ink)}
+.nav-cta{background:var(--rose);color:#fff!important;font-weight:700}
+@media (prefers-color-scheme:dark){.nav-cta{color:#2a1c14!important}}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
+
+/* hero */
+.hero{background:var(--hero-grad);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr .95fr;box-shadow:var(--shadow)}
+.hero-copy{padding:56px 48px}
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--rose);letter-spacing:.08em;margin:0}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.35;margin:14px 0 18px;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--rose-deep)}
+.hero p.lead{color:var(--muted);margin:0 0 28px;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;
+  padding:12px 26px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--rose);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{color:#2a1c14}}
+.btn-primary:hover{background:var(--rose-deep)}
+.btn-ghost{background:transparent;border-color:var(--rose);color:var(--rose-deep)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero-meta span,.hero-meta a{background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:.88rem;text-decoration:none;color:var(--muted)}
+.hero-art{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:420px;padding-top:36px}
+.hero-art .arch{position:absolute;bottom:0;width:min(78%,340px);height:88%;border:1.5px solid var(--gold);
+  border-bottom:none;border-radius:999px 999px 0 0;opacity:.65}
+.hero-art .arch2{width:min(88%,390px);height:94%;opacity:.3}
+.hero-art svg{position:relative;height:min(460px,92%);width:auto;max-width:86%}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:38px 26px 8px;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero-actions,.hero-meta{justify-content:center}
+  .hero-art{min-height:340px}
+}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 36px}
+.sec-head .en{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);font-size:1.1rem;margin:0}
+.sec-head h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 10px;font-weight:600}
+.sec-head p{color:var(--muted);margin:0}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:16px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:56px;background:var(--gold);opacity:.6}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center}
+.svc .ic{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--blush);
+  display:flex;align-items:center;justify-content:center;color:var(--rose-deep)}
+.svc h3{margin:0 0 8px;font-size:1.12rem}
+.svc p{margin:0;color:var(--muted);font-size:.93rem}
+@media(max-width:860px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.services{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:20px 14px}}
+
+/* portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:10px 22px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+@media (prefers-color-scheme:dark){.filters button[aria-pressed="true"]{color:#2a1c14}}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column}
+.card .art{aspect-ratio:3/3.6;display:flex;align-items:flex-end;justify-content:center;padding-top:18px}
+.card .art svg{height:92%;width:auto;max-width:80%}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .tag{font-size:.78rem;letter-spacing:.22em;color:var(--rose);font-weight:700}
+.card h3{margin:0;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.card button{margin-top:12px;border:1px solid var(--rose);background:transparent;color:var(--rose-deep);
+  border-radius:999px;font-weight:700;padding:9px 16px}
+.card button:hover{background:var(--blush)}
+.card[hidden]{display:none}
+@media(max-width:960px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.card .body{padding:12px 14px 14px}}
+.note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:18px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 26px;
+  display:flex;flex-direction:column}
+.plan.featured{border-color:var(--gold);box-shadow:var(--shadow)}
+.plan .en{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);margin:0}
+.plan h3{margin:4px 0 6px;font-size:1.3rem}
+.plan .price{font-family:"Noto Serif TC",serif;font-size:1.5rem;color:var(--rose-deep);margin:8px 0 4px}
+.plan .price small{font-size:.85rem;color:var(--muted)}
+.plan ul{margin:14px 0 22px;padding:0;list-style:none;color:var(--muted);font-size:.94rem;flex:1}
+.plan li{padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:9px}
+.plan li::before{content:"✿";color:var(--gold);font-size:.8rem;line-height:1.9}
+.plan .btn{width:100%}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+
+/* booking */
+.booking{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:36px;max-width:820px;margin:0 auto}
+.steps{display:flex;list-style:none;margin:0 0 30px;padding:0;gap:0}
+.steps li{flex:1;text-align:center;position:relative;font-size:.85rem;color:var(--muted);padding-top:34px}
+.steps li::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;z-index:1}
+.steps li::after{content:"";position:absolute;top:13px;left:calc(-50% + 16px);right:calc(50% + 16px);height:1.5px;background:var(--line)}
+.steps li:first-child::after{display:none}
+.steps li.on{color:var(--rose-deep);font-weight:700}
+.steps li.on::before{background:var(--rose);border-color:var(--rose);color:#fff}
+.steps li.done{color:var(--rose-deep)}
+.steps li.done::before{background:var(--blush);border-color:var(--rose);color:var(--rose-deep)}
+@media(max-width:520px){.steps li{font-size:.76rem}.booking{padding:26px 18px}}
+.pane{display:none}
+.pane.on{display:block}
+.pane h3{margin:0 0 6px;font-size:1.25rem}
+.pane .sub{color:var(--muted);margin:0 0 20px;font-size:.93rem}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px;text-align:left;
+  display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.opt b{font-family:"Noto Serif TC",serif;font-size:1.05rem}
+.opt span{color:var(--muted);font-size:.88rem}
+.opt[aria-pressed="true"]{border-color:var(--rose);background:var(--blush)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:22px}
+.date-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 2px;
+  display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink);min-height:64px;justify-content:center}
+.date-btn small{color:var(--muted);font-size:.75rem}
+.date-btn b{font-size:1.05rem;line-height:1.3}
+.date-btn[aria-pressed="true"]{border-color:var(--rose);background:var(--blush)}
+@media(max-width:560px){.dates{grid-template-columns:repeat(4,1fr)}}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 24px;font-weight:700;color:var(--ink)}
+.slot[aria-pressed="true"]{border-color:var(--rose);background:var(--rose);color:#fff}
+@media (prefers-color-scheme:dark){.slot[aria-pressed="true"]{color:#2a1c14}}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.93rem;margin-bottom:6px}
+.field label i{color:var(--rose);font-style:normal}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);
+  color:var(--ink);padding:13px 16px;font-size:1rem}
+.field input:focus,.field textarea:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:transparent}
+.err{display:none;color:#b3402e;font-size:.88rem;margin-top:10px;font-weight:700}
+@media (prefers-color-scheme:dark){.err{color:#f0a08e}}
+.err.show{display:block}
+.book-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.book-nav .spacer{flex:1}
+.summary{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:20px}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.summary dt{color:var(--muted);font-size:.9rem}
+.summary dd{margin:0;font-weight:700}
+.done-ic{width:72px;height:72px;border-radius:50%;background:var(--blush);color:var(--rose-deep);
+  display:flex;align-items:center;justify-content:center;margin:6px auto 18px}
+.pane.done{text-align:center}
+.pane.done .summary{text-align:left}
+.demo-note{background:var(--chip);border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;
+  font-size:.9rem;color:var(--muted);margin-bottom:22px;text-align:left}
+
+/* contact / footer */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:0 auto}
+.contact .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.contact .box .k{font-size:.8rem;letter-spacing:.3em;color:var(--rose);font-weight:700;margin:0 0 8px}
+.contact .box .v{font-family:"Noto Serif TC",serif;font-size:1.18rem;margin:0}
+.contact .box a.v{text-decoration:none;color:var(--rose-deep);display:inline-block;padding:6px 10px}
+@media(max-width:600px){.contact{grid-template-columns:1fr}}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:34px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  text-align:center;color:var(--muted);font-size:.9rem}
+footer .en{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--ink)}
+footer p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">示範網站 · 非官方網站</div>
+
+<div class="wrap">
+  <nav aria-label="主選單">
+    <a class="brand" href="#top">
+      <span class="en">musée musee</span>
+      <span class="zh">沐思婚紗</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">服務項目</a>
+      <a href="#gallery">禮服作品集</a>
+      <a href="#plans">方案介紹</a>
+      <a href="#contact">聯絡資訊</a>
+      <a class="nav-cta" href="#booking">預約試穿</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">— where your story begins</p>
+      <h1>把最重要的那一天，<br>交給<em>一件對的禮服</em></h1>
+      <p class="lead">婚紗攝影、高訂禮服、孕寫真與登記寫真。先在線上瀏覽風格、預約試穿時段，再到店慢慢挑選屬於妳的那一件。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#booking">線上預約試穿</a>
+        <a class="btn btn-ghost" href="#gallery">瀏覽作品集</a>
+      </div>
+      <div class="hero-meta">
+        <span>新竹市民生路276號8樓</span>
+        <a href="tel:+88635336399">03-5336399</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="arch arch2"></div>
+      <div class="arch"></div>
+      <svg viewBox="0 0 300 460" role="img" aria-label="婚紗禮服插圖">
+        <!-- bouquet flowers behind -->
+        <g opacity=".55">
+          <circle cx="52" cy="150" r="17" fill="#e8c4b2"/><circle cx="76" cy="118" r="12" fill="#dba98f"/>
+          <circle cx="248" cy="150" r="17" fill="#e8c4b2"/><circle cx="224" cy="118" r="12" fill="#dba98f"/>
+          <path d="M52 167 q-6 46 14 78 M248 167 q6 46 -14 78" stroke="#9aa88f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="46" cy="205" rx="13" ry="6" fill="#9aa88f" transform="rotate(-38 46 205)"/>
+          <ellipse cx="254" cy="205" rx="13" ry="6" fill="#9aa88f" transform="rotate(38 254 205)"/>
+        </g>
+        <!-- gown -->
+        <path d="M150 58 c-20 0 -30 12 -32 30 l10 52 c-34 66 -52 168 -58 292 l-1 14 h162 l-1 -14 c-6 -124 -24 -226 -58 -292 l10 -52 c-2 -18 -12 -30 -32 -30z"
+              fill="#fdf6ee" stroke="#c2a15c" stroke-width="2"/>
+        <path d="M118 88 c10 12 22 18 32 18 s22 -6 32 -18 l-6 30 c-8 8 -17 12 -26 12 s-18 -4 -26 -12z" fill="#f3e2d8"/>
+        <path d="M128 140 h44 l4 14 h-52z" fill="#b07d6b"/>
+        <g stroke="#e3cdb9" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M138 160 C122 250 112 340 108 432"/>
+          <path d="M150 160 C150 260 150 350 150 436"/>
+          <path d="M162 160 C178 250 188 340 192 432"/>
+        </g>
+        <g fill="#c2a15c">
+          <circle cx="126" cy="210" r="2.6"/><circle cx="172" cy="248" r="2.6"/><circle cx="140" cy="300" r="2.6"/>
+          <circle cx="182" cy="340" r="2.6"/><circle cx="118" cy="372" r="2.6"/><circle cx="156" cy="404" r="2.6"/>
+        </g>
+        <!-- hanger -->
+        <path d="M150 58 v-14 a9 9 0 1 1 9 -9" fill="none" stroke="#96634f" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <p class="en">Our Services</p>
+      <h2>服務項目</h2>
+      <p>從拍攝到試穿，一次把重要的日子安排好。</p>
+      <div class="orn" aria-hidden="true">✿</div>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div>
+        <h3>婚紗攝影</h3>
+        <p>記錄兩個人最自然的樣子，留下值得一再翻看的畫面。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5c1 1.2 2 1.8 3 1.8s2-.6 3-1.8l1.2 4.3c2.4 4.4 3.6 8.2 4 12.7H3.8c.4-4.5 1.6-8.3 4-12.7z"/></svg></div>
+        <h3>高訂禮服</h3>
+        <p>白紗與晚禮服多種風格，預約到店試穿，親自感受版型與質感。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 20.5S4 15.5 4 9.8A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg></div>
+        <h3>孕寫真</h3>
+        <p>把迎接新生命的期待與溫柔，好好收藏成一組照片。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="14.5" r="5.5"/><circle cx="15" cy="14.5" r="5.5"/><path d="M12 4l-1.8 2.6h3.6z"/></svg></div>
+        <h3>登記寫真</h3>
+        <p>登記結婚這一天，也值得穿上喜歡的樣子被記錄下來。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="sec-head">
+      <p class="en">Collection</p>
+      <h2>禮服作品集</h2>
+      <p>依分類瀏覽風格示意，找到喜歡的方向，再預約到店試穿。</p>
+      <div class="orn" aria-hidden="true">✿</div>
+    </div>
+    <div class="filters" role="group" aria-label="作品集分類篩選">
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-filter="white" aria-pressed="false">白紗</button>
+      <button type="button" data-filter="gown" aria-pressed="false">禮服</button>
+      <button type="button" data-filter="maternity" aria-pressed="false">孕寫真</button>
+      <button type="button" data-filter="registry" aria-pressed="false">登記寫真</button>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+    <p class="note">※ 以上為風格示意插圖，實際款式請以到店試穿為準。</p>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans">
+    <div class="sec-head">
+      <p class="en">Plans</p>
+      <h2>方案介紹</h2>
+      <p>每個人的需求不同，方案內容與價格歡迎洽詢，我們依妳的想法一起規劃。</p>
+      <div class="orn" aria-hidden="true">✿</div>
+    </div>
+    <div class="plans">
+      <article class="plan featured">
+        <p class="en">Wedding Photography</p>
+        <h3>婚紗攝影方案</h3>
+        <p class="price">價格洽詢 <small>／依需求規劃</small></p>
+        <ul>
+          <li>婚紗攝影拍攝規劃</li>
+          <li>禮服挑選與試穿諮詢</li>
+          <li>拍攝風格與流程討論</li>
+          <li>詳細內容洽詢確認</li>
+        </ul>
+        <button type="button" class="btn btn-primary" data-book="婚紗攝影諮詢">洽詢此方案</button>
+      </article>
+      <article class="plan">
+        <p class="en">Dress Fitting</p>
+        <h3>禮服試穿諮詢</h3>
+        <p class="price">價格洽詢 <small>／依款式而定</small></p>
+        <ul>
+          <li>白紗與高訂禮服試穿</li>
+          <li>依身形與場合給建議</li>
+          <li>先預約時段、到店慢慢挑</li>
+          <li>詳細內容洽詢確認</li>
+        </ul>
+        <button type="button" class="btn btn-ghost" data-book="預約試穿">預約試穿</button>
+      </article>
+      <article class="plan">
+        <p class="en">Portrait</p>
+        <h3>寫真方案</h3>
+        <p class="price">價格洽詢 <small>／孕寫真・登記寫真</small></p>
+        <ul>
+          <li>孕寫真拍攝規劃</li>
+          <li>登記寫真拍攝規劃</li>
+          <li>服裝風格諮詢</li>
+          <li>詳細內容洽詢確認</li>
+        </ul>
+        <button type="button" class="btn btn-ghost" data-book="孕寫真諮詢">洽詢此方案</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="sec-head">
+      <p class="en">Reservation</p>
+      <h2>線上預約試穿</h2>
+      <p>四個步驟完成預約示範，選好服務、日期與時段即可。</p>
+      <div class="orn" aria-hidden="true">✿</div>
+    </div>
+
+    <div class="booking">
+      <ol class="steps" id="stepBar">
+        <li data-n="1" class="on">選服務</li>
+        <li data-n="2">日期時段</li>
+        <li data-n="3">聯絡資料</li>
+        <li data-n="4">完成</li>
+      </ol>
+
+      <!-- step 1 -->
+      <div class="pane on" data-pane="1">
+        <h3>想預約哪一項服務？</h3>
+        <p class="sub">點選一項服務，再按下一步。</p>
+        <div class="opts" id="serviceOpts">
+          <button type="button" class="opt" data-service="預約試穿" aria-pressed="false"><b>預約試穿</b><span>白紗／高訂禮服到店試穿</span></button>
+          <button type="button" class="opt" data-service="婚紗攝影諮詢" aria-pressed="false"><b>婚紗攝影諮詢</b><span>了解拍攝方案與流程</span></button>
+          <button type="button" class="opt" data-service="孕寫真諮詢" aria-pressed="false"><b>孕寫真諮詢</b><span>了解孕寫真拍攝規劃</span></button>
+          <button type="button" class="opt" data-service="登記寫真諮詢" aria-pressed="false"><b>登記寫真諮詢</b><span>了解登記寫真拍攝規劃</span></button>
+        </div>
+        <p class="err" id="err1" role="alert">請先選擇一項服務喔。</p>
+        <div class="book-nav">
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-primary" id="toStep2">下一步：選日期時段</button>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="pane" data-pane="2">
+        <h3>選擇日期與時段</h3>
+        <p class="sub">以下為示範時段，實際可預約時間以店家確認為準。</p>
+        <div class="dates" id="dateGrid" role="group" aria-label="選擇日期"></div>
+        <div class="slots" id="slotGrid" role="group" aria-label="選擇時段">
+          <button type="button" class="slot" data-slot="10:30" aria-pressed="false">10:30</button>
+          <button type="button" class="slot" data-slot="13:00" aria-pressed="false">13:00</button>
+          <button type="button" class="slot" data-slot="15:00" aria-pressed="false">15:00</button>
+          <button type="button" class="slot" data-slot="17:00" aria-pressed="false">17:00</button>
+          <button type="button" class="slot" data-slot="19:00" aria-pressed="false">19:00</button>
+        </div>
+        <p class="err" id="err2" role="alert">請選擇日期和時段喔。</p>
+        <div class="book-nav">
+          <button type="button" class="btn btn-ghost" data-back="1">上一步</button>
+          <button type="button" class="btn btn-primary" id="toStep3">下一步：填聯絡資料</button>
+        </div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="pane" data-pane="3">
+        <h3>填寫聯絡資料</h3>
+        <p class="sub">示範網站不會送出或保存任何資料，請放心體驗流程。</p>
+        <div class="summary"><dl>
+          <dt>預約服務</dt><dd id="sumService">—</dd>
+          <dt>日期時段</dt><dd id="sumWhen">—</dd>
+        </dl></div>
+        <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName">姓名 <i>*</i></label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="例如：王小美">
+          </div>
+          <div class="field">
+            <label for="fPhone">手機 <i>*</i></label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="例如：0912-345-678">
+          </div>
+          <div class="field">
+            <label for="fNote">想先告訴我們的事（選填）</label>
+            <textarea id="fNote" name="note" rows="3" placeholder="例如：喜歡緞面白紗、預計婚期在年底…"></textarea>
+          </div>
+          <p class="err" id="err3" role="alert">請填寫姓名，並確認手機號碼格式喔。</p>
+          <div class="book-nav">
+            <button type="button" class="btn btn-ghost" data-back="2">上一步</button>
+            <button type="submit" class="btn btn-primary">送出預約（示範）</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- step 4 -->
+      <div class="pane done" data-pane="4">
+        <div class="done-ic">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+        </div>
+        <h3>預約示範完成</h3>
+        <p class="sub">這是示範流程，資料沒有被送出或保存。</p>
+        <div class="summary"><dl>
+          <dt>預約服務</dt><dd id="doneService">—</dd>
+          <dt>日期時段</dt><dd id="doneWhen">—</dd>
+          <dt>姓名</dt><dd id="doneName">—</dd>
+          <dt>手機</dt><dd id="donePhone">—</dd>
+        </dl></div>
+        <div class="demo-note">
+          正式網站上線後，這裡會把預約送到店家並寄出確認通知。想直接洽詢沐思婚紗，歡迎撥打
+          <a href="tel:+88635336399"><b>03-5336399</b></a>，或到店：新竹市民生路276號8樓。
+        </div>
+        <div class="book-nav">
+          <button type="button" class="btn btn-ghost" id="restart">重新體驗一次</button>
+          <a class="btn btn-primary" href="tel:+88635336399">撥打 03-5336399</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head">
+      <p class="en">Visit Us</p>
+      <h2>聯絡資訊</h2>
+      <div class="orn" aria-hidden="true">✿</div>
+    </div>
+    <div class="contact">
+      <div class="box">
+        <p class="k">地址 ADDRESS</p>
+        <p class="v">新竹市民生路276號8樓</p>
+      </div>
+      <div class="box">
+        <p class="k">電話 PHONE</p>
+        <a class="v" href="tel:+88635336399">03-5336399</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="en">musée musee</p>
+    <p>沐思婚紗 · 新竹市民生路276號8樓 · 03-5336399</p>
+    <p><b>示範網站 · 非官方網站</b> — 本頁為網站設計概念示範，內容與價格請以店家正式資訊為準。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- portfolio (illustration cards) ---------- */
+  var CATS = { white:"白紗", gown:"禮服", maternity:"孕寫真", registry:"登記寫真" };
+  var ITEMS = [
+    {cat:"white",    name:"緞面 A 字白紗",   desc:"俐落線條與柔和光澤，經典耐看。", bg:"#f7efe6", dress:"#fdfaf4", trim:"#c2a15c", sash:"#b07d6b", shape:"a"},
+    {cat:"white",    name:"蕾絲魚尾白紗",     desc:"貼合曲線的剪裁，優雅又有氣勢。", bg:"#f3e9e2", dress:"#fbf3ec", trim:"#d3a189", sash:"#96634f", shape:"mermaid"},
+    {cat:"gown",     name:"玫瑰粉晚禮服",     desc:"柔和粉色調，宴客進場溫柔亮眼。", bg:"#f9ecec", dress:"#eec9c4", trim:"#c98a7d", sash:"#a9665a", shape:"a"},
+    {cat:"gown",     name:"香檳金高訂禮服",   desc:"細緻光澤襯托膚色，低調華麗。", bg:"#f7f0dd", dress:"#ecd9ae", trim:"#c2a15c", sash:"#a8873f", shape:"ball"},
+    {cat:"maternity",name:"柔霧孕寫真造型",   desc:"輕盈垂墜的布料，襯托孕期曲線。", bg:"#eef0e8", dress:"#dfe3d2", trim:"#9aa88f", sash:"#7d8c70", shape:"empire"},
+    {cat:"maternity",name:"奶油白孕寫真造型", desc:"溫暖奶油色，畫面乾淨柔和。",     bg:"#faf3e6", dress:"#f6ead6", trim:"#d8bd93", sash:"#b3925e", shape:"empire"},
+    {cat:"registry", name:"輕婚紗登記造型",   desc:"簡約輕盈，登記日也能很有儀式感。", bg:"#eef1f4", dress:"#f4f6f8", trim:"#a9b8c4", sash:"#7e93a5", shape:"short"},
+    {cat:"registry", name:"小禮服登記造型",   desc:"俏皮短版剪裁，拍照活潑自然。",   bg:"#f6ecef", dress:"#efd7de", trim:"#c48a9c", sash:"#a35f77", shape:"short"}
+  ];
+
+  function dressSVG(it){
+    var skirt;
+    if(it.shape==="mermaid"){
+      skirt = "M128 128 c-6 70 -2 120 6 168 c-14 26 -24 52 -28 84 l88 0 c-4 -32 -14 -58 -28 -84 c8 -48 12 -98 6 -168z";
+    }else if(it.shape==="ball"){
+      skirt = "M126 128 c-34 60 -52 140 -56 252 l160 0 c-4 -112 -22 -192 -56 -252z";
+    }else if(it.shape==="empire"){
+      skirt = "M122 108 c-22 84 -34 176 -38 272 l176 0 c-4 -96 -16 -188 -38 -272z";
+    }else if(it.shape==="short"){
+      skirt = "M126 128 c-26 44 -40 92 -46 148 l184 0 c-6 -56 -20 -104 -46 -148z";
+    }else{
+      skirt = "M126 128 c-28 66 -44 150 -50 252 l192 0 c-6 -102 -22 -186 -50 -252z";
+    }
+    var hemY = it.shape==="short" ? 276 : 380;
+    return '<svg viewBox="0 0 300 400" role="img" aria-label="'+it.name+'示意插圖">'
+      + '<circle cx="62" cy="96" r="13" fill="'+it.trim+'" opacity=".35"/>'
+      + '<circle cx="238" cy="96" r="13" fill="'+it.trim+'" opacity=".35"/>'
+      + '<path d="'+skirt+'" fill="'+it.dress+'" stroke="'+it.trim+'" stroke-width="2"/>'
+      + '<path d="M118 62 c9 10 20 15 32 15 s23 -5 32 -15 l8 '+(it.shape==="empire"?"46":"66")+' h-88z" fill="'+it.dress+'" stroke="'+it.trim+'" stroke-width="2"/>'
+      + '<path d="M118 62 c9 10 20 15 32 15 s23 -5 32 -15 l-5 22 c-8 7 -17 10 -27 10 s-19 -3 -27 -10z" fill="'+it.trim+'" opacity=".45"/>'
+      + '<rect x="112" y="'+(it.shape==="empire"?104:120)+'" width="76" height="11" rx="5.5" fill="'+it.sash+'"/>'
+      + '<g stroke="'+it.trim+'" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round">'
+      +   '<path d="M140 140 C130 220 124 '+(hemY-60)+' 122 '+(hemY-6)+'"/>'
+      +   '<path d="M150 140 C150 230 150 '+(hemY-50)+' 150 '+(hemY-4)+'"/>'
+      +   '<path d="M160 140 C170 220 176 '+(hemY-60)+' 178 '+(hemY-6)+'"/>'
+      + '</g>'
+      + '<g fill="'+it.trim+'"><circle cx="132" cy="196" r="2.4"/><circle cx="170" cy="238" r="2.4"/><circle cx="142" cy="'+(hemY-56)+'" r="2.4"/></g>'
+      + '<path d="M150 62 v-12 a8 8 0 1 1 8 -8" fill="none" stroke="'+it.sash+'" stroke-width="3" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+
+  var grid = document.getElementById("galleryGrid");
+  ITEMS.forEach(function(it){
+    var card = document.createElement("article");
+    card.className = "card";
+    card.setAttribute("data-cat", it.cat);
+    card.innerHTML =
+      '<div class="art" style="background:'+it.bg+'">'+dressSVG(it)+'</div>'
+      + '<div class="body"><span class="tag">'+CATS[it.cat]+'</span>'
+      + '<h3>'+it.name+'</h3><p>'+it.desc+'</p>'
+      + '<button type="button" data-book="'+(it.cat==="maternity"?"孕寫真諮詢":it.cat==="registry"?"登記寫真諮詢":"預約試穿")+'">以此風格預約</button></div>';
+    grid.appendChild(card);
+  });
+
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      grid.querySelectorAll(".card").forEach(function(card){
+        card.hidden = !(f==="all" || card.getAttribute("data-cat")===f);
+      });
+    });
+  });
+
+  /* ---------- booking flow ---------- */
+  var state = { service:"", dateLabel:"", slot:"" };
+  var panes = document.querySelectorAll(".pane");
+  var stepLis = document.querySelectorAll("#stepBar li");
+
+  function goStep(n){
+    panes.forEach(function(p){ p.classList.toggle("on", +p.getAttribute("data-pane")===n); });
+    stepLis.forEach(function(li,i){
+      li.classList.toggle("on", i===n-1);
+      li.classList.toggle("done", i<n-1);
+    });
+    document.getElementById("booking").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function showErr(id, show){ document.getElementById(id).classList.toggle("show", !!show); }
+
+  var serviceOpts = document.querySelectorAll("#serviceOpts .opt");
+  function selectService(name){
+    state.service = name;
+    serviceOpts.forEach(function(o){
+      o.setAttribute("aria-pressed", o.getAttribute("data-service")===name ? "true" : "false");
+    });
+    showErr("err1", false);
+  }
+  serviceOpts.forEach(function(o){
+    o.addEventListener("click", function(){ selectService(o.getAttribute("data-service")); });
+  });
+
+  /* preselect from gallery / plans */
+  document.querySelectorAll("[data-book]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectService(btn.getAttribute("data-book"));
+      goStep(1);
+    });
+  });
+
+  /* dates: next 14 days */
+  var WEEK = ["日","一","二","三","四","五","六"];
+  var dateGrid = document.getElementById("dateGrid");
+  var today = new Date();
+  for(var i=1;i<=14;i++){
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
+    var label = (d.getMonth()+1)+"月"+d.getDate()+"日（週"+WEEK[d.getDay()]+"）";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "date-btn";
+    b.setAttribute("aria-pressed","false");
+    b.setAttribute("data-label", label);
+    b.innerHTML = "<small>週"+WEEK[d.getDay()]+"</small><b>"+(d.getMonth()+1)+"/"+d.getDate()+"</b>";
+    b.addEventListener("click", function(){
+      dateGrid.querySelectorAll(".date-btn").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      this.setAttribute("aria-pressed","true");
+      state.dateLabel = this.getAttribute("data-label");
+      if(state.slot) showErr("err2", false);
+    });
+    dateGrid.appendChild(b);
+  }
+  document.querySelectorAll("#slotGrid .slot").forEach(function(s){
+    s.addEventListener("click", function(){
+      document.querySelectorAll("#slotGrid .slot").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      s.setAttribute("aria-pressed","true");
+      state.slot = s.getAttribute("data-slot");
+      if(state.dateLabel) showErr("err2", false);
+    });
+  });
+
+  document.getElementById("toStep2").addEventListener("click", function(){
+    if(!state.service){ showErr("err1", true); return; }
+    goStep(2);
+  });
+  document.getElementById("toStep3").addEventListener("click", function(){
+    if(!state.dateLabel || !state.slot){ showErr("err2", true); return; }
+    document.getElementById("sumService").textContent = state.service;
+    document.getElementById("sumWhen").textContent = state.dateLabel + " " + state.slot;
+    goStep(3);
+  });
+  document.querySelectorAll("[data-back]").forEach(function(btn){
+    btn.addEventListener("click", function(){ goStep(+btn.getAttribute("data-back")); });
+  });
+
+  document.getElementById("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var phone = document.getElementById("fPhone").value.trim();
+    var digits = phone.replace(/[\s\-()]/g,"");
+    if(!name || !/^09\d{8}$/.test(digits) && !/^0\d{8,9}$/.test(digits)){
+      showErr("err3", true);
+      return;
+    }
+    showErr("err3", false);
+    document.getElementById("doneService").textContent = state.service;
+    document.getElementById("doneWhen").textContent = state.dateLabel + " " + state.slot;
+    document.getElementById("doneName").textContent = name;
+    document.getElementById("donePhone").textContent = phone;
+    goStep(4);
+  });
+
+  document.getElementById("restart").addEventListener("click", function(){
+    state = { service:"", dateLabel:"", slot:"" };
+    serviceOpts.forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+    dateGrid.querySelectorAll(".date-btn").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    document.querySelectorAll("#slotGrid .slot").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    document.getElementById("bookForm").reset();
+    goStep(1);
+  });
+})();
+</script>
+</body>
+</html>

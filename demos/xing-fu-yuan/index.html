@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>幸福原食堂網站示範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ec; --paper:#fffdf7; --ink:#2c2117; --muted:#6f5d4c;
+  --persimmon:#c14a28; --persimmon-d:#9c371c; --indigo:#2e4a5c; --indigo-d:#213847;
+  --mustard:#d9a441; --matcha:#687c46; --line:#e7d7bd; --soft:#f6e8cf; --soft2:#fdeeda;
+  --card:#fffdf7; --err:#b3261e; --ok:#4d6b34;
+  --shadow:0 18px 40px rgba(90,55,20,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d1712;--paper:#261d16;--ink:#f3e7d3;--muted:#c4ab8d;--persimmon:#e0704a;--persimmon-d:#e0704a;--indigo:#7fa6bd;--indigo-d:#16242e;--mustard:#e0b45c;--matcha:#9db374;--line:#453322;--soft:#332619;--soft2:#2e2118;--card:#261d16;--err:#ff9d94;--ok:#a9c98a;--shadow:0 18px 40px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;line-height:1.35}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.demo-bar{position:sticky;top:0;z-index:50;background:var(--indigo-d);color:#ffe9c4;text-align:center;font-weight:900;letter-spacing:.14em;font-size:.92rem;padding:10px 16px}
+.demo-bar small{display:block;letter-spacing:.02em;font-weight:500;color:#cfe0ea;font-size:.8rem}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.25rem;text-decoration:none;white-space:nowrap;flex:none}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--persimmon);color:#fff8ec;display:grid;place-items:center;font-size:1.3rem;flex:none}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--soft)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:26px 0 64px}
+.eyebrow{color:var(--persimmon);font-weight:900;letter-spacing:.28em;font-size:.85rem;margin:0 0 10px}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:0;font-weight:900}
+h1 .accent{color:var(--persimmon)}
+.lede{font-size:1.13rem;color:var(--muted);max-width:34em;margin:18px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.95rem}
+.chip strong{color:var(--persimmon-d)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:999px;border:2px solid var(--persimmon);background:var(--persimmon);color:#fff8ec;font-weight:900;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{background:var(--persimmon-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--persimmon-d)}
+.btn.ghost:hover{background:var(--soft2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.scene{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene-cap{padding:14px 20px;border-top:1px dashed var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+section{padding:56px 0}
+.sec-head{max-width:40em;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.8rem,4.5vw,2.5rem);margin:0 0 8px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0}
+.kicker{color:var(--matcha);font-weight:900;letter-spacing:.24em;font-size:.82rem;margin:0 0 6px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.about p{color:var(--muted);font-size:1.05rem}
+.about p strong{color:var(--ink)}
+.note-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.note-list li{display:flex;gap:16px;padding:18px 4px;border-bottom:1px dashed var(--line);align-items:baseline}
+.note-list li:first-child{padding-top:4px}
+.note-list .no{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--mustard);font-size:1.3rem;flex:none}
+.note-list b{display:block;font-size:1.05rem}
+.note-list span{color:var(--muted);font-size:.95rem}
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.tab{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800;font-family:inherit;font-size:.98rem;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff8ec}
+@media (prefers-color-scheme:dark){.tab[aria-pressed="true"]{color:#16242e}}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;gap:18px;align-items:flex-start}
+.dish[hidden]{display:none}
+.dish .icon{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center}
+.dish h3{margin:2px 0 4px;font-size:1.2rem}
+.dish p{margin:0;color:var(--muted);font-size:.95rem}
+.dish .price{margin-top:10px;font-weight:900;color:var(--persimmon-d);font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.08em;background:var(--soft);color:var(--muted);border-radius:999px;padding:2px 10px;vertical-align:2px;margin-left:8px}
+.menu-note{margin-top:18px;color:var(--muted);font-size:.92rem;background:var(--soft2);border:1px dashed var(--line);border-radius:16px;padding:14px 18px}
+/* hours */
+.hours-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
+.day b{display:block;font-family:"Noto Serif TC",serif;font-size:1.05rem}
+.day span{font-size:.8rem;color:var(--muted);display:block;line-height:1.5}
+.day.open{border-color:var(--matcha)}
+.day.open span{color:var(--ok);font-weight:800}
+.day.today{outline:3px solid var(--mustard);outline-offset:-3px}
+.day .today-tag{font-size:.72rem;font-weight:900;color:var(--persimmon-d)}
+.info-card{background:var(--indigo-d);color:#f3e7d3;border-radius:24px;padding:28px}
+.info-card h3{margin:0 0 14px;font-size:1.35rem;color:#ffe9c4}
+.info-card dl{margin:0;display:grid;gap:14px}
+.info-card dt{font-size:.82rem;letter-spacing:.18em;color:#a9c3d4;font-weight:900}
+.info-card dd{margin:2px 0 0;font-size:1.05rem;font-weight:700}
+.info-card a{color:#ffe9c4;text-decoration:none;border-bottom:2px dotted var(--mustard);padding:6px 0;display:inline-block;min-height:36px}
+.info-card .small{color:#c4d6e2;font-size:.88rem;font-weight:400}
+/* booking */
+.book{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:clamp(22px,4vw,40px)}
+.steps{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap}
+.step-dot{flex:1;min-width:110px}
+.step-dot .bar{height:8px;border-radius:99px;background:var(--soft);margin-bottom:8px;overflow:hidden}
+.step-dot .bar i{display:block;height:100%;width:0;background:var(--persimmon);border-radius:99px;transition:width .3s}
+.step-dot.done .bar i,.step-dot.now .bar i{width:100%}
+.step-dot span{font-size:.85rem;font-weight:800;color:var(--muted)}
+.step-dot.now span{color:var(--persimmon-d)}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.45rem;margin:0 0 6px}
+.panel .sub{color:var(--muted);margin:0 0 22px}
+.field{margin-bottom:20px}
+.field>label,.field legend{display:block;font-weight:900;margin-bottom:8px}
+.field .hint{color:var(--muted);font-size:.88rem;margin-top:6px}
+fieldset.field{border:0;padding:0;margin-inline:0}
+input[type="date"],input[type="text"],input[type="tel"],select,textarea{width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--mustard);outline-offset:1px;border-color:var(--mustard)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.4rem;font-weight:900;cursor:pointer;flex:none}
+.stepper button:hover{border-color:var(--persimmon);color:var(--persimmon-d)}
+.stepper output{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900;min-width:3.2em;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{min-height:52px;padding:12px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-family:inherit;font-size:1rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--persimmon);border-color:var(--persimmon);color:#fff8ec}
+.err{color:var(--err);font-weight:800;font-size:.92rem;margin-top:8px;display:none}
+.err.show{display:block}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.summary{background:var(--soft2);border:1px dashed var(--line);border-radius:18px;padding:20px 22px;margin-bottom:20px}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.summary dt{font-weight:900;color:var(--muted);white-space:nowrap}
+.summary dd{margin:0;font-weight:700;word-break:break-word}
+.done-mark{width:84px;height:84px;border-radius:50%;background:var(--matcha);color:#fff8ec;display:grid;place-items:center;font-size:2.4rem;margin:6px auto 18px}
+.center{text-align:center}
+.demo-note{background:var(--soft);border-radius:16px;padding:16px 20px;color:var(--muted);font-size:.95rem;margin:20px 0}
+.demo-note strong{color:var(--ink)}
+/* faq + footer */
+details{border-bottom:1px dashed var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:14px 4px;min-height:48px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--persimmon)}
+details[open] summary::after{content:"－"}
+details p{color:var(--muted);margin:0 4px 16px}
+footer{border-top:1px solid var(--line);padding:36px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--ink);font-family:"Noto Serif TC",serif;font-size:1.1rem}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-bottom:44px}
+  .about,.hours-grid,.menu-grid{grid-template-columns:1fr}
+  .week{grid-template-columns:repeat(4,1fr)}
+  nav{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0 6px}
+  .nav-links{justify-content:flex-start;margin-left:-8px}
+  .nav-links a{padding:10px 8px}
+  .two{grid-template-columns:1fr}
+  section{padding:40px 0}
+}
+@media (max-width:480px){
+  .week{grid-template-columns:repeat(2,1fr)}
+  .step-dot{min-width:70px}
+  .step-dot span{font-size:.78rem}
+  .dish{padding:20px}
+  .form-nav .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">示範網站 · 非官方網站<small>這是網站設計概念示範，營業與菜單資訊請以店家公告為準</small></div>
+
+<header class="wrap">
+  <nav aria-label="主選單">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">幸</span>幸福原食堂</a>
+    <div class="nav-links">
+      <a href="#menu">菜單</a><a href="#hours">營業時間</a><a href="#book">團體預約</a><a href="#faq">常見問題</a>
+    </div>
+  </nav>
+
+  <div class="hero" id="top">
+    <div>
+      <p class="eyebrow">新竹市 · 手作日式家庭料理</p>
+      <h1>好好吃一頓<br><span class="accent">家的午餐</span></h1>
+      <p class="lede">幸福原食堂以手作的日式家庭料理，陪你把午餐吃得溫暖又從容。週四到週日中午營業，也歡迎團體預約、客製化餐點與包場活動。</p>
+      <div class="chips">
+        <span class="chip"><strong>週四–週日</strong> 11:00–15:00</span>
+        <span class="chip">週一–週三公休</span>
+        <span class="chip">新竹市中華路三段</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#book">團體預約</a>
+        <a class="btn ghost" href="tel:+88635309711">撥打 03-5309711</a>
+      </div>
+    </div>
+    <figure class="scene" style="margin:0" aria-label="食堂插圖：暖簾下的餐桌與熱騰騰的定食">
+      <svg viewBox="0 0 560 420" role="img" aria-labelledby="sceneTitle">
+        <title id="sceneTitle">暖簾、餐桌與熱騰騰定食的插圖</title>
+        <rect width="560" height="420" fill="#f6e8cf"/>
+        <circle cx="452" cy="84" r="46" fill="#d9a441" opacity=".55"/>
+        <!-- noren -->
+        <rect x="60" y="34" width="440" height="14" rx="7" fill="#8a5a33"/>
+        <g fill="#2e4a5c">
+          <rect x="76" y="48" width="128" height="128" rx="6"/>
+          <rect x="216" y="48" width="128" height="128" rx="6"/>
+          <rect x="356" y="48" width="128" height="128" rx="6"/>
+        </g>
+        <g fill="#fff8ec" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" text-anchor="middle">
+          <text x="140" y="128">幸</text><text x="280" y="128">福</text><text x="420" y="128">原</text>
+        </g>
+        <g stroke="#d9a441" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round">
+          <line x1="84" y1="164" x2="196" y2="164"/><line x1="224" y1="164" x2="336" y2="164"/><line x1="364" y1="164" x2="476" y2="164"/>
+        </g>
+        <!-- steam -->
+        <g fill="none" stroke="#c14a28" stroke-width="6" stroke-linecap="round" opacity=".75">
+          <path d="M228 252c-10-16 10-22 0-38"/><path d="M280 246c-10-16 10-22 0-38"/><path d="M332 252c-10-16 10-22 0-38"/>
+        </g>
+        <!-- tray -->
+        <rect x="96" y="330" width="368" height="20" rx="10" fill="#8a5a33"/>
+        <rect x="120" y="350" width="18" height="34" fill="#6f4525"/><rect x="422" y="350" width="18" height="34" fill="#6f4525"/>
+        <!-- main bowl -->
+        <path d="M196 272h168c0 38-34 62-84 62s-84-24-84-62z" fill="#c14a28"/>
+        <ellipse cx="280" cy="272" rx="84" ry="16" fill="#fffdf7"/>
+        <ellipse cx="280" cy="270" rx="62" ry="11" fill="#f3dfae"/>
+        <circle cx="252" cy="268" r="9" fill="#687c46"/><circle cx="292" cy="266" r="8" fill="#d9a441"/><circle cx="314" cy="270" r="7" fill="#c14a28"/>
+        <!-- side bowls -->
+        <path d="M116 296h72c0 22-15 36-36 36s-36-14-36-36z" fill="#2e4a5c"/>
+        <ellipse cx="152" cy="296" rx="36" ry="8" fill="#fffdf7"/>
+        <path d="M372 296h72c0 22-15 36-36 36s-36-14-36-36z" fill="#687c46"/>
+        <ellipse cx="408" cy="296" rx="36" ry="8" fill="#fffdf7"/>
+        <!-- chopsticks -->
+        <g stroke="#5c3a1e" stroke-width="7" stroke-linecap="round">
+          <line x1="392" y1="196" x2="318" y2="272"/><line x1="420" y1="210" x2="340" y2="276"/>
+        </g>
+      </svg>
+      <figcaption class="scene-cap"><span>手作 · 家庭料理 · 午間食堂</span><span>插圖示意</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="about-h">
+    <div class="about">
+      <div>
+        <p class="kicker">關於食堂</p>
+        <h2 id="about-h" class="serif" style="font-size:clamp(1.8rem,4.5vw,2.5rem);margin:0 0 14px">不趕時間的<br>一頓飯</h2>
+        <p>幸福原食堂位在<strong>新竹市中華路三段</strong>，供應手作的日式家庭料理。營業時間集中在<strong>週四至週日的午間 11:00–15:00</strong>，把每一天的餐點好好準備、好好上桌。</p>
+        <p>除了日常用餐，食堂也接受<strong>團體預約與客製化安排</strong>，以及<strong>包場活動</strong>——家族聚餐、朋友小聚或小型活動，都可以先來電或透過下方表單留下需求。</p>
+      </div>
+      <ul class="note-list">
+        <li><span class="no">一</span><div><b>手作家庭料理</b><span>以日式家庭餐桌的味道為主，菜單依當日準備為準。</span></div></li>
+        <li><span class="no">二</span><div><b>午間限定營業</b><span>週四至週日 11:00–15:00；週一至週三公休。</span></div></li>
+        <li><span class="no">三</span><div><b>團體與包場</b><span>團體預約、客製化餐點、包場活動皆可洽詢。</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-h">
+    <div class="sec-head">
+      <p class="kicker">菜單分類</p>
+      <h2 id="menu-h">今日家庭料理（示意）</h2>
+      <p>以下為網站示範用的菜單分類，實際品項與價格請以店家現場公告為準，或來電洽詢。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="菜單分類篩選">
+      <button type="button" class="tab" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" class="tab" data-filter="today" aria-pressed="false">今日家庭料理</button>
+      <button type="button" class="tab" data-filter="set" aria-pressed="false">手作定食</button>
+      <button type="button" class="tab" data-filter="side" aria-pressed="false">小菜與湯品</button>
+      <button type="button" class="tab" data-filter="group" aria-pressed="false">團體客製</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <article class="dish" data-cat="today">
+        <div class="icon" style="background:#fdeeda" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M6 22h36c0 10-8 17-18 17S6 32 6 22z" fill="#c14a28"/><ellipse cx="24" cy="22" rx="18" ry="4" fill="#fffdf7"/><path d="M18 14c-3-4 3-5 0-9M28 14c-3-4 3-5 0-9" stroke="#c14a28" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+        <div><h3>今日家庭料理<span class="tag">示意</span></h3><p>依當日食材準備的主菜與配菜，每天都有不一樣的家常味道。</p><p class="price">價格洽詢 · 以現場公告為準</p></div>
+      </article>
+      <article class="dish" data-cat="set">
+        <div class="icon" style="background:#e8efe0" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48"><rect x="5" y="34" width="38" height="5" rx="2.5" fill="#8a5a33"/><path d="M10 22h20c0 7-4.5 12-10 12S10 29 10 22z" fill="#687c46"/><ellipse cx="20" cy="22" rx="10" ry="2.6" fill="#fffdf7"/><circle cx="37" cy="27" r="6" fill="#d9a441"/></svg></div>
+        <div><h3>手作定食<span class="tag">示意</span></h3><p>主菜搭配飯、湯與小菜的完整一餐，適合想好好吃飽的午間。</p><p class="price">價格洽詢 · 以現場公告為準</p></div>
+      </article>
+      <article class="dish" data-cat="side">
+        <div class="icon" style="background:#e3edf3" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M12 24h24c0 8-5.4 13-12 13S12 32 12 24z" fill="#2e4a5c"/><ellipse cx="24" cy="24" rx="12" ry="3" fill="#f3dfae"/><circle cx="20" cy="23" r="2.4" fill="#687c46"/><circle cx="28" cy="23.5" r="2" fill="#c14a28"/></svg></div>
+        <div><h3>小菜與湯品<span class="tag">示意</span></h3><p>搭配主餐的小菜與熱湯，為一餐添上剛剛好的平衡。</p><p class="price">價格洽詢 · 以現場公告為準</p></div>
+      </article>
+      <article class="dish" data-cat="group">
+        <div class="icon" style="background:#f7e8c8" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="16" cy="17" r="6" fill="#c14a28"/><circle cx="32" cy="17" r="6" fill="#2e4a5c"/><path d="M6 40c1-8 6-12 10-12s9 4 10 12z" fill="#d9a441"/><path d="M24 40c1-8 5-12 8-12s8 4 10 12z" fill="#687c46"/></svg></div>
+        <div><h3>團體客製餐點<span class="tag">示意</span></h3><p>團體用餐與包場活動可依人數與需求客製安排，歡迎提前洽詢。</p><p class="price">價格洽詢 · 依需求報價</p></div>
+      </article>
+    </div>
+    <p class="menu-note">示範說明：此區為分類示意，不代表實際供應品項。當日菜單與價格，請致電 <a href="tel:+88635309711"><strong>03-5309711</strong></a> 或以店家公告為準。</p>
+  </section>
+
+  <section id="hours" aria-labelledby="hours-h">
+    <div class="sec-head">
+      <p class="kicker">營業時間與位置</p>
+      <h2 id="hours-h">週四到週日，午間見</h2>
+      <p>週一至週三公休。出發前建議先確認當日營業狀況，團體用餐請提前預約。</p>
+    </div>
+    <div class="hours-grid">
+      <div class="week" id="weekGrid" aria-label="每週營業時間"></div>
+      <div class="info-card">
+        <h3>食堂資訊</h3>
+        <dl>
+          <div><dt>地址</dt><dd>新竹市中華路三段</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:+88635309711">03-5309711</a></dd></div>
+          <div><dt>營業時間</dt><dd>週四至週日 11:00–15:00</dd></div>
+          <div><dt>公休</dt><dd>週一至週三</dd></div>
+          <div><dt>服務</dt><dd class="small">手作日式家庭料理 · 團體預約與客製化 · 包場活動</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="sec-head">
+      <p class="kicker">團體預約</p>
+      <h2 id="book-h">預約一桌好飯</h2>
+      <p>團體用餐、客製化餐點或包場活動，花一分鐘留下需求。此為示範流程，不會真的送出或保存資料。</p>
+    </div>
+
+    <div class="book">
+      <div class="steps" aria-hidden="true">
+        <div class="step-dot now" data-dot="1"><div class="bar"><i></i></div><span>1 日期人數</span></div>
+        <div class="step-dot" data-dot="2"><div class="bar"><i></i></div><span>2 需求</span></div>
+        <div class="step-dot" data-dot="3"><div class="bar"><i></i></div><span>3 聯絡資料</span></div>
+        <div class="step-dot" data-dot="4"><div class="bar"><i></i></div><span>4 完成</span></div>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <!-- Step 1 -->
+        <div class="panel" data-panel="1">
+          <h3>想約哪一天？</h3>
+          <p class="sub">營業日為週四至週日 11:00–15:00，週一至週三公休。</p>
+          <div class="two">
+            <div class="field">
+              <label for="date">預約日期</label>
+              <input type="date" id="date" name="date">
+              <p class="err" id="dateErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="time">抵達時間</label>
+              <select id="time" name="time">
+                <option value="">請選擇時間</option>
+                <option>11:00</option><option>11:30</option><option>12:00</option>
+                <option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option>
+              </select>
+              <p class="err" id="timeErr" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label id="peopleLabel">用餐人數</label>
+            <div class="stepper" role="group" aria-labelledby="peopleLabel">
+              <button type="button" id="minus" aria-label="減少人數">−</button>
+              <output id="peopleOut" aria-live="polite">6 位</output>
+              <button type="button" id="plus" aria-label="增加人數">＋</button>
+            </div>
+            <p class="hint">團體人數較多時，建議提前來電確認座位與餐點安排。</p>
+          </div>
+          <fieldset class="field">
+            <legend>預約類型</legend>
+            <div class="pills" id="typePills">
+              <button type="button" class="pill" data-value="團體用餐" aria-pressed="true">團體用餐</button>
+              <button type="button" class="pill" data-value="包場活動" aria-pressed="false">包場活動</button>
+              <button type="button" class="pill" data-value="客製化餐點" aria-pressed="false">客製化餐點</button>
+            </div>
+          </fieldset>
+          <div class="form-nav"><span></span><button type="button" class="btn" data-next="2">下一步：填需求 →</button></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="panel" data-panel="2" hidden>
+          <h3>有什麼需求嗎？</h3>
+          <p class="sub">可複選，沒有也沒關係，直接下一步即可。</p>
+          <fieldset class="field">
+            <legend>需求選項（可複選）</legend>
+            <div class="pills" id="needPills">
+              <button type="button" class="pill" data-value="素食需求" aria-pressed="false">素食需求</button>
+              <button type="button" class="pill" data-value="兒童座椅" aria-pressed="false">兒童座椅</button>
+              <button type="button" class="pill" data-value="慶生／聚會" aria-pressed="false">慶生／聚會</button>
+              <button type="button" class="pill" data-value="座位安排" aria-pressed="false">座位安排</button>
+              <button type="button" class="pill" data-value="餐點客製" aria-pressed="false">餐點客製</button>
+              <button type="button" class="pill" data-value="包場佈置" aria-pressed="false">包場佈置</button>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="note">備註（選填）</label>
+            <textarea id="note" placeholder="例如：有長輩同行、希望座位靠窗、活動流程簡述…"></textarea>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="btn ghost" data-back="1">← 上一步</button>
+            <button type="button" class="btn" data-next="3">下一步：聯絡資料 →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="panel" data-panel="3" hidden>
+          <h3>怎麼聯絡您？</h3>
+          <p class="sub">示範表單不會送出或保存任何資料，請勿填寫敏感資訊。</p>
+          <div class="summary" aria-label="預約內容摘要">
+            <dl id="summaryList"></dl>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="name">聯絡人姓名</label>
+              <input type="text" id="name" autocomplete="name" placeholder="例如：王小明">
+              <p class="err" id="nameErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phone">聯絡電話</label>
+              <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="例如：0912-345-678">
+              <p class="err" id="phoneErr" role="alert"></p>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="btn ghost" data-back="2">← 上一步</button>
+            <button type="button" class="btn" data-next="4">確認送出（示範）</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="panel center" data-panel="4" hidden>
+          <div class="done-mark" aria-hidden="true">✓</div>
+          <h3>預約需求已整理完成</h3>
+          <p class="sub" id="doneText"></p>
+          <div class="summary" style="text-align:left"><dl id="finalList"></dl></div>
+          <div class="demo-note"><strong>這是示範網站：</strong>剛才填寫的內容沒有被送出或保存。如需實際預約，請致電 <a href="tel:+88635309711"><strong>03-5309711</strong></a> 與店家確認。</div>
+          <div class="cta-row" style="justify-content:center">
+            <a class="btn" href="tel:+88635309711">撥打 03-5309711</a>
+            <button type="button" class="btn ghost" id="restart">重新填寫</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <p class="kicker">常見問題</p>
+      <h2 id="faq-h">來之前先看看</h2>
+    </div>
+    <details><summary>營業時間是什麼時候？</summary><p>週四至週日 11:00–15:00，週一至週三公休。實際營業狀況請以店家公告為準。</p></details>
+    <details><summary>團體用餐或包場怎麼預約？</summary><p>可先透過上方表單整理日期、人數與需求（示範流程，不會真的送出），再致電 03-5309711 與店家確認。團體預約、客製化餐點與包場活動皆可洽詢。</p></details>
+    <details><summary>菜單與價格在哪裡看？</summary><p>本頁菜單為分類示意，實際品項依當日準備為準，價格請洽詢店家或以現場公告為準。</p></details>
+    <details><summary>食堂在哪裡？</summary><p>新竹市中華路三段。詳細位置與交通方式，建議來電 03-5309711 詢問。</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>幸福原食堂</b><br>手作日式家庭料理 · 新竹市中華路三段<br>週四至週日 11:00–15:00 · 週一至週三公休</div>
+    <div>電話 <a href="tel:+88635309711">03-5309711</a><br><strong>示範網站 · 非官方網站</strong><br>本頁為設計概念示範，資訊以店家公告為準。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* week grid */
+  var days=[["週一",false],["週二",false],["週三",false],["週四",true],["週五",true],["週六",true],["週日",true]];
+  var todayIdx=(new Date().getDay()+6)%7; /* Mon=0 */
+  var grid=document.getElementById("weekGrid");
+  days.forEach(function(d,i){
+    var el=document.createElement("div");
+    el.className="day"+(d[1]?" open":"")+(i===todayIdx?" today":"");
+    el.innerHTML="<b>"+d[0]+"</b><span>"+(d[1]?"11:00–15:00":"公休")+"</span>"+(i===todayIdx?'<span class="today-tag">今天</span>':"");
+    grid.appendChild(el);
+  });
+
+  /* menu tabs */
+  var tabs=document.querySelectorAll(".tab"), dishes=document.querySelectorAll(".dish");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){
+      tabs.forEach(function(t){t.setAttribute("aria-pressed","false")});
+      tab.setAttribute("aria-pressed","true");
+      var f=tab.getAttribute("data-filter");
+      dishes.forEach(function(d){ d.hidden = !(f==="all"||d.getAttribute("data-cat")===f); });
+    });
+  });
+
+  /* booking state */
+  var people=6, type="團體用餐";
+  var dateEl=document.getElementById("date"), timeEl=document.getElementById("time");
+  var nameEl=document.getElementById("name"), phoneEl=document.getElementById("phone"), noteEl=document.getElementById("note");
+  var today=new Date(); today.setHours(0,0,0,0);
+  dateEl.min=today.toISOString().slice(0,10);
+
+  var out=document.getElementById("peopleOut");
+  function setPeople(n){ people=Math.min(60,Math.max(1,n)); out.textContent=people+" 位"; }
+  document.getElementById("minus").addEventListener("click",function(){setPeople(people-1)});
+  document.getElementById("plus").addEventListener("click",function(){setPeople(people+1)});
+
+  document.querySelectorAll("#typePills .pill").forEach(function(p){
+    p.addEventListener("click",function(){
+      document.querySelectorAll("#typePills .pill").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      p.setAttribute("aria-pressed","true"); type=p.getAttribute("data-value");
+    });
+  });
+  document.querySelectorAll("#needPills .pill").forEach(function(p){
+    p.addEventListener("click",function(){
+      p.setAttribute("aria-pressed", p.getAttribute("aria-pressed")==="true"?"false":"true");
+    });
+  });
+  function needs(){
+    var list=[];
+    document.querySelectorAll("#needPills .pill[aria-pressed='true']").forEach(function(p){list.push(p.getAttribute("data-value"))});
+    return list;
+  }
+
+  function showErr(id,msg){ var e=document.getElementById(id); e.textContent=msg||""; e.classList.toggle("show",!!msg); return !msg; }
+  function fmtDate(v){
+    if(!v) return "";
+    var p=v.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]);
+    return p[0]+" 年 "+(+p[1])+" 月 "+(+p[2])+" 日（"+"日一二三四五六"[d.getDay()]+"）";
+  }
+  function validateStep1(){
+    var ok=true;
+    if(!dateEl.value){ ok=showErr("dateErr","請選擇預約日期。")&&ok; }
+    else{
+      var p=dateEl.value.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]);
+      if(d<today) ok=showErr("dateErr","日期不能是過去，請重新選擇。")&&ok;
+      else if(d.getDay()>=1&&d.getDay()<=3) ok=showErr("dateErr","週一至週三公休，請改選週四至週日。")&&ok;
+      else showErr("dateErr","");
+    }
+    if(!timeEl.value) ok=showErr("timeErr","請選擇抵達時間。")&&ok; else showErr("timeErr","");
+    return ok;
+  }
+  function validateStep3(){
+    var ok=true;
+    if(!nameEl.value.trim()) ok=showErr("nameErr","請填寫聯絡人姓名。")&&ok; else showErr("nameErr","");
+    var digits=phoneEl.value.replace(/\D/g,"");
+    if(digits.length<8) ok=showErr("phoneErr","請填寫可聯絡的電話號碼。")&&ok; else showErr("phoneErr","");
+    return ok;
+  }
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function rows(includeContact){
+    var n=needs();
+    var r=[["日期時間",fmtDate(dateEl.value)+" "+timeEl.value],["人數",people+" 位"],["類型",type],
+           ["需求",n.length?n.join("、"):"無特別需求"]];
+    if(noteEl.value.trim()) r.push(["備註",noteEl.value.trim()]);
+    if(includeContact){ r.push(["聯絡人",nameEl.value.trim()],["電話",phoneEl.value.trim()]); }
+    return r.map(function(x){return "<dt>"+x[0]+"</dt><dd>"+esc(String(x[1]))+"</dd>"}).join("");
+  }
+
+  var current=1;
+  function go(step){
+    current=step;
+    document.querySelectorAll(".panel").forEach(function(p){ p.hidden = +p.getAttribute("data-panel")!==step; });
+    document.querySelectorAll(".step-dot").forEach(function(d){
+      var n=+d.getAttribute("data-dot");
+      d.classList.toggle("now",n===step); d.classList.toggle("done",n<step);
+    });
+    if(step===3) document.getElementById("summaryList").innerHTML=rows(false);
+    if(step===4){
+      document.getElementById("finalList").innerHTML=rows(true);
+      document.getElementById("doneText").textContent=nameEl.value.trim()+" 您好，以下是您整理的"+type+"需求摘要。";
+    }
+    document.getElementById("book").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.querySelectorAll("[data-next]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var to=+btn.getAttribute("data-next");
+      if(to===2&&!validateStep1()) return;
+      if(to===4&&!validateStep3()) return;
+      go(to);
+    });
+  });
+  document.querySelectorAll("[data-back]").forEach(function(btn){
+    btn.addEventListener("click",function(){ go(+btn.getAttribute("data-back")); });
+  });
+  document.getElementById("restart").addEventListener("click",function(){
+    dateEl.value=""; timeEl.value=""; nameEl.value=""; phoneEl.value=""; noteEl.value="";
+    setPeople(6);
+    document.querySelectorAll("#needPills .pill").forEach(function(p){p.setAttribute("aria-pressed","false")});
+    document.querySelectorAll("#typePills .pill").forEach(function(p,i){p.setAttribute("aria-pressed",i===0?"true":"false")});
+    type="團體用餐"; go(1);
+  });
+})();
+</script>
+</body>
+</html>

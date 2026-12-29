@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>大學眼鏡行｜新竹大同路 46 年老店（示範網站）</title>
+<meta name="description" content="示範網站 · 非官方網站。新竹市大同路92號大學眼鏡行，46年老店，非眼科、非連鎖店。驗光配鏡、鏡框選品與預約驗光流程示範。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eaf0ee; --ink:#14201e; --muted:#5b6b68;
+  --line:#d7e0dc; --brand:#0e4f4a; --brand2:#0a3a37; --accent:#c98a2d; --accent-ink:#7a520f;
+  --soft:#e3efe9; --warn-bg:#fff3d6; --warn-ink:#6b4a00; --warn-line:#e8c96a;
+  --shadow:0 18px 45px rgba(10,58,55,.12); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1514;--surface:#16211f;--surface2:#1c2a27;--ink:#eef4f1;--muted:#a9bab4;--line:#2b3d39;
+  --brand:#7fd1c2;--brand2:#a7e3d7;--accent:#e3aa4a;--accent-ink:#f0c67c;--soft:#1d332e;
+  --warn-bg:#332a12;--warn-ink:#f2d492;--warn-line:#6b571f;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* demo bar */
+.demo-bar{position:sticky;top:0;z-index:50;background:#14201e;color:#fff;text-align:center;
+ padding:9px 14px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.demo-bar b{color:#f2c66d}
+.demo-bar span{font-weight:400;opacity:.85}
+/* nav */
+nav{display:flex;align-items:center;gap:18px;padding:16px 0}
+.logo{text-decoration:none;line-height:1.2}
+.logo strong{font-family:"Noto Serif TC",serif;font-size:24px;letter-spacing:.06em;display:block}
+.logo small{color:var(--muted);font-size:12.5px;letter-spacing:.14em}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+.nav-links a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+ padding:12px 22px;font-weight:700;text-decoration:none;font-size:16px;min-height:48px;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{color:#0d1514}}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-accent{background:var(--accent);color:#221603}
+.nav-cta{margin-left:8px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;padding:34px 0 54px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--brand);
+ font-weight:700;font-size:13.5px;padding:6px 14px;border-radius:999px}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(36px,5.4vw,58px);line-height:1.22;margin:18px 0 14px;font-weight:900}
+h1 .hl{color:var(--brand);white-space:nowrap}
+.lede{font-size:18px;color:var(--muted);max-width:34em;margin:0 0 20px}
+.notice{background:var(--warn-bg);border:1.5px solid var(--warn-line);color:var(--warn-ink);
+ border-radius:14px;padding:14px 18px;font-size:15.5px;margin:0 0 24px;max-width:36em}
+.notice b{font-size:16.5px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.info-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14.5px}
+.chip b{display:block;font-size:12px;color:var(--muted);letter-spacing:.12em;font-weight:700}
+.chip a{text-decoration:none;font-weight:700}
+.hero-art{background:var(--brand2);border-radius:28px;padding:34px 30px 26px;color:#eaf4f0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+@media (prefers-color-scheme:dark){.hero-art{background:#12312d}}
+.hero-art .chart{display:flex;justify-content:space-between;align-items:flex-end;font-family:"Noto Serif TC",serif;opacity:.9;margin-bottom:8px}
+.hero-art .chart span:nth-child(1){font-size:15px}.hero-art .chart span:nth-child(2){font-size:22px}
+.hero-art .chart span:nth-child(3){font-size:32px}.hero-art .chart span:nth-child(4){font-size:46px;color:#f2c66d}
+.hero-art svg{width:100%;height:auto;display:block}
+.hero-art .caption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.22);
+ padding-top:16px;margin-top:10px;font-size:14.5px}
+.hero-art .caption b{font-family:"Noto Serif TC",serif;font-size:19px;letter-spacing:.05em}
+.hero-art .caption span{opacity:.85;text-align:right}
+/* check strip */
+.check-strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+ padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center;margin-bottom:64px}
+.check-strip h2{font-family:"Noto Serif TC",serif;font-size:23px;margin:0;white-space:nowrap}
+.checks{display:flex;gap:12px;flex-wrap:wrap}
+.check{display:flex;gap:9px;align-items:center;background:var(--soft);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+.check i{font-style:normal;background:var(--brand);color:#fff;width:22px;height:22px;border-radius:50%;
+ display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+@media (prefers-color-scheme:dark){.check i{color:#0d1514}}
+/* sections */
+section{padding:8px 0 64px}
+.sec-head{max-width:44em;margin-bottom:30px}
+.sec-head .kicker{color:var(--accent-ink);font-weight:900;letter-spacing:.22em;font-size:13px}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,38px);margin:8px 0 10px;line-height:1.3}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.demo-note{font-size:13.5px;color:var(--muted)}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.story p{font-size:17px;margin:0 0 16px}
+.story p strong{color:var(--brand)}
+.values{display:grid;gap:14px}
+.value{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:16px}
+.value .num{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900;color:var(--accent);line-height:1.1;flex:none}
+.value h3{margin:0 0 4px;font-size:17.5px}
+.value p{margin:0;color:var(--muted);font-size:15px}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.svc .icon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc .icon svg{width:28px;height:28px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{margin:0 0 6px;font-size:18.5px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;background:var(--surface);
+ border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:22px;border-left:1px solid var(--line)}
+.step:first-child{border-left:0}
+.step b{font-family:"Noto Serif TC",serif;color:var(--accent);font-size:15px;letter-spacing:.15em}
+.step h3{margin:6px 0 4px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* frames */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filter{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+ padding:10px 20px;font-weight:700;font-size:15px}
+.filter[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.filter[aria-pressed="true"]{color:#0d1514}}
+.frame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+.frame .art{background:var(--surface2);border-radius:14px;padding:20px 14px;margin-bottom:16px}
+.frame .art svg{width:100%;height:auto;display:block}
+.frame h3{margin:0 0 4px;font-size:18px}
+.frame .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tag{font-size:12.5px;background:var(--soft);color:var(--brand);border-radius:999px;padding:3px 10px;font-weight:700}
+.frame p{margin:0 0 16px;color:var(--muted);font-size:14.5px;flex:1}
+.frame .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:900;color:var(--accent-ink);font-size:15.5px}
+.pick{border:1.5px solid var(--brand);background:transparent;color:var(--brand);border-radius:999px;
+ padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
+.pick:hover{background:var(--soft)}
+/* booking */
+.booking{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+ display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden}
+.booking-side{background:var(--brand2);color:#eaf4f0;padding:36px 32px}
+@media (prefers-color-scheme:dark){.booking-side{background:#12312d}}
+.booking-side h2{font-family:"Noto Serif TC",serif;font-size:30px;margin:0 0 12px;line-height:1.35}
+.booking-side p{opacity:.88;margin:0 0 20px;font-size:15.5px}
+.booking-side ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
+.booking-side li{display:flex;gap:10px}
+.booking-side li i{font-style:normal;color:#f2c66d;font-weight:900}
+.booking-main{padding:32px}
+.progress{display:flex;gap:8px;margin-bottom:8px}
+.progress span{flex:1;height:6px;border-radius:99px;background:var(--surface2)}
+.progress span.on{background:var(--accent)}
+.step-label{font-size:13.5px;color:var(--muted);font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+.booking-main h3{font-size:22px;margin:0 0 18px;font-family:"Noto Serif TC",serif}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;
+ padding:16px;text-align:left;font-size:16px;font-weight:700;line-height:1.4}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:3px}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.date-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.date-opt,.slot{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;
+ padding:12px 6px;font-weight:700;font-size:15.5px;text-align:center;line-height:1.35}
+.date-opt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.date-opt[aria-pressed="true"],.slot[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.date-opt:disabled,.slot:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.date-opt:disabled small{text-decoration:none}
+.slot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.slot small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.booking-nav{display:flex;gap:12px;margin-top:26px}
+.booking-nav .btn{flex:1}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.summary{background:var(--soft);border-radius:16px;padding:20px 22px;display:grid;gap:10px;font-size:16px}
+.summary div{display:flex;justify-content:space-between;gap:16px}
+.summary dt{color:var(--muted);flex:none}
+.summary dd{margin:0;font-weight:700;text-align:right}
+.done{text-align:center;padding:10px 0 4px}
+.done .big{width:72px;height:72px;border-radius:50%;background:var(--soft);color:var(--brand);
+ display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 16px;font-weight:900}
+.err{color:#b3261e;font-weight:700;font-size:14.5px;min-height:1.5em;margin-top:12px}
+@media (prefers-color-scheme:dark){.err{color:#f2b8b5}}
+/* info + faq */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.hours{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hours td{padding:13px 20px;border-top:1px solid var(--line);font-size:15.5px}
+.hours tr:first-child td{border-top:0}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .closed td{color:#b3261e}
+@media (prefers-color-scheme:dark){.hours .closed td{color:#f2b8b5}}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.contact-card h3{margin:0 0 14px;font-family:"Noto Serif TC",serif;font-size:21px}
+.contact-card p{margin:0 0 10px;font-size:16px}
+.contact-card .btn{margin-top:12px;width:100%}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 22px;margin-bottom:12px}
+summary{font-weight:700;font-size:16.5px;padding:16px 0;cursor:pointer;min-height:44px}
+details p{margin:0 0 18px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer b{color:var(--ink)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:22px}
+  .story,.info-grid,.booking{grid-template-columns:1fr}
+  .svc-grid,.frame-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-top:1px solid var(--line)}
+  .check-strip{grid-template-columns:1fr}
+  .nav-links a:not(.nav-cta){display:none}
+  .slot-grid{grid-template-columns:repeat(3,1fr)}
+  .date-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:560px){
+  .svc-grid,.frame-grid,.opt-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-left:0}
+  .booking-main{padding:24px 20px}
+  .date-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-ctas .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>示範網站 · 非官方網站</b>　<span>本頁為網站設計示範，實際服務與資訊請以店家電話確認為準</span></div>
+
+<div class="wrap">
+  <nav aria-label="主選單">
+    <a class="logo" href="#top"><strong>大學眼鏡行</strong><small>新竹大同路 · 46 年老店</small></a>
+    <div class="nav-links">
+      <a href="#story">老店故事</a>
+      <a href="#services">驗光配鏡</a>
+      <a href="#frames">鏡框選品</a>
+      <a href="#info">店家資訊</a>
+      <a class="btn btn-primary nav-cta" href="#booking">預約驗光（示範）</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="eyebrow">新竹市大同路 92 號 · 在地 46 年</span>
+      <h1>在大同路，陪新竹人<span class="hl">看清楚 46 年</span></h1>
+      <p class="lede">從學生第一副眼鏡，到上班、成家、換上老花鏡——很多客人一配就是好幾十年。驗光慢慢來、度數講清楚、鏡框戴得舒服，才是老店的日常。</p>
+      <p class="notice"><b>先確認找對店：</b>這裡是新竹大同路的「大學眼鏡行」，<b>不是眼科診所，也不是連鎖的「大學眼鏡」</b>——同名不同店，我們是只此一家、在地經營 46 年的眼鏡行。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#booking">體驗預約驗光流程 →</a>
+        <a class="btn btn-ghost" href="tel:+88635222323">打電話 03-5222323</a>
+      </div>
+      <div class="info-chips">
+        <div class="chip"><b>地址</b>新竹市大同路 92 號</div>
+        <div class="chip"><b>電話</b><a href="tel:+88635222323">03-5222323</a></div>
+        <div class="chip"><b>營業時間</b>週一至週六 10:30–21:00</div>
+        <div class="chip"><b>公休</b>週日公休</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="chart"><span>視</span><span>力</span><span>表</span><span>清</span></div>
+      <svg viewBox="0 0 520 210" role="img" aria-label="眼鏡線條插圖">
+        <g fill="none" stroke="#eaf4f0" stroke-width="7" stroke-linecap="round">
+          <rect x="38" y="52" width="196" height="118" rx="52"/>
+          <rect x="286" y="52" width="196" height="118" rx="52"/>
+          <path d="M234 88 Q260 66 286 88" stroke="#f2c66d"/>
+          <path d="M38 78 L8 58 M482 78 L512 58"/>
+        </g>
+        <circle cx="136" cy="111" r="10" fill="#f2c66d"/>
+        <circle cx="384" cy="111" r="10" fill="#f2c66d"/>
+      </svg>
+      <div class="caption"><b>大學眼鏡行</b><span>大同路 92 號 · 46 年<br>同名不同店，只此一家</span></div>
+    </div>
+  </header>
+
+  <div class="check-strip">
+    <h2>找對店了嗎？</h2>
+    <div class="checks">
+      <span class="check"><i>✓</i>地址：大同路 92 號</span>
+      <span class="check"><i>✓</i>電話：03-5222323</span>
+      <span class="check"><i>✓</i>週日公休</span>
+      <span class="check"><i>✓</i>非眼科 · 非連鎖</span>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="sec-head">
+      <div class="kicker">老店故事</div>
+      <h2>46 年，只做一件事：把眼鏡配好</h2>
+      <p>沒有連鎖的招牌、沒有眼科的診間，就是一間在大同路上開了 46 年的眼鏡行。</p>
+    </div>
+    <div class="story">
+      <div>
+        <p>46 年是什麼概念？是當年來配第一副眼鏡的學生，現在帶著孩子一起來；是老客人不用開口，店裡就知道他習慣的鏡框寬度、鼻墊高度。</p>
+        <p>網路上搜尋「大學眼鏡」，先跳出來的多半是同名的連鎖店和眼科——<strong>我們常被淹沒，但老客人找得到路：大同路 92 號，電話 03-5222323。</strong>這也是為什麼老店需要一個自己的網站：讓新客人第一次搜尋，就找對店。</p>
+        <p>配眼鏡不是買現成品。度數準不準、瞳距量得細不細、鏡框壓不壓鼻樑，戴上一個月就知道。46 年來，我們靠的就是把這些小事做仔細。</p>
+        <p class="demo-note">＊本段為示範文案，正式上線時可換上老闆親述的開店故事與老照片。</p>
+      </div>
+      <div class="values">
+        <div class="value"><div class="num">01</div><div><h3>驗光不趕時間</h3><p>度數一格一格確認，試戴走一走、看遠看近都舒服了，再決定。</p></div></div>
+        <div class="value"><div class="num">02</div><div><h3>講清楚再配</h3><p>鏡片差異、保養方式、什麼情況該回來調整，先說明白，不推銷。</p></div></div>
+        <div class="value"><div class="num">03</div><div><h3>售後找得到人</h3><p>鏡框鬆了、鼻墊歪了，回大同路就好——老店就在這裡，不會搬走。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div class="kicker">驗光配鏡</div>
+      <h2>從驗光到交鏡，一步一步來</h2>
+      <p>以下為服務項目示範，實際服務內容與鏡片選擇請來店或來電確認。</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/></svg></div>
+        <h3>驗光檢查</h3><p>近視、散光、老花度數確認，配合用眼習慣（看螢幕、開車、閱讀）一起評估。</p></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 13h2M3 12 2 9M21 12l1-3"/></svg></div>
+        <h3>配鏡諮詢</h3><p>依臉型、度數深淺與日常使用情境，挑適合的鏡框尺寸與鏡片種類。</p></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg></div>
+        <h3>老花與多焦諮詢</h3><p>看手機開始要拿遠？老花鏡與多焦點鏡片的差異，來店慢慢比較再決定。</p></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>學生配鏡</h3><p>學生族群度數變化快，配鏡時一併提醒用眼習慣與定期回店複查的時機。</p></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.6 5L3 17.4V21h3.6l5.9-5.9a4 4 0 0 0 5-5.6l-2.8 2.8-2.4-.6-.6-2.4 2.8-1.8Z"/></svg></div>
+        <h3>鏡框調整與維修</h3><p>鏡腳鬆動、鼻墊更換、框面歪斜——戴不舒服就帶回來調整，先檢查再報價。</p></div>
+      <div class="svc"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 14 0 7 7 0 0 0-14 0Z"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+        <h3>預約驗光</h3><p>不想現場等，先選好時段再來。下方有完整的預約流程示範，正式版可接電話或 LINE 確認。</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><h3>預約或直接來店</h3><p>選時段預約，或營業時間內直接到大同路 92 號。</p></div>
+      <div class="step"><b>STEP 2</b><h3>驗光與試戴</h3><p>確認度數，試戴走動、看遠看近，舒服才算數。</p></div>
+      <div class="step"><b>STEP 3</b><h3>選框配片</h3><p>挑鏡框、選鏡片，價格與交期當場講清楚。</p></div>
+      <div class="step"><b>STEP 4</b><h3>取鏡與售後</h3><p>取鏡再微調一次；之後鬆了歪了，隨時回來。</p></div>
+    </div>
+  </section>
+
+  <section id="frames">
+    <div class="sec-head">
+      <div class="kicker">鏡框選品</div>
+      <h2>先看款式，來店再試戴</h2>
+      <p>以下為款式分類示範，實際庫存與品牌以店內為準；價格一律來店洽詢，不在網路上亂報。</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="鏡框分類"></div>
+    <div class="frame-grid" id="frameGrid"></div>
+    <p class="demo-note" style="margin-top:16px">＊正式上線可換上店內實際鏡框照片與品牌；示範版以線條圖呈現款式差異。</p>
+  </section>
+
+  <section id="booking">
+    <div class="booking">
+      <div class="booking-side">
+        <h2>預約驗光<br>先選好時段再來</h2>
+        <p>這是示範流程：選服務、選日期、選時段，三步完成。示範版不會收集或送出任何個人資料。</p>
+        <ul>
+          <li><i>✓</i>週一至週六 10:30–21:00 可預約</li>
+          <li><i>✓</i>週日公休，系統自動避開</li>
+          <li><i>✓</i>正式版可改接 LINE／電話確認，不用再來回私訊問時段</li>
+        </ul>
+      </div>
+      <div class="booking-main">
+        <div class="progress" id="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="step-label" id="stepLabel"></div>
+        <h3 id="stepTitle"></h3>
+        <div id="stepBody"></div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="booking-nav" id="bookingNav"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="sec-head">
+      <div class="kicker">店家資訊</div>
+      <h2>大同路 92 號，週日別白跑</h2>
+    </div>
+    <div class="info-grid">
+      <table class="hours" aria-label="營業時間">
+        <tr><td>週一至週五</td><td>10:30 – 21:00</td></tr>
+        <tr><td>週六</td><td>10:30 – 21:00</td></tr>
+        <tr class="closed"><td>週日</td><td>公休</td></tr>
+      </table>
+      <div class="contact-card">
+        <h3>大學眼鏡行</h3>
+        <p>📍 新竹市大同路 92 號</p>
+        <p>📞 <a href="tel:+88635222323">03-5222323</a></p>
+        <p>🕙 週一至週六 10:30–21:00 · 週日公休</p>
+        <p style="color:var(--muted);font-size:14.5px">提醒：本店為眼鏡行，非眼科診所；與連鎖「大學眼鏡」同名不同店，導航請認明大同路 92 號。</p>
+        <a class="btn btn-primary" href="tel:+88635222323">撥打 03-5222323</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <div class="kicker">常見問題</div>
+      <h2>先回答最常被問的</h2>
+    </div>
+    <details><summary>你們是連鎖的「大學眼鏡」嗎？</summary><p>不是。我們是新竹市大同路 92 號的「大學眼鏡行」，在地經營 46 年，只此一家，與連鎖品牌同名不同店，也不是眼科診所。</p></details>
+    <details><summary>驗光需要先預約嗎？</summary><p>營業時間內可以直接來店；想避開等候，建議先打電話 03-5222323 約時段。本頁的預約流程為示範，正式上線後可直接線上選時段。</p></details>
+    <details><summary>鏡框和鏡片多少錢？</summary><p>價格依鏡框款式、鏡片種類與度數而定，請來店試戴後洽詢，我們當場講清楚再決定，不用有壓力。</p></details>
+    <details><summary>週日有開嗎？</summary><p>週日公休。週一至週六 10:30–21:00 營業，別白跑一趟。</p></details>
+    <details><summary>舊眼鏡鬆了、歪了可以調整嗎？</summary><p>可以帶回來檢查調整；是否收費依狀況而定，先看過再跟您說明。</p></details>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>大學眼鏡行（示範網站）</b><br>新竹市大同路 92 號 · 03-5222323 · 週一至週六 10:30–21:00 · 週日公休</div>
+    <div>示範網站 · 非官方網站<br>本頁為網站設計示範，內容以店家確認為準；<br>非眼科診所，與連鎖「大學眼鏡」同名不同店。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- frames ---------- */
+  var FRAMES=[
+    {name:"經典圓框",cat:"round",catLabel:"圓框",tags:["復古","輕量"],desc:"圓潤線條修飾臉部角度，文青與日常穿搭都好配，高度數建議先來店評估鏡片厚度。",shape:"round"},
+    {name:"俐落方框",cat:"square",catLabel:"方框",tags:["上班族","俐落"],desc:"方正框型讓五官更立體，開會、見客戶都穩重，是許多老客人的固定選擇。",shape:"square"},
+    {name:"金屬細框",cat:"metal",catLabel:"金屬細框",tags:["輕盈","低調"],desc:"細金屬框幾乎無存在感，長時間配戴較不壓鼻樑，適合喜歡簡約風格的人。",shape:"thin"},
+    {name:"板材粗框",cat:"acetate",catLabel:"板材框",tags:["個性","耐用"],desc:"厚實板材存在感強、包覆性佳，高度數鏡片邊緣也較好修飾。",shape:"thick"},
+    {name:"眉型半框",cat:"metal",catLabel:"金屬細框",tags:["商務","半框"],desc:"上緣眉線、下緣無框，視野開闊又帶點正式感，老花與多焦配戴者常選。",shape:"brow"},
+    {name:"橢圓小框",cat:"round",catLabel:"圓框",tags:["小臉","秀氣"],desc:"小尺寸橢圓框比例精緻，臉型較小或度數較深的人戴起來更平衡。",shape:"oval"}
+  ];
+  function frameSVG(shape){
+    var s='stroke="var(--brand)" fill="none" stroke-linecap="round"';
+    var lens={
+      round:'<circle cx="80" cy="55" r="38" stroke-width="6"/><circle cx="200" cy="55" r="38" stroke-width="6"/>',
+      square:'<rect x="38" y="22" width="86" height="66" rx="12" stroke-width="6"/><rect x="156" y="22" width="86" height="66" rx="12" stroke-width="6"/>',
+      thin:'<rect x="40" y="26" width="82" height="58" rx="20" stroke-width="3"/><rect x="158" y="26" width="82" height="58" rx="20" stroke-width="3"/>',
+      thick:'<rect x="36" y="20" width="90" height="70" rx="16" stroke-width="11"/><rect x="154" y="20" width="90" height="70" rx="16" stroke-width="11"/>',
+      brow:'<path d="M40 34 Q81 20 122 34 L118 78 Q81 92 44 78 Z" stroke-width="3"/><path d="M158 34 Q199 20 240 34 L236 78 Q199 92 162 78 Z" stroke-width="3"/><path d="M38 32 Q81 16 124 32 M156 32 Q199 16 242 32" stroke-width="8"/>',
+      oval:'<ellipse cx="82" cy="55" rx="40" ry="30" stroke-width="5"/><ellipse cx="198" cy="55" rx="40" ry="30" stroke-width="5"/>'
+    }[shape];
+    return '<svg viewBox="0 0 280 110" aria-hidden="true"><g '+s+'>'+lens+
+      '<path d="M122 44 Q140 34 158 44" stroke-width="5"/><path d="M40 40 L16 30 M240 40 L264 30" stroke-width="5"/></g></svg>';
+  }
+  var CATS=[["all","全部款式"],["round","圓框"],["square","方框"],["metal","金屬細框"],["acetate","板材框"]];
+  var filtersEl=document.getElementById("filters"),gridEl=document.getElementById("frameGrid"),activeCat="all";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");b.className="filter";b.type="button";b.textContent=c[1];
+    b.setAttribute("aria-pressed",c[0]==="all"?"true":"false");
+    b.addEventListener("click",function(){activeCat=c[0];
+      Array.prototype.forEach.call(filtersEl.children,function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");renderFrames();});
+    filtersEl.appendChild(b);
+  });
+  function renderFrames(){
+    gridEl.innerHTML="";
+    FRAMES.filter(function(f){return activeCat==="all"||f.cat===activeCat}).forEach(function(f){
+      var card=document.createElement("article");card.className="frame";
+      card.innerHTML='<div class="art">'+frameSVG(f.shape)+'</div><h3>'+f.name+'</h3>'+
+        '<div class="tags"><span class="tag">'+f.catLabel+'</span>'+f.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'+
+        '<p>'+f.desc+'</p><div class="row"><span class="price">價格洽詢</span>'+
+        '<button type="button" class="pick">帶著這款預約</button></div>';
+      card.querySelector(".pick").addEventListener("click",function(){
+        booking.frame=f.name;
+        document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+        if(booking.step===4){booking.step=1;renderBooking();}
+      });
+      gridEl.appendChild(card);
+    });
+  }
+
+  /* ---------- booking ---------- */
+  var SERVICES=[
+    {id:"full",name:"驗光＋配鏡",desc:"完整驗光，順便挑框配鏡"},
+    {id:"check",name:"只驗光諮詢",desc:"先確認度數，再決定要不要配"},
+    {id:"presbyopia",name:"老花／多焦諮詢",desc:"看近吃力，比較老花與多焦"},
+    {id:"repair",name:"調整／維修",desc:"鏡框鬆了、歪了、換鼻墊"}
+  ];
+  var SLOTS=["10:30","11:30","13:30","14:30","15:30","16:30","17:30","18:30","19:30","20:00"];
+  var WEEK=["日","一","二","三","四","五","六"];
+  var booking={step:1,service:null,date:null,slot:null,frame:null};
+  var stepLabel=document.getElementById("stepLabel"),stepTitle=document.getElementById("stepTitle"),
+      stepBody=document.getElementById("stepBody"),navEl=document.getElementById("bookingNav"),
+      errEl=document.getElementById("err"),progressEl=document.getElementById("progress");
+
+  function nextDays(n){
+    var out=[],d=new Date();d.setHours(0,0,0,0);
+    for(var i=0;i<n;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push(x);}
+    return out;
+  }
+  function fmtDate(d){return (d.getMonth()+1)+"/"+d.getDate()+"（週"+WEEK[d.getDay()]+"）";}
+  function slotFull(date,slot){
+    var seed=date.getFullYear()*372+(date.getMonth()+1)*31+date.getDate();
+    var h=seed*7+SLOTS.indexOf(slot)*13;
+    return h%5===0;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function renderBooking(){
+    errEl.textContent="";
+    Array.prototype.forEach.call(progressEl.children,function(s,i){
+      s.className=i<booking.step?"on":"";});
+    navEl.innerHTML="";stepBody.innerHTML="";
+    var titles={1:"想預約哪種服務？",2:"選一天來店",3:"選一個時段",4:"確認預約內容"};
+    stepLabel.textContent="預約驗光（示範）· 第 "+booking.step+" / 4 步";
+    stepTitle.textContent=titles[booking.step];
+
+    if(booking.step===1){
+      var g=document.createElement("div");g.className="opt-grid";
+      SERVICES.forEach(function(s){
+        var b=document.createElement("button");b.type="button";b.className="opt";
+        b.setAttribute("aria-pressed",booking.service===s.id?"true":"false");
+        b.innerHTML=esc(s.name)+"<small>"+esc(s.desc)+"</small>";
+        b.addEventListener("click",function(){booking.service=s.id;renderBooking();});
+        g.appendChild(b);
+      });
+      stepBody.appendChild(g);
+      if(booking.frame){
+        var note=document.createElement("p");note.className="demo-note";note.style.marginTop="14px";
+        note.textContent="已帶入想試戴的款式："+booking.frame+"（來店時提醒店員即可）";
+        stepBody.appendChild(note);
+      }
+    }
+    if(booking.step===2){
+      var dg=document.createElement("div");dg.className="date-grid";
+      nextDays(8).forEach(function(d,i){
+        var b=document.createElement("button");b.type="button";b.className="date-opt";
+        var closed=d.getDay()===0;
+        var label=i===0?"今天":(i===1?"明天":"週"+WEEK[d.getDay()]);
+        b.innerHTML=label+"<small>"+(d.getMonth()+1)+"/"+d.getDate()+(closed?" · 公休":"")+"</small>";
+        b.disabled=closed;
+        b.setAttribute("aria-pressed",booking.date&&booking.date.getTime()===d.getTime()?"true":"false");
+        b.addEventListener("click",function(){booking.date=d;booking.slot=null;renderBooking();});
+        dg.appendChild(b);
+      });
+      stepBody.appendChild(dg);
+      var n=document.createElement("p");n.className="demo-note";n.style.marginTop="12px";
+      n.textContent="週日公休，已自動無法選取。";stepBody.appendChild(n);
+    }
+    if(booking.step===3){
+      var sg=document.createElement("div");sg.className="slot-grid";
+      SLOTS.forEach(function(t){
+        var b=document.createElement("button");b.type="button";b.className="slot";
+        var full=slotFull(booking.date,t);
+        b.innerHTML=t+(full?"<small>已約滿（示範）</small>":"<small>可預約</small>");
+        b.disabled=full;
+        b.setAttribute("aria-pressed",booking.slot===t?"true":"false");
+        b.addEventListener("click",function(){booking.slot=t;renderBooking();});
+        sg.appendChild(b);
+      });
+      stepBody.appendChild(sg);
+      var n2=document.createElement("p");n2.className="demo-note";n2.style.marginTop="12px";
+      n2.textContent=fmtDate(booking.date)+" · 營業時間 10:30–21:00，時段狀態為示範。";
+      stepBody.appendChild(n2);
+    }
+    if(booking.step===4){
+      var svc=SERVICES.filter(function(s){return s.id===booking.service})[0];
+      var dl=document.createElement("dl");dl.className="summary";
+      dl.innerHTML="<div><dt>服務</dt><dd>"+esc(svc.name)+"</dd></div>"+
+        "<div><dt>日期</dt><dd>"+fmtDate(booking.date)+"</dd></div>"+
+        "<div><dt>時段</dt><dd>"+esc(booking.slot)+"</dd></div>"+
+        (booking.frame?"<div><dt>想試戴</dt><dd>"+esc(booking.frame)+"</dd></div>":"")+
+        "<div><dt>地點</dt><dd>新竹市大同路 92 號</dd></div>";
+      stepBody.appendChild(dl);
+      var n3=document.createElement("p");n3.className="demo-note";n3.style.marginTop="14px";
+      n3.textContent="示範版不收集姓名與電話，也不會真的送出預約。正式版按下確認後，可自動傳到店家的 LINE 或由店家電話回覆確認。";
+      stepBody.appendChild(n3);
+    }
+
+    if(booking.step>1){
+      var back=document.createElement("button");back.type="button";back.className="btn btn-ghost";back.textContent="← 上一步";
+      back.addEventListener("click",function(){booking.step--;renderBooking();});
+      navEl.appendChild(back);
+    }
+    var next=document.createElement("button");next.type="button";next.className="btn btn-primary";
+    next.textContent=booking.step===4?"確認預約（示範）":"下一步 →";
+    next.addEventListener("click",function(){
+      if(booking.step===1&&!booking.service){errEl.textContent="請先選一種服務。";return;}
+      if(booking.step===2&&!booking.date){errEl.textContent="請先選一天（週日公休）。";return;}
+      if(booking.step===3&&!booking.slot){errEl.textContent="請先選一個時段。";return;}
+      if(booking.step<4){booking.step++;renderBooking();return;}
+      showDone();
+    });
+    navEl.appendChild(next);
+  }
+  function showDone(){
+    var svc=SERVICES.filter(function(s){return s.id===booking.service})[0];
+    stepLabel.textContent="預約驗光（示範）· 完成";
+    stepTitle.textContent="示範預約完成";
+    Array.prototype.forEach.call(progressEl.children,function(s){s.className="on";});
+    stepBody.innerHTML='<div class="done"><div class="big">✓</div>'+
+      '<p style="font-size:17px;margin:0 0 8px"><b>'+fmtDate(booking.date)+" "+esc(booking.slot)+"</b> · "+esc(svc.name)+"</p>"+
+      '<p style="color:var(--muted);margin:0">這是示範流程，沒有真的預約、也沒有收集資料。<br>正式上線後，客人選完時段，店家就能直接收到通知。</p></div>';
+    errEl.textContent="";navEl.innerHTML="";
+    var again=document.createElement("button");again.type="button";again.className="btn btn-ghost";again.textContent="重新體驗一次";
+    again.addEventListener("click",function(){
+      booking={step:1,service:null,date:null,slot:null,frame:null};renderBooking();});
+    var call=document.createElement("a");call.className="btn btn-primary";call.href="tel:+88635222323";call.textContent="打電話給店家";
+    navEl.appendChild(again);navEl.appendChild(call);
+  }
+
+  renderFrames();
+  renderBooking();
+})();
+</script>
+</body>
+</html>
