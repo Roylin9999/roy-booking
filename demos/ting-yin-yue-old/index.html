@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聽音樂工作室｜Ting Music Studio 示範網站</title>
+<meta name="description" content="聽音樂工作室 網站設計示範，非官方網站。">
+<style>
+:root{--bg:#f6f3ec;--panel:#ffffff;--accent:#c9a227;--accent-d:#8c6d1f;--ink:#33291a;--muted:#7d7261}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px}
+.demo-bar{position:sticky;top:0;z-index:9;background:var(--accent-d);color:#fff;text-align:center;padding:10px 16px;font-weight:900;letter-spacing:.06em}
+.demo-bar small{display:block;font-weight:600;font-size:13px;letter-spacing:0}
+header{padding:64px 20px 48px;text-align:center}
+.icon{font-size:52px}.eyebrow{color:var(--accent-d);font-weight:900;letter-spacing:.3em;font-size:13px;margin-top:8px}
+h1{font-size:clamp(36px,8vw,58px);line-height:1.2;margin:10px 0 4px;font-weight:900}
+.tagline{font-size:clamp(18px,4vw,23px);font-weight:800;color:var(--accent-d)}
+.intro{color:var(--muted);max-width:640px;margin:14px auto 0}
+.btn{display:inline-block;background:var(--accent-d);color:#fff;text-decoration:none;font-weight:900;padding:14px 32px;border-radius:999px;border:none;cursor:pointer;font-size:17px;margin-top:26px}
+main{max-width:960px;margin:0 auto;padding:0 20px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0 48px}
+.card{background:var(--panel);border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.card .ci{font-size:32px}.card h3{margin:8px 0 4px}.card p{color:var(--muted);font-size:15px}
+h2{font-size:28px;font-weight:900;margin-bottom:6px}.note{color:var(--muted);margin-bottom:18px}
+form{background:var(--panel);border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+label{display:block;font-weight:800;margin:16px 0 6px}
+select,input{width:100%;padding:12px 14px;border:2px solid #e3e3e3;border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{padding:10px 18px;border:2px solid var(--accent);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px}
+.slot.on{background:var(--accent-d);color:#fff;border-color:var(--accent-d)}
+#result{display:none;background:#eaf7ee;border:2px solid #57a773;border-radius:16px;padding:18px;margin-top:20px;font-weight:700}
+#err{display:none;color:#c0392b;font-weight:800;margin-top:14px}
+.info{margin-top:48px;background:var(--panel);border-radius:20px;padding:26px}
+.info div{padding:8px 0;border-bottom:1px solid #eee}.info b{color:var(--accent-d);margin-right:12px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 20px 44px}
+</style></head><body>
+<div class="demo-bar">示範網站・非官方網站<small>此為網站設計雛形示意，內容與價格以店家正式公告為準</small></div>
+<header><div class="icon">🎹</div><div class="eyebrow">Ting Music Studio</div><h1>聽音樂工作室</h1>
+<div class="tagline">透過樂器，讓小朋友感受音樂的美好</div><p class="intro">3 歲幼兒啟蒙到成人，鋼琴、小提琴、大提琴、長笛個別教學；體驗預約與空間租借，線上一次完成。</p>
+<a class="btn" href="#book">預約體驗／租借</a></header>
+<main>
+<section class="grid"><div class="card"><div class="ci">🎹</div><h3>個別教學</h3><p>鋼琴｜小提琴｜大提琴｜長笛，一對一上課。</p></div><div class="card"><div class="ci">🐿️</div><h3>幼兒啟蒙</h3><p>3 歲起音樂啟蒙，慢慢愛上樂器。</p></div><div class="card"><div class="ci">🏅</div><h3>檢定・升學</h3><p>英國皇家檢定、音樂班升學指導。</p></div><div class="card"><div class="ci">🎼</div><h3>空間租借</h3><p>琴房與音樂會空間租借洽詢。</p></div></section>
+<section id="book"><h2>預約體驗／租借</h2><p class="note">選項目與希望時段，送出後由工作室與您確認（示範流程）。</p>
+<form id="bookForm">
+<label for="service">選擇項目</label><select id="service"><option>鋼琴體驗</option><option>小提琴體驗</option><option>大提琴體驗</option><option>長笛體驗</option><option>幼兒啟蒙諮詢</option><option>琴房租借</option><option>音樂會空間租借</option></select>
+<label for="date">希望日期</label><input type="date" id="date">
+<label>希望時段</label><div class="slots" id="slots">
+<button type="button" class="slot" data-slot="上午">上午</button>
+<button type="button" class="slot" data-slot="下午">下午</button>
+<button type="button" class="slot" data-slot="晚上">晚上</button></div>
+<label for="cname">您的稱呼</label><input id="cname" placeholder="例如：王小姐">
+<label for="contact">聯絡方式（電話或 LINE ID）</label><input id="contact" placeholder="方便店家與您確認">
+<button class="btn" type="submit">送出預約</button>
+<div id="err"></div><div id="result"></div>
+</form></section>
+<section class="info"><h2>店家資訊</h2><div><b>地址</b>新竹市龍山東路272號</div><div><b>電話</b>0911-977097</div><div><b>師資</b>專業師資・演奏碩士</div><div><b>價格</b>課程與租借價格洽詢</div></section>
+</main>
+<footer>聽音樂工作室 示範網站・非官方網站<br>價格洽詢，正式內容以店家公告為準</footer>
+<script>
+var slot="";
+var slotBtns=document.querySelectorAll(".slot");
+slotBtns.forEach(function(b){b.addEventListener("click",function(){slot=b.getAttribute("data-slot");slotBtns.forEach(function(x){x.classList.remove("on")});b.classList.add("on");});});
+document.getElementById("bookForm").addEventListener("submit",function(e){
+e.preventDefault();
+var service=document.getElementById("service").value;
+var date=document.getElementById("date").value;
+var cname=document.getElementById("cname").value.trim();
+var contact=document.getElementById("contact").value.trim();
+var err=document.getElementById("err");var res=document.getElementById("result");
+if(!date||!slot||!cname||!contact){err.textContent="請填完日期、時段、稱呼與聯絡方式喔";err.style.display="block";res.style.display="none";return;}
+err.style.display="none";
+res.textContent="✅ 預約已送出（示範）："+cname+"・"+service+"・"+date+" "+slot+"，店家會透過 "+contact+" 與您確認。";
+res.style.display="block";
+});
+</script></body></html>
