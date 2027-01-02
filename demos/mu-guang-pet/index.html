@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慕光森林寵物美容生活旅館｜竹北寵物美容・住宿・夜間保母｜網站設計示範</title><meta name="description" content="慕光森林寵物美容生活旅館網站設計示範，非官方網站。竹北貓狗美容、造型、SPA、住宿與寵物夜間保母，KCT A級美容師駐店，線上預約詢問。價格洽詢。">
+<meta property="og:title" content="慕光森林寵物美容生活旅館｜竹北寵物美容・住宿・夜間保母｜網站設計示範"><meta property="og:description" content="慕光森林寵物美容生活旅館網站設計示範，非官方網站。竹北貓狗美容、造型、SPA、住宿與寵物夜間保母，KCT A級美容師駐店，線上預約詢問。"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4f7ef;--paper:#fdfef9;--main:#6b8f5e;--dark:#47663d;--accent:#d9a441;--soft:#e6efdc;--ink:#2e3628;--muted:#71806a;--line:#dbe6cf;--display:'Noto Serif TC';--radius:20px;--shadow:rgba(90,110,80,.22)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{max-width:100%}
+.demo-bar{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--bg);text-align:center;padding:9px 16px;font-weight:900;letter-spacing:.14em;font-size:14px}
+.demo-bar small{display:block;font-weight:500;letter-spacing:.02em;font-size:12.5px;opacity:.88}
+nav{position:sticky;top:52px;z-index:55;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(18px,5vw,56px);background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display),serif;font-weight:900;font-size:22px;color:var(--dark)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-weight:700;font-size:15px}
+.nav-links a:hover{color:var(--main)}
+.btn{display:inline-block;background:var(--main);color:#fff;font-weight:900;padding:13px 30px;border-radius:999px;box-shadow:0 10px 24px var(--shadow);transition:.2s;border:none;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:var(--dark)}
+.btn.ghost{background:transparent;color:var(--dark);border:2px solid var(--main);box-shadow:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:clamp(44px,7vw,88px) clamp(18px,5vw,56px);max-width:1240px;margin:0 auto}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--dark);font-weight:900;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:.08em;margin-bottom:18px}
+h1{font-family:var(--display),serif;font-size:clamp(36px,5.2vw,60px);line-height:1.25;font-weight:900}
+h1 em{font-style:normal;color:var(--main)}
+.hero p.lead{margin:22px 0 30px;font-size:19px;color:var(--muted);max-width:34em}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 24px 50px var(--shadow)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badge{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:700;font-size:14.5px}
+.badge b{color:var(--main)}
+section{padding:clamp(44px,6vw,76px) clamp(18px,5vw,56px);max-width:1240px;margin:0 auto}
+.sec-head{max-width:760px;margin-bottom:36px}
+.sec-head .eyebrow{margin-bottom:12px}
+h2{font-family:var(--display),serif;font-size:clamp(28px,3.6vw,42px);line-height:1.35;font-weight:900}
+h2 em{font-style:normal;color:var(--main)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:17.5px}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 12px 30px var(--shadow)}
+.card .icon{width:58px;height:58px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.card h3{font-size:20px;font-weight:900;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.card .tag{display:inline-block;margin-top:14px;background:var(--soft);color:var(--dark);font-weight:800;font-size:13.5px;padding:4px 12px;border-radius:999px}
+.pain-wrap{background:var(--ink);color:var(--bg);border-radius:calc(var(--radius) + 10px);padding:clamp(30px,4vw,52px)}
+.pain-wrap h2{color:#fff}.pain-wrap .sec-head p{color:rgba(255,255,255,.75)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pain-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:24px}
+.pain-card h3{font-size:18px;margin-bottom:8px}
+.pain-card p{color:rgba(255,255,255,.78);font-size:15px}
+.pain-card .fix{margin-top:14px;color:var(--accent);font-weight:800;font-size:15px}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.work .art{height:190px;display:flex;align-items:center;justify-content:center}
+.work .meta{padding:18px 22px}
+.work h3{font-size:18px;font-weight:900}
+.work p{color:var(--muted);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.step .num{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:var(--main);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.who .card{display:flex;gap:18px;align-items:flex-start}
+.who .icon{flex:none;margin:0}
+form.book{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);padding:clamp(26px,4vw,44px);box-shadow:0 20px 44px var(--shadow)}
+form.book label{font-weight:900;display:block;margin:20px 0 10px}
+form.book label:first-child{margin-top:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+form.book input,form.book select,form.book textarea{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.summary{display:none;margin-top:24px;background:var(--soft);border-radius:16px;padding:20px 24px;font-weight:700;white-space:pre-line}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px}
+.faq summary{font-weight:900;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin-top:10px;font-size:15.5px}
+.cta{background:linear-gradient(135deg,var(--main),var(--dark));color:#fff;border-radius:calc(var(--radius) + 10px);text-align:center;padding:clamp(40px,6vw,68px) 24px}
+.cta h2{color:#fff}.cta p{opacity:.92;margin:16px auto 28px;max-width:36em}
+.cta .btn{background:#fff;color:var(--dark)}
+footer{padding:44px clamp(18px,5vw,56px);border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.g3,.pain-grid,.works{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:600px){.g3,.g2,.pain-grid,.works,.who,.frow{grid-template-columns:1fr}.steps{grid-template-columns:1fr}nav{top:64px}}
+
+.info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.info-list{list-style:none}
+.info-list li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.info-list li:last-child{border-bottom:none}
+.info-list b{flex:none;width:110px;color:var(--dark)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{border-radius:var(--radius);height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:900;border:1px solid var(--line)}
+.tile span{font-size:52px}.tile small{font-size:14px;opacity:.85}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare .card ul{list-style:none;margin-top:12px}
+.compare .card li{padding:9px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:15.5px}
+.compare .card li:last-child{border-bottom:none}
+@media(max-width:900px){.info-grid,.compare{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="demo-bar">示範網站・非官方網站<small>這是網站設計概念示範，內容與價格以店家正式公布為準</small></div>
+<nav><a class="logo" href="#top">慕光森林 <span>寵物旅館</span></a><div class="nav-links"><a href="#services">服務項目</a><a href="#works">環境與日常</a><a href="#process">流程</a><a href="#faq">常見問題</a></div><a class="btn" href="#book">預約詢問</a></nav>
+<header class="hero" id="top"><div><span class="eyebrow">竹北・KCT A級美容師駐店</span><h1>出門在外，<br>毛孩也有<em>森林小屋</em></h1><p class="lead">慕光森林把美容、SPA、住宿與夜間保母放在同一頁：服務有哪些、環境長什麼樣、怎麼預約，家長不用打電話問半天，先看懂再約。</p>
+<div class="hero-cta"><a class="btn" href="#book">預約詢問</a><a class="btn ghost" href="#services">先看服務項目</a></div>
+<div class="badges"><div class="badge"><b>4.7</b> 分・94 則評價</div><div class="badge"><b>KCT A級</b> 美容師</div><div class="badge">貓狗都歡迎</div><div class="badge">竹北光明九路</div></div></div>
+<div class="hero-art"><svg viewBox="0 0 520 380" role="img" aria-label="寵物旅館插圖"><rect width="520" height="380" rx="24" fill="#e6efdc"/><circle cx="80" cy="70" r="40" fill="#d9a441" opacity=".5"/><path d="M110 320 V180 L260 90 L410 180 V320Z" fill="#fff" stroke="#6b8f5e" stroke-width="7" stroke-linejoin="round"/><path d="M85 190 L260 80 L435 190" stroke="#6b8f5e" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="225" y="235" width="70" height="85" rx="30" fill="#d9a441"/><circle cx="165" cy="215" r="26" fill="#e6efdc" stroke="#6b8f5e" stroke-width="5"/><circle cx="355" cy="215" r="26" fill="#e6efdc" stroke="#6b8f5e" stroke-width="5"/><path d="M150 300 q14-26 30 0 M340 300 q14-26 30 0" stroke="#6b8f5e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 345 h400" stroke="#6b8f5e" stroke-width="8" stroke-linecap="round" opacity=".4"/></svg></div></header>
+
+<section><div class="pain-wrap"><div class="sec-head"><span class="eyebrow">為什麼需要一個網站</span><h2>評價這麼好，<em>卻很難被找到</em></h2><p>Google 評分 4.7 分，但 IG 粉絲很少、預約只能打電話或 FB 私訊。新家長想先看環境與服務，找不到一個完整的地方。</p></div>
+<div class="pain-grid"><div class="pain-card"><h3>預約只能打電話</h3><p>上班時間不方便打電話，FB 私訊又怕漏看。</p><div class="fix">→ 線上表單隨時送出</div></div><div class="pain-card"><h3>服務項目看不全</h3><p>美容、SPA、住宿、夜間保母散在貼文裡，拼不出全貌。</p><div class="fix">→ 服務一頁列清楚</div></div><div class="pain-card"><h3>環境照片不好找</h3><p>想先看住宿環境再決定，照片埋在舊貼文裡。</p><div class="fix">→ 環境專區隨時看</div></div></div></div></section>
+
+<section id="services"><div class="sec-head"><span class="eyebrow">服務項目</span><h2>美容、住宿、保母，<em>一次照顧好</em></h2><p>從洗澡造型到過夜住宿，毛孩的需求在慕光森林都能被接住。</p></div>
+<div class="grid g3"><div class="card"><div class="icon">🛁</div><h3>貓狗美容洗浴</h3><p>溫和洗浴與基礎護理，讓毛孩舒服回家。</p><span class="tag">美容</span></div><div class="card"><div class="icon">✂️</div><h3>造型修剪</h3><p>KCT A級美容師駐店，依品種與毛況設計造型。</p><span class="tag">造型</span></div><div class="card"><div class="icon">🌿</div><h3>SPA 護理</h3><p>放鬆舒緩的 SPA 流程，適合需要細心照顧的毛孩。</p><span class="tag">SPA</span></div><div class="card"><div class="icon">🏠</div><h3>寵物住宿</h3><p>出差旅遊時，毛孩有安心過夜的地方。</p><span class="tag">住宿</span></div><div class="card"><div class="icon">🌙</div><h3>夜間保母</h3><p>晚歸或臨時有事，夜間也有人照顧。</p><span class="tag">保母</span></div><div class="card"><div class="icon">🐱</div><h3>貓咪專屬照顧</h3><p>貓狗分開照顧，減少貓咪的緊張感。</p><span class="tag">貓咪</span></div></div></section>
+
+<section id="works"><div class="sec-head"><span class="eyebrow">環境與日常</span><h2>先看環境，<em>再放心託付</em></h2><p>把住宿空間、美容日常與毛孩笑臉放在網站上，家長看完更安心。</p></div>
+<div class="works"><div class="work"><div class="art" style="background:linear-gradient(135deg,#e6efdc,#d9a441)"><span style="font-size:74px">🏡</span></div><div class="meta"><h3>住宿空間</h3><p>乾淨明亮的休息區，毛孩睡得安穩。</p></div></div><div class="work"><div class="art" style="background:linear-gradient(135deg,#d9a441,#6b8f5e)"><span style="font-size:74px">🫧</span></div><div class="meta"><h3>美容日常</h3><p>洗浴與吹整的細心過程。</p></div></div><div class="work"><div class="art" style="background:linear-gradient(135deg,#6b8f5e,#e6efdc)"><span style="font-size:74px">🐶</span></div><div class="meta"><h3>毛孩笑臉</h3><p>住過的毛孩，回家都開開心心。</p></div></div></div></section>
+
+<section id="process"><div class="sec-head"><span class="eyebrow">預約流程</span><h2>預約不用打電話，<em>表單就好</em></h2><p>選項目與日期送出，店家確認後回覆您，不用在上班時間打電話。</p></div>
+<div class="steps"><div class="step"><div class="num">1</div><h3>選項目</h3><p>美容、住宿或夜間保母</p></div><div class="step"><div class="num">2</div><h3>填表單</h3><p>日期、毛孩資料與聯絡方式</p></div><div class="step"><div class="num">3</div><h3>店家確認</h3><p>確認名額與注意事項</p></div><div class="step"><div class="num">4</div><h3>送毛孩來</h3><p>依約定時間到店</p></div><div class="step"><div class="num">5</div><h3>安心接回</h3><p>洗香香或住好住滿回家</p></div></div></section>
+
+<section><div class="sec-head"><span class="eyebrow">適合這樣的你</span><h2>這樣的家長，<em>最需要慕光</em></h2><p>忙碌的生活裡，毛孩的照顧有人接手，就是最大的安心。</p></div>
+<div class="who"><div class="card"><div class="icon">✈️</div><div><h3>常出差旅遊的家長</h3><p>住宿與夜間保母，出門不用拜託親友。</p></div></div><div class="card"><div class="icon">💼</div><div><h3>上班族家長</h3><p>線上表單預約，不用打電話排隊。</p></div></div><div class="card"><div class="icon">🐱</div><div><h3>貓咪家長</h3><p>貓咪專屬照顧，減少緊張與壓力。</p></div></div><div class="card"><div class="icon">🎀</div><div><h3>在意造型的家長</h3><p>A級美容師駐店，造型有水準。</p></div></div></div></section>
+
+<section id="book"><div class="sec-head"><span class="eyebrow">線上詢問</span><h2>先詢問，<em>確認好再送毛孩來</em></h2><p>填好送出，店家收到後會再與您確認細節與時間。價格依項目與需求洽詢，不用先付款。</p></div>
+<form class="book" id="bookForm">
+<label>想詢問的項目</label><div class="chips" id="svcChips"><button type="button" class="chip on">美容洗浴</button><button type="button" class="chip">造型修剪</button><button type="button" class="chip">SPA</button><button type="button" class="chip">住宿</button><button type="button" class="chip">夜間保母</button></div>
+<div class="frow"><div><label for="fDate">希望日期</label><input type="date" id="fDate"></div>
+<div><label>希望時段</label><div class="chips" id="slotChips"><button type="button" class="chip on">上午</button><button type="button" class="chip">下午</button><button type="button" class="chip">晚上</button></div></div></div>
+<div class="frow"><div><label for="fName">姓名</label><input id="fName" placeholder="怎麼稱呼您"></div>
+<div><label for="fPhone">聯絡電話</label><input id="fPhone" type="tel" placeholder="09xx-xxx-xxx"></div></div>
+<label for="fNote">想先告訴店家的事</label><textarea id="fNote" rows="3" placeholder="例如：狗狗 8 公斤，想預約住宿兩晚"></textarea>
+<p style="margin-top:22px"><button class="btn" type="submit">送出詢問</button></p>
+<div class="summary" id="summary"></div></form></section>
+
+<section id="faq" class="faq"><div class="sec-head"><span class="eyebrow">常見問題</span><h2>先看這裡，<em>少來回幾次訊息</em></h2><p>正式網站上線後，這些答案店家都能自己更新，不用再等私訊回覆。</p></div>
+<details><summary>營業時間是？</summary><p>9:30–17:00，每週二、週三公休，住宿接送時間確認時說明。</p></details><details><summary>貓狗會分開照顧嗎？</summary><p>會分開安排，減少貓咪緊張，細節可於表單備註詢問。</p></details><details><summary>住宿需要帶什麼？</summary><p>建議帶平常的飼料與熟悉的用品，確認時會提醒。</p></details><details><summary>怎麼收費？</summary><p>依體型、毛況與住宿天數不同，價格洽詢。</p></details><details><summary>可以先參觀環境嗎？</summary><p>歡迎先表單詢問，安排適合的時間參觀。</p></details></section>
+
+
+<section><div class="sec-head"><span class="eyebrow">更多畫面</span><h2>走進慕光森林寵物美容生活旅館，<em>先感受氛圍</em></h2><p>正式網站上線後，這裡會放店家的真實照片：環境、作品與日常，讓第一次認識的客人先有畫面、再決定預約。</p></div>
+<div class="gallery"><div class="tile" style="background:#e6efdc"><span>🏡</span><small>住宿空間</small></div><div class="tile" style="background:#fdfef9"><span>🫧</span><small>美容日常</small></div><div class="tile" style="background:#e6efdc"><span>🐶</span><small>毛孩笑臉</small></div><div class="tile" style="background:#fdfef9"><span>🛁</span><small>貓狗美容洗浴</small></div></div></section>
+<section><div class="sec-head"><span class="eyebrow">有網站之後</span><h2>客人找得到，<em>店家也省時間</em></h2><p>社群適合分享日常，網站負責把重要資訊整理好。兩邊互相導流，客人不用在貼文裡大海撈針。</p></div>
+<div class="compare">
+<div class="card"><h3>只有社群的時候</h3><ul><li>服務與價格要私訊才知道</li><li>舊貼文被新貼文埋住，客人找不到</li><li>預約來回傳訊息，忙起來容易漏回</li><li>沒有追蹤的人，很難認識店家</li></ul></div>
+<div class="card"><h3>有網站之後</h3><ul><li>服務、作品、須知一頁看懂</li><li>Google 搜尋得到，新客人自己找上門</li><li>表單一次填好，店家確認更有效率</li><li>社群貼文放連結，資訊永遠是最新版</li></ul></div>
+</div></section>
+<section><div class="sec-head"><span class="eyebrow">店家資訊</span><h2>來之前，<em>先知道這些</em></h2><p>地址、時間與聯絡方式整理在一頁，客人不用再私訊問基本問題。</p></div>
+<div class="info-grid">
+<div class="card"><ul class="info-list">
+<li><b>店名</b><span>慕光森林寵物美容生活旅館</span></li>
+<li><b>地址</b><span>新竹縣竹北市光明九路363號</span></li>
+<li><b>服務</b><span>竹北寵物美容・住宿・夜間保母</span></li>
+<li><b>預約方式</b><span>線上表單詢問，店家確認後聯絡</span></li>
+<li><b>價格</b><span>依項目與需求洽詢，確認時清楚說明</span></li>
+</ul></div>
+<div class="card"><h3>第一次來的客人</h3><p>先看服務項目與作品，再填表單詢問。表單送出不用先付款，店家確認細節後，再決定要不要預約，完全沒有壓力。</p><p style="margin-top:14px"><a class="btn" href="#book">預約詢問</a></p></div>
+</div></section>
+
+<section class="detail-notes"><div class="sec-head"><span class="eyebrow">服務細節</span><h2>預約前先了解，<em>到店更安心</em></h2><p>把客人最常問的細節先寫清楚，是網站最省時間的地方。以下以熱門項目為例，正式版由店家確認內容後上線。</p></div>
+<div class="grid g3"><div class="card"><div class="icon">🛁</div><h3>貓狗美容洗浴・詳細說明</h3><p>溫和洗浴與基礎護理，讓毛孩舒服回家。正式網站上線後，這裡會補上店家的實際內容：適合對象、進行方式、注意事項與常見疑問，讓客人在預約前就先了解清楚，減少來回私訊的時間。價格依實際需求洽詢，確認時會逐項說明，不會有隱藏費用。</p><span class="tag">美容</span></div><div class="card"><div class="icon">✂️</div><h3>造型修剪・詳細說明</h3><p>KCT A級美容師駐店，依品種與毛況設計造型。正式網站上線後，這裡會補上店家的實際內容：適合對象、進行方式、注意事項與常見疑問，讓客人在預約前就先了解清楚，減少來回私訊的時間。價格依實際需求洽詢，確認時會逐項說明，不會有隱藏費用。</p><span class="tag">造型</span></div><div class="card"><div class="icon">🌿</div><h3>SPA 護理・詳細說明</h3><p>放鬆舒緩的 SPA 流程，適合需要細心照顧的毛孩。正式網站上線後，這裡會補上店家的實際內容：適合對象、進行方式、注意事項與常見疑問，讓客人在預約前就先了解清楚，減少來回私訊的時間。價格依實際需求洽詢，確認時會逐項說明，不會有隱藏費用。</p><span class="tag">SPA</span></div></div></section>
+<section><div class="pain-wrap"><div class="sec-head"><span class="eyebrow">給店家的話</span><h2>這個示範，<em>只是起點</em></h2><p>這是 AI 快速製作的雛形，用來示範網站可以長什麼樣、客人會怎麼使用。正式合作時，會由設計工程師依店家需求修細節：換上真實照片、正確價格、營業時間與預約方式，文字與配色都能調整到符合品牌感覺。店家之後也能自己更新文字與照片，不用每次都找人改。</p></div>
+<div class="pain-grid">
+<div class="pain-card"><h3>內容自己改</h3><p>課程、服務、活動更新，自己登入就能改，不用等工程師。</p><div class="fix">→ 資訊永遠最新</div></div>
+<div class="pain-card"><h3>預約不漏接</h3><p>表單送出直接通知店家，客人資料整理好，不怕私訊被埋住。</p><div class="fix">→ 忙碌也不漏回</div></div>
+<div class="pain-card"><h3>搜尋找得到</h3><p>有網站就有機會被 Google 找到，新客人自己上門。</p><div class="fix">→ 不只靠社群觸及</div></div>
+</div></div></section>
+<section><div class="cta"><h2>下次出門，毛孩也有好去處</h2><p>填表單預約詢問，店家確認後與您聯絡。</p><a class="btn" href="#book">預約詢問</a></div></section>
+<footer><div><b>慕光森林寵物美容生活旅館</b><br>新竹縣竹北市光明九路363號</div><div>營業 9:30–17:00・週二週三公休<br>示範網站・非官方網站，價格洽詢</div></footer>
+<script>
+document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('click',function(e){if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});e.target.classList.add('on')}})});
+document.getElementById('bookForm').addEventListener('submit',function(e){e.preventDefault();
+var svc=document.querySelector('#svcChips .chip.on');var slot=document.querySelector('#slotChips .chip.on');
+var name=document.getElementById('fName').value.trim();var phone=document.getElementById('fPhone').value.trim();
+var date=document.getElementById('fDate').value;var note=document.getElementById('fNote').value.trim();
+var s=document.getElementById('summary');s.style.display='block';
+s.textContent='收到您的詢問了，謝謝！\n項目：'+(svc?svc.textContent:'未選')+'\n希望日期：'+(date||'未填')+' '+(slot?slot.textContent:'')+'\n姓名：'+(name||'未填')+'　電話：'+(phone||'未填')+(note?'\n備註：'+note:'')+'\n（示範網站：正式版送出後會直接通知店家確認）';
+s.scrollIntoView({behavior:'smooth',block:'center'});});
+</script></body></html>
